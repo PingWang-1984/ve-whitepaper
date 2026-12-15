@@ -10,6 +10,8 @@
 
 [简体中文](whitepaper/zh-CN.md) · [繁體中文](whitepaper/zh-TW.md) · [English](whitepaper/en.md) · [Français](whitepaper/fr.md) · [Español](whitepaper/es.md)
 
+[PDFs and offline Markdown bundle](whitepaper/releases/v1.1.0/) · [中文 PDF](whitepaper/releases/v1.1.0/VE-v1.1.0-zh-CN.pdf) · [English PDF](whitepaper/releases/v1.1.0/VE-v1.1.0-en.pdf)
+
 The Chinese original and four editions cover all fifteen chapters and appendices A–C. French and Spanish are machine translations. Start with §4.2 for the three verdicts, §7 for the worked example, or Appendix C for the test procedure. [Update translations locally](whitepaper/README.md#sync).
 
 The paper describes the proposed rules. Engine 0.1 retains more detailed status labels. See §7.6 for the mapping. The shared repository and hypergraph are research designs.
