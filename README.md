@@ -2,9 +2,17 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22899298.svg)](https://doi.org/10.5281/zenodo.22899298)
 
-[Try the Python engine](engine/README.md) · [中文运行指南](engine/README.zh-CN.md) · [Whitepaper PDFs](https://github.com/PingWang-1984/ve-whitepaper/releases)
+[Try the Python engine](engine/README.md) · [中文运行指南](engine/README.zh-CN.md) · [Whitepaper 1.1.0](whitepaper/) · [Releases](https://github.com/PingWang-1984/ve-whitepaper/releases)
 
 **VE (Veritas Enuntiationis)** is a framework for executable truth-value adjudication. It records which claim was tested, what evidence was available and why a judgment was reached.
+
+## VE whitepaper 1.1.0 · 句式之真
+
+[简体中文](whitepaper/zh-CN.md) · [繁體中文](whitepaper/zh-TW.md) · [English](whitepaper/en.md) · [Français](whitepaper/fr.md) · [Español](whitepaper/es.md)
+
+The Chinese original and four editions cover all fifteen chapters and appendices A–C. French and Spanish are machine translations. Start with §4.2 for the three verdicts, §7 for the worked example, or Appendix C for the test procedure. [Update translations locally](whitepaper/README.md#sync).
+
+The paper describes the proposed rules. Engine 0.1 retains more detailed status labels. See §7.6 for the mapping. The shared repository and hypergraph are research designs.
 
 ## VE Engine 0.1
 
@@ -27,7 +35,7 @@ To open the desktop app, run `python desktop.py` with Tk installed. For a guided
 - **Timestamps** — Exist-time and observe-time as distinct conditions
 - **Versioning** — Every adjudication is traceable and revisable
 
-The full whitepaper is available in the [Releases](https://github.com/PingWang-1984/ve-whitepaper/releases) section.
+See the [version notes](whitepaper/releases/v1.1.0.md) for changes to the whitepaper.
 
 ---
 
@@ -36,6 +44,7 @@ The full whitepaper is available in the [Releases](https://github.com/PingWang-1
 | Material | License | Commercial use |
 | --- | --- | --- |
 | [VE Engine](engine/) including its tests, examples and guides | [GNU AGPL v3 only](engine/LICENSE) | Permitted under the AGPL. [Alternative terms](engine/LICENSING.md) are available by separate written agreement where rights permit. |
+| [Translation tools](whitepaper/tools/) and launcher | [GNU AGPL v3 only](engine/LICENSE) | Permitted under the AGPL. |
 | Whitepaper, glossary and theoretical appendices | [CC BY-SA 4.0](LICENSE) | Permitted under CC BY-SA. See [commercial licensing for the documents](COMMERCIAL.md) if different terms are needed. |
 
 The [Academic Use Agreement](Academic-Use-Agreement.md) provides an additional permission for qualifying academic uses of the theoretical documents. The root license and document agreements do not govern the software under `engine/`.
