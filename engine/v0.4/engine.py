@@ -1,4 +1,4 @@
-"""VE 0.3 自动取证。先构造可独立核对的观测，再执行判定。"""
+"""VE 0.4.1 自动取证。先构造可独立核对的观测，再执行判定。"""
 from __future__ import annotations
 import csv, html, io, json, re, operator
 from dataclasses import dataclass, asdict
@@ -9,7 +9,7 @@ from urllib.parse import urlencode,urljoin
 from language import Query, parse, Unsupported, CROPS, AREAS
 from sources import Library, Source, stamp, CST, Unavailable
 
-VER='0.4.0'
+from determination import VERSION as VER, RULES, Target, Record, decide, lineage, PENDING
 INDEX='https://scs.moa.gov.cn/jcyj/index.htm'
 OPS={'>':operator.gt,'<':operator.lt,'=':operator.eq,'≥':operator.ge,'≤':operator.le}
 ISO2=dict(zip('中国 美国 日本 印度 巴西 法国 德国 英国 加拿大 澳大利亚 韩国 泰国 俄罗斯 意大利 西班牙 新西兰 南非 印度尼西亚 越南 智利 埃及'.split(),
@@ -29,16 +29,18 @@ class Observation:
     trace:list
     quantity:Decimal|None=None
     note:str=''
+    origin:str|None=None
 
 def evaluate(q, observations):
-    """真假仅取决于断言与实证条件。没有查到，不构成全域排除。"""
+    """核验各路径中断言所要求的事实。没有查到，不构成全域排除。"""
     proofs=[]; hints=[]; ignored=[]
+    target=Target(q.item,q.summary(),q.area,q.start,q.end)
     for o in observations:
         if o.item!=q.item or (q.area!='地球' and o.area!=q.area) or (q.op and o.area!=q.area):
             ignored.append('对象或地点不一致，不能迁移结论。');continue
         if not q.allows(o.start,o.end):
             ignored.append('记录超出目标时段。');continue
-        if not o.trace or not o.locator or not o.url:
+        if not o.trace or not o.locator or not o.url or not o.fact.strip() or not o.source_name.strip():
             ignored.append('材料缺少可复核出处。');continue
         path=dict(source=o.source_name,url=o.url,fact=o.fact,locator=o.locator,trace=o.trace,
                   start=o.start.isoformat(),end=o.end.isoformat(),note=o.note,method=o.method)
@@ -48,6 +50,8 @@ def evaluate(q, observations):
             v=o.quantity
             if v is None or not v.is_finite() or v<0:continue
             if q.op:
+                if (o.start,o.end)!=(q.start,q.end) or not q.start.year==q.end.year:
+                    ignored.append('年度指标未完整覆盖目标年度。');continue
                 ok=OPS[q.op](v,Decimal(q.threshold))
                 why=f'同一地区、同一年度、单位统一为吨，实测数值'+('满足' if ok else '不满足')+'比较条件。'
             elif v>0:
@@ -56,7 +60,7 @@ def evaluate(q, observations):
             else:
                 ignored.append('零产量不能排除进口、库存或未纳入统计的个体。');continue
         elif o.method=='果品产销' and not q.op:
-            if o.quantity is None or o.quantity<=0:continue
+            if o.quantity is None or not o.quantity.is_finite() or o.quantity<=0:continue
             ok=not q.negative
             why='已发生的收销数量大于零。陕西宝鸡在'+('中国境内' if q.area=='中国' else '地球上')+'，一处实例就足以确认该类实物存在。'
         elif o.method=='物种观察' and not q.op:
@@ -64,11 +68,27 @@ def evaluate(q, observations):
             why='物种编号、学名、地点与日期相符，记录了一次实际观察。'
         else:continue
         if q.negative and not q.op:why+='一个实例即可排除“不存在”。'
-        path.update(verdict='真' if ok else '假',reason=why)
+        # A measured counterexample can exclude an existential requirement of
+        # the *claim*. It never implies the observed item itself is absent.
+        trace=tuple(t.get("url","") for t in o.trace if isinstance(t,dict))
+        if len(trace)!=len(o.trace) or not all(trace):
+            ignored.append("材料的上游路径不完整。");continue
+        review=Record(target,o.url,o.locator,o.method,why,
+                      o.note or "仅限本条材料的对象、时段和记录口径。",trace,
+                      observed=stamp(),origin=o.origin,
+                      coverage=why if not ok else "",sufficient=True if not ok else None)
+        decision=decide(target,anchored=True,existence=ok,record=review,witnessed=True if ok else None)
+        if decision["verdict"] is None:
+            ignored.append(decision["state"]);continue
+        path.update(decision=decision,origin=o.origin,reason_code=decision["reason_code"],
+                    t_observe=review.observed, observed_event_start=path["start"],
+                    observed_event_end=path["end"], observation_kind="核阅公开材料")
+        path.update(verdict=decision['verdict'],reason=why)
         proofs.append(path)
     values={p['verdict'] for p in proofs}
     if len(values)>1:return None,'分列',proofs,hints,ignored
-    return next(iter(values),'不可判定'),'已判定',proofs,hints,ignored
+    if not values:return None,PENDING,proofs,hints,ignored
+    return next(iter(values)),'已判定',proofs,hints,ignored
 
 def annual(q, get):
     slug,col,*_=CROPS[q.item]
@@ -91,7 +111,7 @@ def annual(q, get):
         rows.append(Observation(q.item,q.area,a,b,'实际产量','联合国粮农组织 · Our World in Data',base,
             f'{y} 年，{("全球" if q.area=="地球" else q.area)}{q.item}产量为 {v:,f} 吨。',
             f'CSV 第 {i} 行 · '+', '.join(row)+' · '+header[-1],[source.trace()],v,
-            '按年统计。可以核对这个年度的产量，不能据此定位此刻的个体。'))
+            '按年统计。可以核对这个年度的产量，不能据此定位此刻的个体。',origin=f'FAO:{q.item}:{q.area}:{y}'))
     if not rows:
         span=f'{min(years)}—{max(years)} 年' if years else '无该地区序列'
         return [],['未取得目标时段内可用的年度产量记录。数据范围为'+span+'。']
@@ -233,7 +253,7 @@ def species(q,get):
             f'{day.isoformat()}，{country}有一条{q.item}的人工观察记录。',
             f'{ident} → {name} → GBIF 物种 {key} → 记录 {r["key"]}',
             [search.trace(),entry.trace(),src.trace()],
-            note='只支持观测时有该物种实例。人工观察可能存在误认，不证明野生分布或数量。'))
+            origin='GBIF:'+str(r['key']),note='只支持观测时有该物种实例。人工观察可能存在误认，不证明野生分布或数量。'))
     if not paths:return [],[f'已指认 {name}，但检索到的记录中没有同时通过物种、日期、地点和质量核对的观察。']
     return sorted(paths,key=lambda x:x.start,reverse=True)[:2],[]
 
@@ -243,12 +263,12 @@ def judge(text,*,library=None,refresh=False,model=False,now=None):
 
 def public_query(text,*,library=None,refresh=False,today=None):
     lib=library or Library()
-    report=dict(version=VER,claim=text,started=stamp(),realm='实体界',verdict='不可判定',
+    report=dict(version=VER,claim=text,started=stamp(),realm='实体界',verdict=None,
                 state='已判定',reading='',window='',period='',proofs=[],hints=[],notes=[],sources=[])
     today=today or datetime.now(CST).date()
     try:q=parse(text,today)
     except Unsupported as err:
-        report.update(state='未能核验',notes=[str(err)],judged=stamp())
+        report.update(state='未能核验',reason_code='NO_ADAPTER',notes=[str(err)],judged=stamp())
         return report
     report.update(reading=q.summary(),period=q.period,
                   window=('历史记录' if q.start==date.min else q.start.isoformat())+' — '+q.end.isoformat())
@@ -268,7 +288,11 @@ def public_query(text,*,library=None,refresh=False,today=None):
                 label={harvest:'果品产销',annual:'年度统计',market:'市场旁证',species:'物种检索'}[fn]
                 report['notes'].append(label+'暂时无法完成。'+(str(err) if isinstance(err,Unavailable) else '来源字段不符合检验要求。'))
     verdict,state,proofs,hints,ignored=evaluate(q,evidence)
-    report.update(verdict=verdict,state=state,proofs=proofs,hints=hints,judged=stamp())
+    report.update(verdict=verdict,state=state,proofs=proofs,hints=hints,judged=stamp(),
+                  rules=RULES,reason_code=('CONFLICTING_PATHS' if state=='分列' else
+                  proofs[0]['reason_code'] if proofs else 'EXISTENCE_OPEN'),
+                  t_exist=[q.start.isoformat(),q.end.isoformat()],
+                  lineage=lineage(p.get("origin") for p in proofs))
     report['notes'].extend(ignored)
     if not proofs:report['notes'].append('没有足够依据确认或排除。检索未命中不能判假。')
     if any(s['mode']=='上次取得的原件' for s in report['sources']):

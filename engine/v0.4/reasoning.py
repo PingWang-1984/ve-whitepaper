@@ -10,7 +10,7 @@ from language import parse,Unsupported
 
 E,S,O='实体界','象征界','观测界'
 Y,N,U='真','假','不可判定'
-VERSION='0.4.0'
+from determination import VERSION, RULES, PENDING, Target, decide, predicate_on_holder
 PRESS='https://www.mfa.gov.cn/web/fyrbt_673021/jzhsl_673025/'
 
 class Case:
@@ -51,7 +51,25 @@ class Case:
             note={E:'没有独立提出可公共核验的现实事件。',S:'未单独断言某个作品、定义或规则。',O:'没有提出亲历者的感受。'}[domain]
             if not r['atoms']:note='尚未完成拆分。'
             r['domains'].append(dict(domain=domain,ids=ids,note='' if ids else note))
+        r['rules']=RULES
         r['judged']=stamp()
+        r['t_judge']=r['judged']
+        r.setdefault('reason_code', {
+            '待复核':'REVIEW_REQUIRED', '待消歧':'AMBIGUOUS',
+            '拆分未完成':'PARSE_INCOMPLETE', '目标时段未到':'FUTURE_WINDOW',
+            '目标时段未结束':'OPEN_WINDOW', '分时核验':'SPLIT_TIME',
+            '证据不足':'INSUFFICIENT_EVIDENCE'}.get(r['state'], 'SCOPED_READING'))
+        for a in r['atoms']:
+            if a['status']=='无权判定':a['verdict']=None
+            a.setdefault('reason_code', {
+                '无权判定':'EXPERIENCER_ONLY', '待复核':'REVIEW_REQUIRED',
+                '目标时段未到':'FUTURE_WINDOW', '目标时段未结束':'OPEN_WINDOW'
+            }.get(a['status'],r['reason_code']))
+            a.setdefault('t_exist',r.get('t_exist') or a['scope'] or r['window'] or None)
+            a.setdefault('t_observe',None)
+            a.update(t_judge=r['judged'],version=VERSION)
+        if r['atoms'] and all(a['status']=='无权判定' for a in r['atoms']):
+            r.update(reason_code='EXPERIENCER_ONLY',state='无权判定',verdict=None)
         r['sources']=sorted({s['url']:s for s in r['sources']}.values(),key=lambda x:x['url'])
         return r
 
@@ -185,8 +203,8 @@ def extinction(c,m):
     wording=group+scope+('不会' if neg and future else '没有' if neg else '会' if future else '已经')+'灭绝'
     c.r['condition']=f'若要确认灭绝，须先有存活的{group}个体，再有一个时点使最后一个个体消失，此后不再有存活者。这里假定物种灭绝不可逆。'
     if y>current:
-        c.atom(E,'目标时段',wording,U,'所述年份尚未到来。预测无法作为已发生事件的观测。','目标时段届满后核对发生时间。','目标期结束后仍有个体存活即可排除灭绝。',['D1','D2'],status='悬置')
-        c.ends('悬置',wording,'尚未进入目标时段。',U);return True
+        c.atom(E,'目标时段',wording,None,'所述年份尚未到来。预测无法作为已发生事件的观测。','目标时段届满后核对发生时间。','目标期结束后仍有个体存活即可排除灭绝。',['D1','D2'],status='目标时段未到')
+        c.ends('目标时段未到',wording,'尚未进入目标时段。');return True
     observed=None
     if human:
         try:observed=witness(c)
@@ -207,8 +225,8 @@ def extinction(c,m):
       '一条日期相符的活体记录即可支持。','需要足以排除所有存活个体的证据。',['D1'],
       evidence=[p['url'] for p in c.r['proofs']])
     if not observed:
-        c.atom(E,'时间与全称范围',wording,U,'没有找到反例也不能直接证明灭绝。','核对最后个体消失的时间和全球排除依据。','在主张的截止点以后发现存活个体。',[h,'D2'])
-        c.ends('证据不足',wording,'人类输入、服务器运行或搜索结果都不自动成为活体证据。' if human else '缺少全球范围的检验。',U);return True
+        c.atom(E,'时间与全称范围',wording,None,'没有找到反例也不能直接证明灭绝。','核对最后个体消失的时间和全球排除依据。','在主张的截止点以后发现存活个体。',[h,'D2'])
+        c.ends('证据不足',wording,'人类输入、服务器运行或搜索结果都不自动成为活体证据。' if human else '缺少全球范围的检验。');return True
     if observed.year<y and when:
         c.atom(E,'时间错位',wording,U,'最后一次可用记录早于目标年份。它不能排除后来发生的灭绝事件。','定位灭绝发生时点和最后个体。','在目标年末之后找到存活个体。',[h,'D2'])
         c.ends('证据不足',wording,'现有活体证据早于待检时段。',U);return True
@@ -220,8 +238,8 @@ def extinction(c,m):
         v=Y if neg else N
         c.ends('已核验',wording,'有晚于整个目标年份的存活记录。',v);return True
     if future:
-        c.atom(E,'尚未结束的预测',wording,U,'此前仍有存活个体，不能排除其后发生变化。','需要在目标时段内核实最后个体的消失。','年末过后仍有存活个体。',[disproof],status='悬置')
-        c.ends('悬置',wording,'已覆盖的时段与尚未发生的时段分开。',U);return True
+        c.atom(E,'尚未结束的预测',wording,None,'此前仍有存活个体，不能排除其后发生变化。','需要在目标时段内核实最后个体的消失。','年末过后仍有存活个体。',[disproof],status='目标时段未结束')
+        c.ends('目标时段未结束',wording,'已覆盖的时段与尚未发生的时段分开。');return True
     c.atom(E,'记录之后',f'{date_label} 这次观测之后，直至判定时仍有{group}存活。',U,
       '最新的公开证据不能覆盖其后的每一刻。'+('如果现在确有一名活着的人在读这句话，此人就是直接反例。程序无法仅凭收到文本确认读者身份。' if human else ''),
       '获得目标时点的独立活体证据，或给出可靠的持续存在依据。','核实在间隔内最后一个个体消失且不再有幸存者。',[h])
@@ -328,6 +346,45 @@ def fallback(c,s):
         c.ends('拆分未完成',s,'模型提出的片段或关系与原文无法对齐。未赋予真值。');return
     c.ends('待复核',s,'只定位了候选断言。尚未核对语境、限定词和证明条件，未对原句赋值。')
 
+# A role can be grounded even when there is no incumbent. Never infer vacancy
+# from a missing directory entry, or invert the whole sentence for “不是”.
+ROLE=r'[一-龥]{1,10}?(?:国王|女王|总统|校长|董事长|院长|会长|主席|市长)'
+def role_claim(c,s):
+    attr=re.fullmatch(r'(?:当今|现任|如今|当前)的?('+ROLE+r')(不是|是)([一-龥]{1,10})',s)
+    outer=re.fullmatch(r'(?:当今|如今|当前)不存在(?:一位|一个)?([一-龥]{1,8}?)的('+ROLE+r')',s)
+    if not (attr or outer) or re.search(r'据说|认为|如果|可能|或者|曾经|所有|并且|听说|假如|不是说',s):
+        return False
+    if attr:
+        role,verb,feature=attr.groups()
+    else:
+        feature,role=outer.groups()
+        verb='不存在'
+    target=Target(role,'有实际在位者','职务管辖范围',c.today,c.today)
+    # The optional adapter supplies reviewed documents, never a precomputed verdict.
+    lookup=getattr(c.lib,'office_exclusion',None)
+    record=lookup(target) if lookup else None
+    result=decide(target,anchored=True,existence=False if record else None,record=record)
+    c.roles(角色=role,属性=feature,否定范围='整个存在断言' if outer else '属性' if verb=='不是' else '无')
+    c.r.update(t_exist=result['t_exist'],prerequisite=result,reason_code=result['reason_code'])
+    excluded=result['verdict']==N
+    basis=(record.basis if excluded else '需要能覆盖该职位和目标时段的制度或在位记录。缺少记录不能证明空缺。')
+    ref=c.atom(E,'当前实例',role+'有实际在位者',result['verdict'],basis,status=result['state'])
+    c.r['atoms'][-1].update(t_observe=result['t_observe'],reason_code=result['reason_code'])
+    c.atom(E,'属性检验',role+'具有「'+feature+'」属性',None,'属性需要独立依据。',requires=[ref],
+           status='无当前实例' if excluded else '等待前提')
+    c.r['atoms'][-1]['reason_code']='NO_HOLDER' if excluded else 'PREREQUISITE_OPEN'
+    outcome=predicate_on_holder(result,outer_negative=bool(outer))
+    reason=('已排除当前在位者。否定整个存在断言。' if outer else
+            '已排除当前在位者。肯定或否定属性都要求当前实例。') if excluded else basis
+    if not excluded:
+        conditional = ("否定整个存在断言的读法成立，条件判词为真。" if outer else
+                       "肯定或否定属性都要求在位者，条件判词为假。")
+        c.r["notes"].append("条件分析（§7.3.2）　若有充分记录排除当前在位者，"+conditional+
+                            "此处未取得足够的在位记录，未将假设当作事实。")
+    c.ends('已核验' if excluded else result['state'],s,reason,outcome)
+    return True
+
+
 def evaluate_text(text,*,library=None,refresh=False,model=False,now=None):
     c=Case(text,library or Library(),refresh,now or datetime.now(CST),model)
     s=re.sub(r'\s+','',unicodedata.normalize('NFKC',text)).strip('。!?，,')
@@ -335,6 +392,7 @@ def evaluate_text(text,*,library=None,refresh=False,model=False,now=None):
         c.ends('输入未识别',text,'输入为空或超出当前长度。');return c.finish()
     # 引述、设定和体验先限定内层断言的语境，防止向外泄漏。
     if fiction(c,s) or separate(c,s) or experiential(c,s) or equations(c,s):return c.finish()
+    if role_claim(c,s):return c.finish()
     ext=EXT.fullmatch(s)
     if ext and extinction(c,ext):return c.finish()
     # 显式定义只能在本地规则系统内使用，不能证明现实存在。
@@ -396,7 +454,10 @@ def evaluate_text(text,*,library=None,refresh=False,model=False,now=None):
         if q.negative:yes,no=no,yes
     for proof in prior['proofs']:
         c.atom(E,proof['method'],q.summary(),proof['verdict'],proof['fact']+proof['reason'],yes,no,evidence=[proof['url']])
+        c.r['atoms'][-1].update(reason_code=proof['reason_code'],t_observe=proof['t_observe'],
+                                 observation_kind=proof['observation_kind'])
     if not prior['proofs']:
-        c.atom(E,'公共核验',q.summary(),U,' '.join(prior['notes']),yes,no)
-    c.r['summary']=prior['proofs'][0]['reason'] if prior['proofs'] else prior['notes'][0]
+        c.atom(E,'公共核验',q.summary(),None,' '.join(prior['notes']),yes,no,status=PENDING)
+    c.r['summary']=('相同条件下存在相反的充分路径，按来源分别报告。' if prior['state']=='分列'
+                    else prior['proofs'][0]['reason'] if prior['proofs'] else prior['notes'][-1])
     return c.finish()

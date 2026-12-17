@@ -80,11 +80,11 @@ class Meaning(unittest.TestCase):
         self.assertEqual(r['state'],'分时核验');self.assertIsNone(r['verdict'])
         self.assertEqual(self.check('2025年人类灭绝了')['verdict'],'假')
     def test_tense(self):
-        self.assertEqual(self.check('人类会在2026年灭绝')['state'],'悬置')
-        self.assertEqual(self.check('人类在2028年灭绝了')['verdict'],'不可判定')
+        self.assertEqual(self.check('人类会在2026年灭绝')['state'],'目标时段未结束')
+        self.assertEqual(self.check('人类在2028年灭绝了')['state'],'目标时段未到')
     def test_withdraw_activity(self):
         self.lib.press=False
-        self.assertEqual(self.check('人类在2026年灭绝了')['verdict'],'不可判定')
+        self.assertEqual(self.check('人类在2026年灭绝了')['state'],'证据不足')
     def test_future_publication(self):
         self.lib.date='2026-12-18'
         self.assertFalse(self.check('人类在2026年灭绝了')['proofs'])

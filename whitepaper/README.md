@@ -1,14 +1,14 @@
-# VE · 句式之真 1.1.1
+# VE · 句式之真 1.1.2
 
 [简体中文原文](zh-CN.md) · [繁體中文](zh-TW.md) · [English](en.md) · [Français](fr.md) · [Español](es.md)
 
-[版本说明](releases/v1.1.1.md) · [PDF 与离线包](releases/v1.1.1/) · [判定程序 0.4.0](../engine/v0.4/) · [研究札记](../RESEARCH.md)
+[版本说明](releases/v1.1.2.md) · [PDF 与离线包](releases/v1.1.2/) · [判定程序 0.4.1](../engine/v0.4/) · [研究札记](../RESEARCH.md)
 
-本版用作者的中文 1.0.4 原稿作为理论正文，公开发行号为 1.1.1。全稿含摘要、15 章、附录 A–C、文献声明及版权与许可。请从第 4 章、附录 A.5 和附录 C 核对判定规则。第 11 章讨论物与理，第 15.3 节讨论系统边界。
+本版以作者中文底本 1.0.4 为基础，校订了反循环、存在检验、属性否定、观测与悬置的判定条件。完整转换表见 §7.6。请从第 4 章、附录 A.5 和附录 C 核对判定规则。第 11 章讨论物与理，第 15.3 节讨论系统边界。
 
 简体中文为本版依据。繁体中文以 OpenCC 转换。英、法、西语均为辅助阅读的机器译稿，其中英文经过部分校订，法语和西班牙语由英文中转。术语、否定、量词、例子和长句仍可能误译。涉及理论分歧时请核对简体中文。欢迎在 [Issues](https://github.com/PingWang-1984/ve-whitepaper/issues) 标注语种、章节、原句和建议译文。
 
-Public edition 1.1.1 restores the author's Chinese 1.0.4 text. The Simplified Chinese text governs this edition. The translations are working drafts. Check the Chinese wording before citing a rule. The English, French and Spanish versions have received partial checks only.
+Edition 1.1.2 revises the Chinese source 1.0.4. For the decision table see §7.6. The Simplified Chinese text governs this edition. The translations are working drafts. Check the Chinese wording before citing a rule. The English, French and Spanish versions have received partial checks only.
 
 ## Sync
 

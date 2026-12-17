@@ -1,6 +1,6 @@
 # VE Engine 0.1
 
-[VE Engine 0.4.0](v0.4/README.md) is the current single-sentence research prototype. This page documents the earlier desktop and batch tools.
+[VE Engine 0.4.1](v0.4/README.md) is the current single-sentence research prototype. This page documents the earlier desktop and batch tools.
 
 [中文运行指南](README.zh-CN.md) · [Framework and papers](../README.md) · [Software licensing](LICENSING.md)
 

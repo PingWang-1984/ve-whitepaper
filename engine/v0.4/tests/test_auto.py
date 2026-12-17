@@ -49,7 +49,7 @@ class Auto(TestCase):
     def test_zero_inventory_not_false(self):
         q=parse(BASE,DAY)
         logs,_=annual(q,Fake(ROW+'World,OWID_WRL,2024,0\n').get)
-        self.assertEqual(evaluate(q,logs)[0],'不可判定')
+        self.assertEqual(evaluate(q,logs)[:2],(None,'存在检验未完成'))
     def test_missing_and_wrong_time(self):
         q=parse(BASE,DAY)
         for rows in ['', 'World,OWID_WRL,1980,99\n','World,OWID_WRL,2024,-50\n','World,OWID_WRL,2024,NaN\n']:
@@ -60,7 +60,7 @@ class Auto(TestCase):
         self.assertFalse(harvest(q,Fake().get)[0])
     def test_no_country_to_other_country(self):
         o=harvest(parse(BASE,DAY),Fake().get)[0]
-        self.assertEqual(evaluate(parse('印度有苹果吗',DAY),o)[0],'不可判定')
+        self.assertEqual(evaluate(parse('印度有苹果吗',DAY),o)[0],None)
     def test_reject_prediction(self):
         q=parse(BASE,DAY)
         self.assertFalse(harvest(q,Fake(body=SALES.replace('苹果现收现销','苹果预计现收现销')).get)[0])
@@ -69,7 +69,7 @@ class Auto(TestCase):
         paths=harvest(parse(BASE,DAY),Fake().get)[0]
         self.assertEqual(evaluate(parse(BASE,DAY),paths)[0],'真')
         self.assertEqual(evaluate(parse('地球上没有苹果',DAY),paths)[0],'假')
-        self.assertEqual(evaluate(parse('今天有苹果吗',DAY),paths)[0],'不可判定')
+        self.assertEqual(evaluate(parse('今天有苹果吗',DAY),paths)[0],None)
     def test_withdrawal_without_old_verdict(self):
         lib=Fake()
         before=judge('2026年地球上有苹果吗',library=lib)
@@ -77,7 +77,8 @@ class Auto(TestCase):
         after=judge('2026年地球上有苹果吗',library=lib)
         if date.today()>=date(2026,11,30):
             self.assertEqual(before['verdict'],'真')
-        self.assertEqual(after['verdict'],'不可判定')
+        self.assertIsNone(after['verdict'])
+        self.assertEqual(after['state'], '存在检验未完成')
     def test_header_unit(self):
         with self.assertRaises(Unavailable):
             annual(parse(BASE,DAY),Fake(ROW.replace('tonnes','kg')).get)
@@ -89,7 +90,9 @@ class Auto(TestCase):
         self.assertEqual([p['verdict'] for p in proofs],['真','假'])
     def test_offline_empty(self):
         with tempfile.TemporaryDirectory() as folder:
-            self.assertEqual(judge(BASE,library=Library(folder,offline=True))['verdict'],'不可判定')
+            report=judge(BASE,library=Library(folder,offline=True))
+            self.assertIsNone(report['verdict'])
+            self.assertEqual(report['reason_code'], 'EXISTENCE_OPEN')
     def test_digest_mismatch(self):
         with tempfile.TemporaryDirectory() as folder:
             lib=Library(folder)
@@ -102,7 +105,7 @@ class Auto(TestCase):
         q=parse(BASE,DAY)
         price=Observation(q.item,'中国',DAY,DAY,'市场监测','test','url','test','line',[{}])
         v,_,proofs,hints,_=evaluate(q,[price])
-        self.assertEqual(v,'不可判定');self.assertFalse(proofs);self.assertTrue(hints)
+        self.assertIsNone(v);self.assertFalse(proofs);self.assertTrue(hints)
     def test_exact_species(self):
         q=parse('中国有大熊猫吗',DAY)
         r=dict(occurrenceStatus='DETECTED',basisOfRecord='HUMAN_OBSERVATION',species='Ailuropoda melanoleuca',

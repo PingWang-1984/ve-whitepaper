@@ -1,6 +1,6 @@
 # VE 判定工作台 0.1
 
-新版 [VE Engine 0.4.0](v0.4/README.md) 提供中文单句判定。本页保留 0.1 的手工核验与批处理说明。
+新版 [VE Engine 0.4.1](v0.4/README.md) 提供中文单句判定。本页保留 0.1 的手工核验与批处理说明。
 
 [English](README.md) · [白皮书](https://github.com/PingWang-1984/ve-whitepaper/releases) · [软件授权](LICENSING.md)
 

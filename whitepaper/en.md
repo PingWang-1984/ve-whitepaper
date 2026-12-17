@@ -1,6 +1,6 @@
 # VE · The Truth of an Utterance
 
-Veritas Enuntiationis · P. Wang · v1.1.1 · 2026-12-17 · Source 1.0.4
+Veritas Enuntiationis · P. Wang · v1.1.2 · 2026-12-18 · Source 1.0.4
 
 [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [English](en.md) · [Français](fr.md) · [Español](es.md)
 
@@ -168,7 +168,7 @@ The decision-making process for VE consists of the following six steps:
 
 Step 1: anti-circurality pre-test
 
-Before proceeding to the decision procedure, check if there is self-directional or closed ring dependence on the anchoring chain of the subject PP. If the chain of dependence is closed, the system does not go into a follow-up test and is directly judged to be “logically invalid” and terminates the procedure. This rule applies to the propositions in all subject languages, but not to the meta-rule of the VE's own framework.
+For object-language claims the pre-check blocks only cycles confirmed to have no external anchor. Passing still requires evidence for each assertion. See §4.3 for meta-rules.
 
 Step 2: Enter the proposition
 
@@ -202,7 +202,7 @@ Generates a truth value report containing:
 
 (b) Atom claims pending determination of the subject matter and decomposed;
 
-(a) The status of each assertion as independent in each dimension (real/false/ undetermined);
+Outcome or progress for each path in each domain, as in §7.6.
 
 Logical invalid mark (if triggered in the first round);
 
@@ -278,7 +278,7 @@ First, anchoring. Proposition P must map precisely to an entity E. This may be a
 
 Second, existence. The anchored entity E must exist in the specified domain R at `T_exist`.
 
-Both conditions are necessary. Failure to anchor leaves the proposition undetermined. Established absence makes it false. If anchoring and existence hold but observation is incomplete, judgment is suspended or the proposition remains outside the adjudication channel.
+Anchoring identifies the object or relation being tested. Existence is checked for a specified domain and time. Record confirmed exclusion separately from incomplete testing (§7.6).
 
 Logical consistency, high probability and majority belief are each insufficient. VE requires both anchoring and existence.
 
@@ -312,7 +312,7 @@ Five output states
 
 1. True (witnessed truth). anchoring, existence and observation are established.
 
-2. False. anchoring succeeds and the existence test establishes absence.
+2. False. Anchoring succeeds and sufficient evidence excludes a required existence condition.
 
 3. Undetermined due to failed anchoring. The anchor cannot be established.
 
@@ -336,13 +336,11 @@ Examples
 
 Einstein died. True (witnessed truth).
 
-The present King of France is bald. False (anchored, with a negative existence test).
+“The present king of France is bald” and “The present king of France is not bald” are both false under the entity-domain reading in §7.3.
 
-The existence of Planck’s constant depends on conscious observation. Undetermined due to failed anchoring.
+“A million light-years away there is something we cannot observe, imagine, describe or identify.” Given that no referent can be specified, anchoring fails in the entity domain.
 
-Carbon-based life exists on an unconfirmed exoplanet in the Milky Way. Outside the adjudication channel.
-
-The speed of light was invariant in 1880. Suspended judgment (theoretical inference available, experimental observation still pending).
+With anchoring and existence established but observation pending, the derivation chain distinguishes the last two outcomes. If existence itself is unresolved, as with unconfirmed life on a planet, record an incomplete existence test.
 
 Meta-level exemption
 
@@ -374,9 +372,9 @@ I. Core principles
 
 Anti-circuracy axiom can be expressed as a simple rule of decision:
 
-`True_obs(P, R, T_exist, T_observe) ⇒ ¬Circle(Dep(P), R, T_exist)`
+`True_obs(P, R, T_exist, T_observe) ⇒ ¬ClosedCycle(Dep(P), R, T_exist)`
 
-This rule applies to the propositions in all object languages, but not to the meta-rules of the VE's own framework. It means that if a proposition is found to be witnessed truth under domain R and time markers, then the chain of reliance on its existence must be non-cyclical.
+Here `ClosedCycle` means a cycle without a valid external anchor. This rule applies to object-language claims. See above for VE’s meta-rules.
 
 II. Operational processes
 
@@ -592,41 +590,9 @@ Therefore, “possibly constant” is not synonymous with “witnessed truth”,
 
 IV. Examples of relativism
 
-In relativity, for example, four points of time should be distinguished:
+For relativity, record separately the names available at the time, the physical referents then identifiable and the evidence obtained later.
 
-At that time, in 1880, the sentencing perspective was:
-
-In the symbol system of 1880, the signaturefier "relativity" has not yet entered Symbolic domain;
-
-At the time, there was no relativity between language and culture.
-
-Therefore, the title could not be completed at that time, with an output of "undetermined".
-
-It's neither "false" nor "outside the adjudication chanel".
-
-Because “outside the adjudication channel” requires that anchoring be established, whereas then anchoring has not been created.
-
-Retrospective Perspective 2026:
-
-We now know that relativity describes the presence of relativism in 1880;
-
-From today's point of view, it had a "potentially likely constant attribute" in 1880.
-
-However, the then VE could not export this attribute and only 'undetermined'.
-
-Post-1915 decision:
-
-Relativity is observed, named, tested and validated;
-
-Output is 'witnessed truth ';
-
-From this moment on, it has the “possibly constant” attribute in the sense of the current determination: it may continue to be true in the future but must be verified in real time.
-
-Future:
-
-If relativism is false in the new experiment, then it collapses to "false" in the VE test.
-
-Therefore, the likelihood of perseverance depends on the point at which the decision is made. The potential persistence of retroactivity must be distinguished from that of the current determination and cannot be confused.
+The absence of a theory’s name does not exclude the physical phenomena it describes. Later testing cannot establish that an earlier observer had already completed the test. Keep the original decision and grounds, and record subsequent observations and their scope separately. See the hypothetical case in §13.5.
 
 V. Dynamic nature of truth value
 
@@ -774,7 +740,7 @@ A theorem, a set of laws, a cultural concept and a narrative framework are all e
 
 The determination of Symbolic domain is also subject to the time mark. The legal location and logical coherency of a symbol is established in the language system and cultural library within a given window at a given time. The same symbol may have acquired or lost its rightful place at different times, and therefore the Symbolic domain decision should also indicate its intended time of existence, Texist, and Tjudge. The convergence of the starting point for Tobserve and Texist in Symbolic domain is the logical consequence of how the symbol entity exists and does not constitute a deviation from the core formula. Observation conditions in the core formula must still be met, with simple labelling for output reporting only.
 
-In addition, the Symbolic domain logical self-conformity test is not a substitute for ananti-circurality pre-check. If a dependency chain is formed within Symbolic domain, the system does not enter the logical self-conformity test but is processed directly by ananti-circuracy axiom: no external anchor circular tags are logically invalid; there is an external anchor loop allowing access to subsequent determination channels. Logical self-conformity applies only to the proposition that there is no cycle of reliance on the chain.
+Apply A.4 in the symbolic domain too. On admission, check consistency under the definitions and rules of the relevant system.
 
 #### 6.2.3 The independence of symbolic truth
 
@@ -804,7 +770,7 @@ Symbolic domain is determined as an independent testing procedure performed by V
 
 The determination of Symbolic domain is also subject to the time mark. The legal location and logical coherency of a symbol is established in the language system and cultural library within a given window at a given time. Therefore, Symbolic domain ' s decision should indicate its time of existence, Texist and Tjudge. In Symbolic domain, the symbol 's observation time Tobserve basically coincides with the starting point of Texist ' s presence so that the output report can simplify the label but the conditions for observations must still be met.
 
-In addition, Symbolic domain determined that it was also necessary to pass ananti-circurality pre-test. If a dependency chain is formed within Symbolic domain, the system does not enter the logical self-conformity test but is processed directly by ananti-circuracy axiom: no external anchor circular tags are logically invalid; there is an external anchor loop allowing access to subsequent determination channels. The logical self-conformity test applies only to the proposition that there is no cycle of reliance on the chain.
+Symbolic consistency cannot replace the A.4 pre-check.
 
 The decision of Symbolic domain consists of two separate steps:
 
@@ -1058,7 +1024,9 @@ If at least one node has anarch, the recycle continues into the determination ch
 
 If there is no external anchor in the cycle, mark it as " Logical invalid" and decide to terminate without going into anchoring retrieval or existential testing.
 
-The pre-test of anti-circuracy does not involve a judgement on the content of the proposition or the screening of its sources. It only checks if the proposition is logically self-sustaining and under what conditions it can be externally anchoring.
+An organization justifies its rules by its own justice and itself by the justice of its rules. If one node independently anchors the organization, the cycle may proceed. A building record might identify the organization yet say nothing about justice. Report admission, source independence and support for the specific relation separately.
+
+An isolated entity elsewhere in the graph cannot anchor the cycle. Flag incomplete paths for review. Recheck affected paths when decomposition reveals new dependencies.
 
 ### 7.2 The input proposition
 
@@ -1080,7 +1048,7 @@ Atoms assert that the following three conditions must be met simultaneously:
 
 Refers to a single entity or a single relationship.
 
-Each atom assertion points to only one entity or relationship structure. If a claim involves multiple entities or relationships at the same time, it must continue to be divided.
+A single relation can have several participants. Extract their existence conditions while retaining the relation, direction, quantifiers, scope of negation and time.
 
 It does not contain untested implicit premises.
 
@@ -1132,7 +1100,25 @@ These records are exported with the truth value report. Follow-up reviewers can 
 
 The decomposition assertion is the structural starting point of the VE determination process. It ensures that VE is not faced with a large, unpositioned group of assertions, but rather a single set of claims that can be independently located and tested. Undecomplicated propositions do not allow access to the truth search channel.
 
-### 7.4 Searching the truth repository for anchors
+#### 7.3.1 Preserving reference
+
+Record explicit claims, required presuppositions, candidate readings and test conditions separately. Model suggestions remain candidates. Retain competing readings while ambiguity persists.
+
+“Is” can express classification (strawberries are fruit), co-reference (Lu Xun is Zhou Shuren) or attribution (I am a good person). Having a part does not entail identity with it. “Death is humanity’s friend” requires a separate test of friendship, its definition and the conditions on both sides.
+
+#### 7.3.2 Present instances and predicate negation
+
+The theoretical entity “king of France” maps to historical officeholders. Both sentences require an incumbent in the target interval. Let `K(x,t)` mean that x is king of France at t and `B(x,t)` that x is bald at t. We show only the shared existence condition and scope of negation.
+
+“The present king of France is bald” requires `∃x [K(x,t) ∧ B(x,t)]`. “The present king of France is not bald” requires `∃x [K(x,t) ∧ ¬B(x,t)]`.
+
+The example assumes sufficient institutional and officeholder records establishing that there is no present king. Both claims anchor and both are false in the entity domain because the required instance is absent. No observation of hair is implied. Negating the whole existential, “There is no bald king of France today”, is true on the same evidence.
+
+#### 7.3.3 Screen, experience and event time
+
+“I just saw it snowing in Beijing on my computer screen.” Preserve the report of experience, which only the speaker can confirm. Separately examine what the screen displayed, what it represented, where and when snow fell and whether the display corresponded to that event. “Just” locates the viewing. Video, live transmission and citywide snow are not given. Bind existence, observation and judgment times per assertion.
+
+### 7.4 Repository lookup and anchoring
 
 The truth query is the central link in the VE determination process between a “decomposition assertion” and a “determination exists”. It does not deal with the subject itself, but rather with the entity to which the title is directed and its anchoring state. The precise implementation of this link directly determines whether the subsequent presence test has a legal starting point.
 
@@ -1208,7 +1194,7 @@ The search result is not the final “real” or “false”, but a separate int
 
 If the search result is “anchoring”, the assertion is at the stage of determination and VE will further test the existence of the entity under its counterpart domain.
 
-If the search result is "uncharning", this assertion does not directly output "undetermined" but is marked as "potential new entity" and enters a process for creating a new entity. Once the new entity has been established and entered into a determination of existence, it will eventually output “outside the observation channel” if the entity exists but the observations are not completed. The process for the establishment of the new entity is initiated on the basis of its asserted domain:
+A lookup miss starts the new entity procedure. After preliminary anchoring, test existence and apply §7.6 to observation and derivation.
 
 Entity domain: requires observational evidence or testable theoretical predictions;
 
@@ -1246,11 +1232,13 @@ There are three possibilities for determining the outcome of an output:
 
 Existence: the entity exists at specified boundaries and time of existence, under Texist.
 
-No: the entity does not exist at the specified boundary and time of existence.
+Absent. Evidence must exclude the required instance or relation within the specified domain and interval.
 
-Endermined: The entity cannot be tested under current conditions or the path is incomplete.
+Existence test incomplete. Record gaps in retrieval, observation or method. None alone establishes absence.
 
-The output is determined to exist in the intermediate state, not the final VE determination state. After entering Section 7.6, it combines observation conditions with ananti-circurality pre-screening and ultimately produces four official VE states: real, fake, undetermined, outside the observation channel. The “existence” of the intermediate state is not equivalent to the final “real”, and only when observation conditions are established will it be possible to output “real”.
+Exclusion requires the target, relation, domain, scope, interval, method, source, trace, coverage, limitations and a justification of sufficiency. One matching banana refutes “There are no bananas on Earth.” A local search cannot exclude all instances worldwide.
+
+Group copies by origin. Devices may yield independent observations if their acquisition paths support this. Leave uncertain independence unknown. Check authenticity, integrity and relevance separately. Source counts do not decide truth.
 
 The outcome of the determination will be recorded for subsequent review at the same time, in timestamp (Texist, Tobserve, Tjudge), version number and domain identification.
 
@@ -1272,9 +1260,7 @@ Determination of the domain to be covered R
 
 Anchoring state of each atomic asserted (anchoring/ not anchoring/ expired)
 
-The determination exists for each atom (existence/non-existence/undetermined)
-
-Every atom claims the final truth status under each boundary (real/ falseed / outside the assertion scenario)
+For each assertion and path, record existence checks, observation grounds, chain status, outcome or stopping reason and reason code.
 
 Logical invalid mark (e.g. trigger)
 
@@ -1288,26 +1274,29 @@ The triad truth value is listed separately in the report and does not fit into a
 
 Independent output format for tri-dimensional truth value
 
-|Atomic assertion|Entity domain|Symbolic domain|Observational domain|
+|Atom|Entity|Symbolic|Observational|
 |---|---|---|---|
-|Assertion 1|True / false / undetermined / outside the adjudication channel|True / false / undetermined / outside the adjudication channel|True / false / undetermined / outside the adjudication channel|
-|Assertion 2|True / false / undetermined / outside the adjudication channel|True / false / undetermined / outside the adjudication channel|True / false / undetermined / outside the adjudication channel|
+|Same reading|Report each path|Separate form and content|Experiencer only|
 
 In the three-tier table, each column represents a separate boundary, with rows representing different atoms asserting the status of determination in different boundaries. There is no “priority ranking” between fields, nor is there a “default merger relationship”. The default run mode of VE at the project level, with Entity domain as a priority output, is retained in the report as the theoretical basis for the complete three-tier determination.
 
 Decision logic for final truth value status
 
-The final truth value status of the VE is determined by three sets of conditions: anchoring status, determination of presence, observational condition.
+This table gives the five A.5 outcomes per path and identifies unfinished steps. Check authority and cycles first. Flag logical invalidity, lack of authority, type mismatch, ambiguity and pending review separately.
 
-|Anchoring|Existence test|Observation condition|Final status|
-|---|---|---|---|
-|Anchored|Exists|Met|True|
-|Anchored|Does not exist|—|False|
-|Anchored|Exists|Unmet|Outside the adjudication channel|
-|No anchor or anchoring failed|—|—|Undetermined|
-|Logically invalid|—|—|Logically invalid|
+|Anchor|Existence|Witness|Chain|Outcome or progress|
+|---|---|---|---|---|
+|Failed|—|—|—|Anchoring-failure undecidability|
+|Yes|Pending|—|—|Existence test incomplete|
+|Yes|Excluded|—|—|False|
+|Yes|Exists|Yes|—|True|
+|Yes|Exists|No|Yes|Suspended undecidability|
+|Yes|Exists|No|No|Not entered|
+|Yes|Exists|No|Unknown|Check derivation|
 
-Boundary about "outside the adjudication chanel"
+If two sufficient paths support and exclude the same assertion for the same reading, target, domain and interval, report true and false separately with their evidence. Preserve the conflict, reviews and prior versions.
+
+Boundary of “not entered”
 
 "outside the adjudication chanel" is not "uncharnel". It requires:
 
@@ -1317,13 +1306,11 @@ Anchoring has been established;
 
 (a) The existence of a test passed;
 
-However, observations have not yet been completed.
+Observation remains incomplete and the absence of a traceable valid derivation has been established.
 
 The existence of conditions is not a “logical possibility”.
 
-The presence of chicken rice on the Sun cannot be exported as "outside the adjudication channel". There is no testable theoretical model or phenomena support, because the yellow chicken rice is not available in the sun. It can only export "false" or "undetermined" in Entity domain, which can be established as a legitimate expression in Symbolic domain.
-
-Similarly, the relativity of 1880 could not be exported at that time as "outside the adjudication chanel". Because in the symbol system of 1880, the signaturefier has not yet entered Symbolic domain and cannot be created because it was only possible to output 'undetermined'. It does not have the condition of anchoronism required by “outside the adjudication channel”.
+Distinguish a missing name from a pending observation. For a name with no identifiable referent, see §13.5.
 
 Record writing rules
 
@@ -2042,7 +2029,7 @@ Condition three: anchoring path is traceable. Hyperedge must carry a traceable p
 
 Condition four: timestamp compatible. The time window in which the nodes concentrate on all nodes must overlap. King Qin. ∧ The Internet does not create a legal hyperedge because of the incompatibility of time.
 
-Condition 5: pass by anti-circurality pre-check. The hyperedge dependency chain cannot form a closed ring.
+Condition 5. Hyperedge dependencies must pass A.4. Pure cycles cannot justify themselves.
 
 V. Generation of hyperedge
 
@@ -2190,7 +2177,7 @@ Condition two: The template itself does not carry the unachoring premise. The st
 
 Condition III: Templates are compatible with the type of nodes set. Eating can only serve edibles, not stones.
 
-Condition 4: Templates are checked through anti-circurality. The dependency chain of the template cannot form a closed ring.
+Condition 4. Template dependencies must pass A.4. Pure cycles cannot justify themselves.
 
 VI. Relationship template and hyperedge generation process
 
@@ -2306,9 +2293,9 @@ VII. Anti-Circularity Inspection
 
 Subset of Li level cannot form a closed ring. A ⊆ B ⊆ C ⊆ A blocked.
 
-The cross-dimensional hyperedge cannot form a closed ring. If the hyperedge connection eventually bypasses itself and has no external anchor, it is marked as logic invalid.
+Cross-domain hyperedge dependencies must pass A.4. Pure cycles cannot justify themselves.
 
-Nor is the hierarchy embedded in a combination of hyperedge. The whole chain is marked as logically invalid if there is a loop dependence between the layer nesting and the hyperedge.
+For cycles across nested levels and hyperedges, apply the external anchor check in A.4.
 
 The hierarchies and hyperedges that are checked by ananti-circularity are used to enter the main chain of reasoning.
 
@@ -2362,7 +2349,7 @@ Anchoring condition: Participation in abstract nodes must share at least one det
 
 Timestamp binding: abstract relationship carries timestamp. The time window for all participating nodes must be compatible.
 
-Anti-circurality check: The abstract cannot form a closed ring. “A + B → C，C + D → "A" was blocked.
+Abstraction dependencies must pass A.4. Pure cycles cannot justify themselves.
 
 Expiry mode: If the participating node does not share cain of phenomena characteristics, abstract is marked as “unlawful abstraction”. If abstract results are not available, downgrade to pure symbol.
 
@@ -2380,7 +2367,7 @@ Timestamp binding: the time of existence must be a interval, not a point of time
 
 Anti-circulity check: Process cannot define itself by itself.
 
-Discontinuation mode: not subject to public observation → Downgrade to Observational domain proposition;dispersible → Using one simple; looping → logic invalid;no choice of phenomena → Decline to pure symbol.
+Handle failures according to object type, public observation conditions and A.4.
 
 Distinction from nodal generator: Node generator handles discrete entities and marks independently identifiable or physicomarks as nodes. Process generator handles a continuous process, marking the non-dispersible ongoing process as a process physical node. The two are complementary and not a substitute.
 
@@ -2396,7 +2383,7 @@ Anchoring conditions: P and Q must be both anchoring propositions. The combinati
 
 Timestamp binding: Joint carrying timestamp. P and Q existential time windows must overlap.
 
-Anti-circurality inspection: Co-opt cannot form a closed ring.
+Conjunction dependencies must pass A.4. Pure cycles cannot justify themselves.
 
 Expiry mode: If P or Q is not anchoring, the combination is marked as 'to be determined'. If P or Q is sure symbol, the combination can only be used internally in Symbolic domain.
 
@@ -2426,7 +2413,7 @@ Anchoring conditions: A and B must be completed anchoring. The catheter chain mu
 
 Timestamp binding: A presence window must be earlier than or equal to B.
 
-Anti-circurality check: The chain of conduct cannot be closed. “A → B → C → "A" was blocked.
+Derivation dependencies must pass A.4. Pure cycles cannot justify themselves.
 
 Expiry mode: If A undetermined, the entire thrust chain is marked as undetermined. If B does not have a visible cain of phenomena connection with A, the extrapolation is marked as "no anchoring extrapolation".
 
@@ -2440,7 +2427,7 @@ Anchoring condition: All branches must have the possibility of anchoring in the 
 
 Timestamp binding: parsing relationship carrying timestamp. The time window for the existence of all branches must be compatible.
 
-Anti-circurality check: The analysis cannot create a closed ring.
+Disjunction dependencies must pass A.4. Pure cycles cannot justify themselves.
 
 Invalid mode: If one branch is unable to access, the branch is marked as "undetermined", but the other branch remains valid.
 
@@ -2570,7 +2557,7 @@ The cross-dimensional generation without an intermediary is marked as "unlawful 
 
 V. Anti-Circularity Inspection
 
-The dependency chain that generates action cannot form a closed ring.
+Generation dependencies must pass A.4. Pure cycles cannot justify themselves.
 
 Apple. ∈ Fruit, fruit. ∈ Apple. Blocked.
 
@@ -2676,7 +2663,7 @@ Condition three: Intermediary connections of at least two dimensions. The interm
 
 Condition 4: Generate results with dimension labels. The newly generated cross-dimensional entity node must mark the dimension of its connection.
 
-Condition five: The results of the generation are checked through anti-circurality. The chain of dependence generated across the dimensions cannot form a closed ring.
+Condition 5. Cross-domain generation dependencies must pass A.4. Pure cycles cannot justify themselves.
 
 Condition 6: The result of the production may be independently reviewed. Any independent subject can re-execut a cross-dimensional generation along the intermediary 's anchoring path and confirm that the results are consistent.
 
@@ -2723,6 +2710,10 @@ Cross-dimensional generation is a special case in which new phenomena occur at t
 The first generation path is more common. The cross-dimensional generation is its specific application in a multi-dimensional intersection.
 
 ### 13.4 Generation from first principles
+
+For a proposed theoretical entity separate definition, physical mapping, necessary conditions, typical features, aims and actual consequences. Keep examples, counterexamples, boundary cases, alternatives and revision reasons. Finite tests may refute a universal candidate without exhausting its instances.
+
+For “revolution is resistance to oppression”, test whether resistance targets that oppression. Record success separately. Also distinguish proposing an exchange from closing it, asking for help from receiving it, and arriving from moving voluntarily.
 
 The first sex generation path is the mechanism to generate a new validated Li from scratch when there are existing validated Li unable to cover new phenomena. It's not a combination of what is right, or an extension of what already exists. It captures new cain of phenomena directly from the Entity domain, converts it into validated Li and then incorporates the truth hypergraph.
 
@@ -2836,25 +2827,24 @@ Undetermined is divided into two types, corresponding to different causes and di
 
 Type I: anchoring failed.
 
-The entity to which the proposition relates cannot be subjected by anchoring or has no publicly verifiable cain of phenomena. For example: “The French king today is bald. "The French King is an entity that does not exist in the Entity domain, and cannot establish a relationship. This is structured.
+“A million light-years away there is something unobservable, unimaginable, unspeakable and unnameable to us.” Each character can be anchored and the glyphs can have a physical carrier. Even if every term is identifiable, by hypothesis the combined description fails to identify its referent. Distance or temporary invisibility alone does not imply anchoring failure.
 
 Type II: Suspended.
 
-The title is supported by the proposition of phenomena and can be extrapolated from already existing validated Li, but the current condition of the Entity domain observation cannot be fully determined. It cannot be judged to be true or false. It can only be suspended. For example, in 1880, “the speed of light remains constant”. The proposition could not be directly anchoring in the then-Entity domain, but it was anachronizing on Maxwell's equation group, Lorenz's transformation, and the zero results of the experiment that drifted too far. It's not Symbolic domain empty, it's suspended from Validated Li.
+Anchoring and existence are established, a valid derivation is traceable and the target observation is incomplete. The derivation alone cannot supply existence or observation.
 
 Core differences between the two:
 
-|Dimension|Failed anchoring|Suspended judgment|
+|Condition|Anchoring failure|Suspension|
 |---|---|---|
-|Anchor|Cannot be established|Established on validated Li|
-|Chain of phenomena|Absent|Present, observation conditions incomplete|
-|Inference chain|None|Traceable to anchored, validated Li|
-|Status|Structurally undetermined|Awaiting the relevant time|
-|Activation condition|An anchor is established|Observation conditions are met|
+|Referent|Unidentifiable|Anchored|
+|Existence|Not tested|Established|
+|Target observation|Not applicable|Incomplete|
+|Derivation|Cannot replace anchoring|Valid and traceable|
 
 II. Treatment of suspended justice
 
-Suspended judgment has the following characteristics: it is supported by validated Li's conductor chain, has anchoring path and cannot currently complete the Entity domain presence test. It cannot be called a fake, can not be directly judged as true and carries structural credibility markers.
+What is the referent? What establishes its existence in the target interval? Which observation is outstanding? If the second question remains open, stop at the existence test.
 
 This will be done in the following manner:
 
@@ -2935,27 +2925,17 @@ Some undetermined propositions may never be conclusive. This does not constitute
 
 V. Relationship with anti-circurality
 
-Undetermined sex does not trigger anti-circulity check. Anti-circurality check to start before the action is generated and only check if the chain of dependence forms a closed ring. No anchoring nodes do not enter the main chain of reasoning, but they do not trigger logical invalid marks.
+Undecidability alone does not imply logical invalidity. Apply A.4 to distinguish pure cycles from externally anchored ones.
 
 But not anchoring nodes can be used for self-provement. If anchoring nodes are not used to prove that they can be judged, this is a circular argument which triggers anati-circulability check.
 
-VI. Model case: suspense of relativity (1880-1905)
+VI. Observing a prediction of relativity (hypothetical)
 
-Title: “The speed of light remains constant. ”
+Assume two inertial setups in relative motion have operated. Independent records establish the light signals and propagation events. The target is agreement of the measured speeds of light in vacuum to a stated precision.
 
-In 1880, it was decided that:
+Assume the propagation events are anchored and established, with a traceable derivation of the expected measurements from grounded valid principles. Without comparable calibrated results the observation for this test is incomplete. The outcome is suspended undecidability.
 
-Anchoring Path: Maxwell Equation Group, Lorenz Changed, and fare zero results of the experiment. These are the validated Li of anchoring, which together form a chain of reasoning from the Entity domain chain of phenomena to that proposition.
-
-Probability: extremely high. Based on anchoring 'validated Li 's extrapolation, the chain of conduct is traceable and the intermediary is complete of phenomena and no reverses have been found.
-
-Status: Retain to be determined channel. Do not enter the Entity domain reasoning main chain. As input for conditional reasoning, it is indicated that “based on a suspended assumption”. Physicists can extrapolate the conclusions of time inflation, length contraction etc. based on this hang-up assumption, but these findings are similarly marked as suspension.
-
-Activate condition: A new Entity domain observation condition appears. After 1905, the experimental certification was completed and observation conditions were met.
-
-Activated result: from suspended judicial, to witnessed truth. Probability markers are replaced by Entity domain recording.
-
-Note: The suspense of relativity proves that probability is not an empty spin, but a transition from Validated Li to Entity domain. It enables the truth hypergraph to deal with complex propositions that "have been extrapolated from Validated Li, but have not yet completed anchoring" in Entity domain.
+The missing step is the comparison. Detecting light alone cannot establish agreement. When records arrive, retest the scoped claim at that precision and retain the earlier decision. No historical year is being adjudicated.
 
 ### 13.6 Conditions for generating new subsets of Li
 
@@ -3235,7 +3215,7 @@ The second level of integration: the neuronymic reasoning engine.
 
 LLM is responsible for understanding and generating candidates. It receives inputs, generates preliminary responses and extracts factual assertions. The symbol engine is responsible for mapping all-time, anchoring search, anti-circuracy check and timestamp verification. The two work together.
 
-LLM converts the assertion into a map-identifiable query and sends it to the symbol engine. The symbol engine retrieves the corresponding node in the truth hypergraph, follows hyperedge through anchoring path, check timestamp and version numbers, and perform anati-circurality precheck. If it is asserted that the corresponding node is anchoring and is currently valid, return "real". If node does not exist, return "false". If anchoring path is missing, returns 'undetermined'. If relying on chains, returns “logically invalid”.
+The model proposes assertions. The symbolic engine applies A.4, §7.5 and §7.6 per path. Missing nodes trigger §7.4. Even with a node, check the relation, time and observation.
 
 The symbol engine does not generate language. It only makes structural determinations. LLM does not execute anchoring. It only generates candidates. There is a clear division of labour between the two and there is no substitute for each other.
 
@@ -3331,21 +3311,11 @@ This operational form of A.2 incorporates existence and observation times. The j
 
 ### A.4 The anti-circularity axiom
 
-Formula: `True(P, R, T_exist) ⇒ ¬Circle(Dep(P), R, T_exist)`
+`True_obs(P, R, T_exist, T_observe) ⇒ ¬ClosedCycle(Dep(P), R, T_exist)`
 
-Natural language note:
+Check each dependency path used. `ClosedCycle` means it contains a cycle verified to lack any valid external anchor. Mark such purely circular reasoning logically invalid. If one node in a cycle has an independent path to a valid external entity, that cycle passes the pre-check.
 
-`True(P, R, T_exist)` means that proposition P is true in domain R at `T_exist`.
-
-⇒ ¬ Circle( `Dep(P)` , R, `T_exist` : The chain of dependence on the proposition cannot be closed.
-
-`Dep(P)` : proposition P's dependency chain.
-
-Circle( `Dep(P)` , R, `T_exist` : Dependency chain at boundary R, time of existence `T_exist` It's finally going to go around itself.
-
-Complete statement: if the title P is in domain R, time of existence `T_exist` The following sentence is deemed true, so its existence depends on a chain that does not form a closed ring.
-
-Theoretical positioning: a mandatory pre-condition for the VE determination procedure. The proposition that the chain of dependence has a closed ring is directly marked as " Logical invalid" and does not enter anchoring or existential testing.
+Admission alone follows. Separately check what the anchor supports against the referent, relation, scope, time and evidence. See §7.5 for source independence.
 
 ### A.5 Output states
 
@@ -3373,7 +3343,7 @@ Interpretation
 
 True. anchoring, existence and observation have all been established.
 
-False. anchoring succeeds and the existence test establishes absence. An anchor can refer to a theoretical entity such as “the King of France” through a traceable chain of phenomena, including historical kings. The test concerns the specified time window. If the entity does not exist in that window, the verdict is false.
+False. Anchoring succeeds and a required existence condition is sufficiently excluded (§7.5). A lookup miss cannot supply `¬Exists`. This branch requires no further positive witness. See §7.3.2 for negation.
 
 Undetermined due to failed anchoring. No anchoring relation can be established.
 
@@ -3381,7 +3351,7 @@ Outside the adjudication channel. anchoring and existence have been established.
 
 Suspended judgment. anchoring and existence have been established. The observation condition remains unmet, but a traceable inference from validated Li is available.
 
-These are the five mutually exclusive outputs of the VE procedure. The author takes them to cover all outcomes. `HasChain(P, R)` means that proposition P has a traceable chain of inference from validated Li in domain R.
+The five formal outcomes are exclusive per reading, target or relation, domain, interval and path. `HasChain(P, R)` denotes a traceable valid derivation. When existence or chain status is unresolved, record progress and keep unknowns open. See §7.6.
 
 ### A.6 Version control in the truth repository
 
@@ -3489,23 +3459,23 @@ Anchoring is the same: an entity whose life is called True, and only when it's i
 
 Full decision formula: Include time of presence and observation, output witnessed truth.
 
-Anti-circurality axiom: the dependencies chain cannot form a closed ring.
+Anti-circularity. Pre-check each path under A.4.
 
-Logical ineffectiveness: the chain of dependence is closed and does not enter the determination channel.
+Logically invalid. A verified pure cycle lacks a valid external anchor.
 
 Timestamp: Time of existence, time of observation, time of determination.
 
 Existence time: the entity's real time window.
 
-Observation time: the entity is named, observed and completed a time window for anchoring.
+Observation time. When the relevant observation occurred. On reviewing records, also log retrieval, event time and unknowns separately.
 
 Decision time: The moment of execution of the decision, recorded in metadata, does not enter the truth value condition.
 
 Really: anchoring set up, presence set, observation set.
 
-Fake: founding, failure of testing.
+False. Anchored, with a required existence condition excluded on sufficient grounds.
 
-Undetermined : creating relationships cannot be established.
+Anchoring-failure undecidability. The referent cannot be anchored.
 
 Outside the adjudication channel: establishment, presence, incomplete observation and no validated Li push chain.
 
@@ -3645,7 +3615,7 @@ Trace the proposition’s dependencies back to their origins and look for loops.
 
 If the chain is wholly closed without an external anchor, report “logically invalid” and stop.
 
-If it is open or has an external anchor, continue.
+Proceed if there is no cycle or each cycle has a valid external anchor. Review unresolved cases.
 
 Step 2. Decompose the assertion
 
@@ -3665,7 +3635,7 @@ Step 4. Test existence
 
 Check whether E exists at `T_exist`.
 
-If E does not exist, report “false.”
+Sufficient exclusion gives false. If testing is incomplete, record the reason and pause this path (§7.5).
 
 If E exists, continue.
 
@@ -3679,9 +3649,9 @@ Otherwise check for a traceable inference chain from validated Li (HasChain).
 
 If such a chain exists, suspend judgment.
 
-If there is no such chain, report “outside the adjudication channel.”
+If absence of a chain is established, report not entered. Otherwise leave unresolved chain status pending review.
 
-Step 6. Collect the results by domain
+Step 6. Report by domain and path. Preserve opposite sufficient paths with their outcomes and evidence separately.
 
 For propositions involving multiple domains (Entity, Symbolic and Observational), repeat the procedure for each one independently.
 
@@ -3713,9 +3683,9 @@ Author: P. Wang
 
 Project Anchor: https://github.com/PingWang-1984/ve-whitepaper
 
-Release 1.1.1 (Chinese source text 1.0.4)
+Edition 1.1.2 (revision of Chinese source 1.0.4)
 
-Publication date 2026-12-17
+Revised 2026-12-18
 
 ## Copyright and licensing
 

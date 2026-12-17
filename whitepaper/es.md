@@ -1,6 +1,6 @@
 # VE · La verdad de un enunciado
 
-Veritas Enuntiationis · P. Wang · v1.1.1 · 2026-12-17 · Source 1.0.4
+Veritas Enuntiationis · P. Wang · v1.1.2 · 2026-12-18 · Source 1.0.4
 
 [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [English](en.md) · [Français](fr.md) · [Español](es.md)
 
@@ -168,7 +168,7 @@ El proceso de adopción de decisiones para el EV consiste en los siguientes seis
 
 Paso 1: prueba previa de la anticircuralidad
 
-Antes de proceder al procedimiento de decisión, compruebe si existe una dependencia autodireccional o cerrada del anillo en la cadena de anclaje del sujeto PP. Si la cadena de dependencia está cerrada, el sistema no entra en una prueba de seguimiento y se juzga directamente como “lógicamente inválido” y termina el procedimiento. Esta regla se aplica a las proposiciones en todos los idiomas del tema, pero no a la meta-regla del propio marco del VE.
+Para los enunciados del lenguaje objeto, el control previo solo bloquea ciclos cuya falta de anclaje externo se ha confirmado. Cada afirmación aún requiere pruebas. Véase §4.3 para las metarreglas.
 
 Paso 2: Ingrese la propuesta
 
@@ -202,7 +202,7 @@ Genera un informe de valor de la verdad que contiene:
 
 b) Atom claims pending determination of the subject matter and decomposed;
 
-a) La condición de cada afirmación como independiente en cada dimensión (real/falsa/indeterminada);
+Resultado o avance de cada vía en cada ámbito según §7.6.
 
 Marca lógica inválida (si se activa en la primera ronda);
 
@@ -278,7 +278,7 @@ Primero, anclando. Proposición P debe mapear precisamente a una entidad E. Esto
 
 Segundo, existencia. La entidad anclada E debe existir en el dominio R especificado `T_exist` .
 
-Ambas condiciones son necesarias. La falta de anclaje deja la proposición indeterminada. La ausencia establecida lo hace falso. Si el anclaje y la existencia sostienen pero la observación es incompleta, se suspende el juicio o la proposición permanece fuera del canal de adjudicación.
+El anclaje identifica el objeto o la relación que se examina. La existencia se comprueba para un ámbito y tiempo determinados. Distinguir la exclusión confirmada de la prueba incompleta (§7.6).
 
 La consistencia lógica, la alta probabilidad y las creencias de la mayoría son insuficientes. VE requiere tanto anclaje como existencia.
 
@@ -312,7 +312,7 @@ Cinco estados de salida
 
 1. Verdadera (verdad atestiguada). anclaje, existencia y observación se establecen.
 
-2. Falso. anclaje éxitos y la prueba de existencia establece ausencia.
+2. Falso. El anclaje se establece y hay pruebas suficientes para excluir una condición de existencia necesaria.
 
 3. Indeterminado por el anclaje fallido. El ancla no puede ser establecido.
 
@@ -336,13 +336,11 @@ Ejemplos
 
 Einstein murió. Verdadero (verdad atestiguada).
 
-El actual Rey de Francia es calvo. Falso (anclado, con una prueba de existencia negativa).
+«El actual rey de Francia es calvo» y «El actual rey de Francia no es calvo» son falsos bajo la lectura del ámbito de las entidades del §7.3.
 
-La existencia de la constante de Planck depende de la observación consciente. Indeterminado por el anclaje fallido.
+«A un millón de años luz existe algo que no podemos observar, imaginar, describir ni identificar». Si no se puede determinar ningún referente, falla el anclaje en el ámbito de las entidades.
 
-La vida basada en el carbono existe en un exoplaneta sin confirmar en la Vía Láctea. fuera del proceso de evaluación.
-
-La velocidad de la luz era invariable en 1880. Sentencia sostenida (inferencia teórica disponible, observación experimental todavía pendiente).
+Si el anclaje y la existencia constan pero falta la observación, la cadena de derivación distingue los dos últimos resultados. Si la existencia sigue abierta, como en la búsqueda de vida en un planeta, registrar una prueba de existencia incompleta.
 
 Exención de nivel meta
 
@@ -374,9 +372,9 @@ Yo. Principios básicos
 
 El axioma anticircuraciado se puede expresar como una simple regla de decisión:
 
-`True_obs(P, R, T_exist, T_observe) ⇒ ¬Circle(Dep(P), R, T_exist)`
+`True_obs(P, R, T_exist, T_observe) ⇒ ¬ClosedCycle(Dep(P), R, T_exist)`
 
-Esta regla se aplica a las proposiciones en todos los lenguajes del objeto, pero no a las meta-reglas del propio marco del VE. Significa que si se descubre que una proposición es testigo de la verdad bajo los marcadores del dominio R y del tiempo, entonces la cadena de dependencia sobre su existencia debe ser no cíclica.
+Aquí `ClosedCycle` designa un ciclo sin anclaje externo válido. La regla se aplica al lenguaje objeto. Véanse arriba las metarreglas de VE.
 
 II. Procesos operacionales
 
@@ -592,41 +590,9 @@ Por lo tanto, “posiblemente constante” no es sinónimo de “verdad atestigu
 
 IV. Ejemplos de relativismo
 
-En la relatividad, por ejemplo, se deben distinguir cuatro puntos de tiempo:
+Para la relatividad, distinguir los nombres disponibles en su momento, los referentes físicos entonces identificables y las pruebas posteriores.
 
-En ese momento, en 1880, la perspectiva de la sentencia era:
-
-En el sistema de símbolos de 1880, la "relatividad" del firmante aún no ha entrado en dominio simbólico;
-
-En ese momento no había relatividad entre el lenguaje y la cultura.
-
-Por lo tanto, el título no pudo completarse en ese momento, con una salida de "indeterminado".
-
-No es "falso" ni "fuera de adjudicación".
-
-Porque “fuera del proceso de evaluación” requiere que se establezca el anclaje, mientras que entonces no se ha creado el anclaje.
-
-Perspectiva retrospectiva 2026:
-
-Sabemos ahora que la relatividad describe la presencia del relativismo en 1880;
-
-Desde el punto de vista actual, tenía un "atributo potencialmente constante" en 1880.
-
-Sin embargo, el entonces VE no podía exportar este atributo y sólo 'indeterminado'.
-
-Decisión posterior a 1915:
-
-Se observa, denomina, prueba y valida la relación;
-
-La salida es 'verdad atestiguada';
-
-Desde este momento, tiene el atributo “posiblemente constante” en el sentido de la determinación actual: puede seguir siendo cierto en el futuro pero debe ser verificado en tiempo real.
-
-Futuro:
-
-Si el relativismo es falso en el nuevo experimento, entonces se colapsa a "falso" en la prueba VE.
-
-Por lo tanto, la probabilidad de perseverancia depende del punto en que se tome la decisión. La persistencia potencial de la retroactividad debe distinguirse del de la determinación actual y no puede confundirse.
+La ausencia del nombre de una teoría no excluye los fenómenos que describe. Una prueba posterior no demuestra que ya se hubiera realizado la observación. Conservar la decisión original y sus motivos, y registrar por separado lo observado después y su alcance. Véase el ejemplo hipotético del §13.5.
 
 V. Naturaleza dinámica del valor de la verdad
 
@@ -774,7 +740,7 @@ Un teorema, un conjunto de leyes, un concepto cultural y un marco narrativo son 
 
 La determinación del dominio simbólico también está sujeta a la marca de tiempo. La ubicación legal y la coherencia lógica de un símbolo se establece en el sistema lingüístico y la biblioteca cultural dentro de una ventana determinada en un momento dado. El mismo símbolo puede haber adquirido o perdido su lugar legítimo en diferentes momentos, y por lo tanto la decisión de dominio simbólico debe indicar también su tiempo de existencia previsto, texista y Tjudge. La convergencia del punto de partida para Tobserve y Texist en el dominio simbólico es la consecuencia lógica de cómo existe la entidad símbolo y no constituye una desviación de la fórmula central. Aún deben cumplirse las condiciones de observación en la fórmula básica, con un simple etiquetado para la presentación de informes de salida.
 
-Además, la prueba lógica de autoconformidad del dominio simbólico no es un sustituto para el pre-check ananticircurality. Si una cadena de dependencia se forma dentro del dominio simbólico, el sistema no entra en la prueba lógica de autoconformidad sino que es procesada directamente por axioma ananti-circuracy: ninguna etiqueta circular de anclaje externa es lógicamente inválida; hay un bucle de anclaje externo que permite el acceso a canales de determinación subsiguientes. La autoconformidad lógica se aplica solamente a la proposición de que no hay ciclo de dependencia en la cadena.
+Aplicar también A.4 en el ámbito simbólico. Tras la admisión, comprobar la coherencia bajo las definiciones y reglas del sistema.
 
 #### 6.2.3 La independencia de la verdad simbólica
 
@@ -804,7 +770,7 @@ El dominio simbólico se determina como un procedimiento de prueba independiente
 
 La determinación del dominio simbólico también está sujeta a la marca de tiempo. La ubicación legal y la coherencia lógica de un símbolo se establece en el sistema lingüístico y la biblioteca cultural dentro de una ventana determinada en un momento dado. Por lo tanto, el dominio simbólico ' s decisión debe indicar su tiempo de existencia, Texista y Tjudge. En el dominio simbólico, el símbolo 's tiempo de observación Tobserve básicamente coincide con el punto de partida de la presencia texista ' s para que el informe de salida pueda simplificar la etiqueta pero las condiciones para las observaciones deben cumplirse.
 
-Además, el dominio simbólico determinó que también era necesario pasar la prueba previa de ananticircuralidad. Si una cadena de dependencia se forma dentro del dominio simbólico, el sistema no entra en la prueba lógica de autoconformidad sino que es procesada directamente por axioma ananti-circuracy: ninguna etiqueta circular de anclaje externa es lógicamente inválida; hay un bucle de anclaje externo que permite el acceso a canales de determinación subsiguientes. La prueba lógica de autoconformidad se aplica solamente a la proposición de que no hay ciclo de dependencia en la cadena.
+La coherencia simbólica no sustituye el control A.4.
 
 La decisión del dominio simbólico consiste en dos pasos separados:
 
@@ -1058,7 +1024,9 @@ Si al menos un nodo tiene anarquismo, el reciclaje continúa en el canal de dete
 
 Si no hay ancla externa en el ciclo, marquelo como "válido lógico" y decida terminar sin entrar en anclaje de recuperación o pruebas existenciales.
 
-La prueba previa de la anticircuracía no entraña juicios sobre el contenido de la proposición o el examen de sus fuentes. Sólo comprueba si la proposición es lógicamente autosostenible y bajo qué condiciones puede ser anclado externamente.
+Una organización justifica sus reglas por su propia justicia y viceversa. Si un nodo ancla la organización de forma independiente, el ciclo puede pasar el control. El registro de un edificio puede identificarla sin demostrar su justicia. Separar admisión, independencia de fuentes y apoyo a la relación específica.
+
+Una entidad aislada en el grafo no ancla el ciclo. Marcar las vías incompletas para revisión. Volver a comprobar las vías afectadas por nuevas dependencias tras la descomposición.
 
 ### 7.2 Proposición de entrada
 
@@ -1080,7 +1048,7 @@ Los átomos afirman que las tres condiciones siguientes deben cumplirse simultá
 
 Se refiere a una sola entidad o a una única relación.
 
-Cada aserción de átomos apunta a una sola entidad o estructura de relación. Si una reclamación implica múltiples entidades o relaciones al mismo tiempo, debe seguir siendo dividida.
+Una relación puede tener varios participantes. Extraer sus condiciones de existencia conservando la relación, dirección, cuantificadores, alcance de la negación y tiempo.
 
 No contiene locales implícitos no probados.
 
@@ -1132,7 +1100,25 @@ Estos registros se exportan con el informe de valor de la verdad. Los examinador
 
 La afirmación de la descomposición es el punto de partida estructural del proceso de determinación VE. Asegura que VE no se enfrenta a un grupo grande, sin oposición de afirmaciones, sino más bien a un único conjunto de reclamaciones que pueden ser localizadas y probadas independientemente. Las proposiciones no complicadas no permiten el acceso al canal de búsqueda de la verdad.
 
-### 7.4 Búsqueda del repositorio de la verdad para anclas
+#### 7.3.1 Conservar la referencia
+
+Separar afirmaciones explícitas, presupuestos necesarios, lecturas candidatas y condiciones de prueba. Mantener las propuestas del modelo como candidatas y conservar las lecturas mientras persista la ambigüedad.
+
+«Ser» puede expresar clasificación (la fresa es una fruta), correferencia (Lu Xun es Zhou Shuren) o atribución (soy buena persona). Un todo no se identifica con una parte por contenerla. «La muerte es amiga de la humanidad» exige examinar la amistad, su definición y las condiciones para ambas partes.
+
+#### 7.3.2 Instancia actual y negación del predicado
+
+La entidad teórica «rey de Francia» tiene referentes físicos históricos. Ambas frases exigen un titular en el período considerado. Sea `K(x,t)` «x es rey de Francia en t» y `B(x,t)` «x es calvo en t». Solo se indican la existencia requerida y el alcance de la negación.
+
+«El actual rey de Francia es calvo» exige `∃x [K(x,t) ∧ B(x,t)]`. «El actual rey de Francia no es calvo» exige `∃x [K(x,t) ∧ ¬B(x,t)]`.
+
+Se suponen registros institucionales y de titulares suficientes para excluir al rey actual. Ambas frases tienen anclaje y son falsas en el ámbito de las entidades por falta de titular. No se ha observado el pelo de nadie. La negación global «Hoy no existe un rey calvo de Francia» es verdadera con las mismas pruebas.
+
+#### 7.3.3 Pantalla, experiencia y tiempo del suceso
+
+«Acabo de ver en la pantalla que nevaba en Pekín». Solo el hablante confirma su experiencia. Examinar por separado lo mostrado, su significado, dónde y cuándo nevó y la correspondencia con ese suceso. «Acabo» sitúa la consulta. No se presuponen vídeo, emisión en directo ni nieve en toda la ciudad. Fechar existencia, observación y juicio por afirmación.
+
+### 7.4 Consulta del repositorio y anclaje
 
 La consulta de la verdad es el vínculo central en el proceso de determinación del VE entre una “afirmación de la descomposición” y una “determinación existe”. No se ocupa del tema en sí, sino más bien de la entidad a la que se dirige el título y su estado anclaje. La aplicación precisa de este enlace determina directamente si la prueba de presencia posterior tiene un punto de partida legal.
 
@@ -1208,7 +1194,7 @@ El resultado de la búsqueda no es el “real” final o “falso”, sino una m
 
 Si el resultado de la búsqueda es “acuestre”, la afirmación está en la etapa de determinación y VE probará aún más la existencia de la entidad bajo su dominio de contraparte.
 
-Si el resultado de la búsqueda es "inexploración", esta afirmación no produce directamente "indeterminado" sino que está marcado como "potencial nueva entidad" y entra en un proceso para crear una nueva entidad. Una vez que la nueva entidad haya sido establecida y haya entrado en una determinación de existencia, eventualmente producirá “fuera del canal de observación” si la entidad existe pero las observaciones no se completan. El proceso para el establecimiento de la nueva entidad se inicia sobre la base de su dominio afirmado:
+Si no hay registro, iniciar el procedimiento de nueva entidad. Tras el anclaje inicial, comprobar la existencia y aplicar §7.6 a observación y derivación.
 
 Dominio de la Entidad: requiere evidencia observacional o predicciones teóricas comprobables;
 
@@ -1246,11 +1232,13 @@ Existen tres posibilidades para determinar el resultado de un producto:
 
 Existencia: la entidad existe en límites y tiempo de existencia especificados, bajo Texista.
 
-No: la entidad no existe en el límite y tiempo de existencia especificados.
+Ausente. Las pruebas deben excluir la instancia o relación exigida en el ámbito y período indicados.
 
-Endermined: La entidad no puede ser probada bajo condiciones actuales o el camino es incompleto.
+Prueba de existencia incompleta. Registrar lagunas de búsqueda, observación o método. Ninguna basta para establecer la ausencia.
 
-La salida está determinada a existir en el estado intermedio, no en el estado final de determinación VE. Después de entrar en la Sección 7.6, combina las condiciones de observación con el pre-pantallamiento anticircural y, en última instancia, produce cuatro estados oficiales de EV: reales, falsos, indeterminados, fuera del canal de observación. La “existencia” del estado intermedio no es equivalente a la “real” final, y sólo cuando se establezcan las condiciones de observación será posible producir “real”.
+Registrar objeto, relación, ámbito, alcance, intervalo, método, fuente, trazabilidad, cobertura y límites. Justificar la suficiencia de la exclusión. Un plátano refuta «No hay plátanos en la Tierra». Una búsqueda local no permite excluir todos los casos del mundo.
+
+Agrupar copias por origen. Verificar las vías de captura antes de reconocer observaciones independientes. Conservar la incertidumbre. Examinar autenticidad, integridad y pertinencia por separado. El número de fuentes no decide la verdad.
 
 El resultado de la determinación se registrará para el examen posterior al mismo tiempo, en timetamp (Texist, Tobserve, Tjudge), número de versión e identificación de dominio.
 
@@ -1272,9 +1260,7 @@ Determinación del dominio a cubrir R
 
 Estado de anclaje de cada atómico afirmado (anclaje/no anclaje / expirado)
 
-La determinación existe para cada átomo (existencia/no existencia/indeterminada)
-
-Cada átomo reclama el estado de verdad final bajo cada límite (real/ falseado / fuera del escenario de la aserción)
+En cada afirmación y vía registrar prueba de existencia, fundamento de observación, estado de la cadena, resultado o motivo de pausa y código.
 
 Marca lógica inválida (por ejemplo, gatillo)
 
@@ -1288,26 +1274,29 @@ El valor de la verdad triad se enumera por separado en el informe y no encaja en
 
 Formato de salida independiente para valor de verdad tridimensional
 
-|Afirmación atómica|Dominio de las entidades|Dominio simbólico|Dominio de la experiencia vivida|
+|Átomo|Entidades|Simbólico|Observación|
 |---|---|---|---|
-|Aserción 1|Verdadera / falsa / indeterminada / fuera del proceso de evaluación|Verdadera / falsa / indeterminada / fuera del proceso de evaluación|Verdadera / falsa / indeterminada / fuera del proceso de evaluación|
-|Aserción 2|Verdadera / falsa / indeterminada / fuera del proceso de evaluación|Verdadera / falsa / indeterminada / fuera del proceso de evaluación|Verdadera / falsa / indeterminada / fuera del proceso de evaluación|
+|Misma lectura|Cada vía por separado|Separar forma y contenido|Solo quien lo vive|
 
 En la tabla de tres niveles, cada columna representa un límite separado, con filas que representan diferentes átomos afirmando el estado de determinación en diferentes límites. No hay “ ranking de prioridad” entre campos, ni existe una “relación de fusión por defecto”. El modo de ejecución predeterminado del VE a nivel de proyecto, con el dominio Entity como salida prioritaria, se mantiene en el informe como base teórica para la determinación completa de tres niveles.
 
 Lógica de decisión para el estado del valor final de la verdad
 
-El valor de la verdad final del VE está determinado por tres conjuntos de condiciones: estado de anclaje, determinación de presencia, condición observacional.
+La tabla recoge los cinco resultados A.5 por vía y los pasos pendientes. Comprobar primero autoridad y ciclos. Marcar aparte invalidez lógica, falta de autoridad, categoría incompatible, ambigüedad y revisión pendiente.
 
-|Anclaje|Prueba de existencia|Condición de observación|Resultado|
-|---|---|---|---|
-|Establecido|Existe|Cumplida|Verdadero|
-|Establecido|No existe|—|Falso|
-|Establecido|Existe|No cumplida|Fuera del proceso de evaluación|
-|Ausente o fallido|—|—|Indeterminado|
-|Invalidez lógica|—|—|Invalidez lógica|
+|Anclaje|Existencia|Observación|Cadena|Resultado o etapa|
+|---|---|---|---|---|
+|Fallo|—|—|—|Indecidibilidad por fallo de anclaje|
+|Sí|Pendiente|—|—|Prueba incompleta|
+|Sí|Excluida|—|—|Falso|
+|Sí|Consta|Sí|—|Verdadero|
+|Sí|Consta|No|Sí|Indecidibilidad suspendida|
+|Sí|Consta|No|No|No entrada|
+|Sí|Consta|No|Incierta|Verificar la cadena|
 
-Lienario sobre "fuera del proceso de evaluación"
+Si dos vías suficientes apoyan y excluyen la misma afirmación con igual lectura, objeto, ámbito y período, presentar verdadero y falso por separado con sus pruebas. Conservar el conflicto, las revisiones y las versiones anteriores.
+
+Límite de la no entrada
 
 "fuera de la adjudicación" no es "un embalse". Requiere:
 
@@ -1317,13 +1306,11 @@ a) La entidad que se está estableciendo tiene una condición física verificabl
 
 a) La existencia de una prueba aprobada;
 
-Sin embargo, aún no se han completado las observaciones.
+La observación sigue incompleta y se ha confirmado la ausencia de derivación válida trazable.
 
 La existencia de condiciones no es una “posibilidad tecnológica”.
 
-La presencia de arroz de pollo en el Sol no puede ser exportada como "fuera del proceso de evaluación". No hay un modelo teórico o soporte de fenómenos probables, porque el arroz de pollo amarillo no está disponible al sol. Sólo puede exportar "falso" o "indeterminado" en el dominio Entity, que se puede establecer como una expresión legítima en el dominio simbólico.
-
-Del mismo modo, la relatividad de 1880 no podía ser exportada en ese momento como "fuera de adjudicación". Debido a que en el sistema de símbolos de 1880, el firmante aún no ha entrado en dominio simbólico y no se puede crear porque sólo era posible producir 'indeterminado'. No tiene la condición de anchoronismo requerido por “fuera del proceso de evaluación”.
+Distinguir la falta de nombre de la observación pendiente. Si hay nombre sin referente identificable, véase §13.5.
 
 Reglas de escritura grabadas
 
@@ -2042,7 +2029,7 @@ Condición tres: camino de anclaje es trazable. Hyperedge debe llevar un camino 
 
 Condición cuatro: temporizador compatible. La ventana del tiempo en la que los nodos se concentran en todos los nodos debe superponerse. Rey Qin. ∧ Internet no crea una hiperedge legal debido a la incompatibilidad del tiempo.
 
-Estado 5: pasar por anticircuralidad pre-check. La cadena de dependencia hiperedge no puede formar un anillo cerrado.
+Condición 5. Hiperarista — las dependencias deben superar A.4. Un ciclo puro no se justifica a sí mismo.
 
 V. Generación de hiperedge
 
@@ -2190,7 +2177,7 @@ Estado dos: La plantilla en sí no lleva la premisa de incoherencia. La estructu
 
 Condición III: Las plantillas son compatibles con el tipo de nodos fijados. Comer sólo puede servir comestibles, no piedras.
 
-Condición 4: Las plantillas se revisan a través de la anticircuralidad. La cadena de dependencia de la plantilla no puede formar un anillo cerrado.
+Condición 4. Plantilla — las dependencias deben superar A.4. Un ciclo puro no se justifica a sí mismo.
 
 VI. Plantilla de relaciones y proceso de generación de hiperedge
 
@@ -2306,9 +2293,9 @@ VII. Anti-Circularity Inspection
 
 El subconjunto de nivel Li no puede formar un anillo cerrado. A ⊆ B ⊆ C ⊆ Una bloqueada.
 
-La hiperedge transversal no puede formar un anillo cerrado. Si la conexión hiperedge eventualmente se pasa por sí misma y no tiene ancla externa, está marcada como lógica inválida.
+Hiperarista entre ámbitos — las dependencias deben superar A.4. Un ciclo puro no se justifica a sí mismo.
 
-Tampoco es la jerarquía incrustada en una combinación de hiperedge. Toda la cadena está marcada como lógicamente inválida si hay una dependencia de bucle entre la capa anidando y la hiperedge.
+Aplicar el control de anclaje externo A.4 a los ciclos entre niveles e hiperaristas.
 
 Las jerarquías e hiperedges que son comprobadas por ananticircularidad se utilizan para entrar en la cadena principal de razonamiento.
 
@@ -2362,7 +2349,7 @@ Acondicionamiento de anclaje: La participación en los ganglios abstractos debe 
 
 Franquicia de la tensión: relación abstracta lleva el timetamp. La ventana de tiempo para todos los nodos participantes debe ser compatible.
 
-Control anticircuralidad: El abstracto no puede formar un anillo cerrado. “A + B → C,C + D → "A" fue bloqueado.
+Abstracción — las dependencias deben superar A.4. Un ciclo puro no se justifica a sí mismo.
 
 Modo de explotación: Si el nodo participante no comparte caín de características de fenómenos, abstracto está marcado como “extracción ilegal”. Si los resultados abstractos no están disponibles, degradar al símbolo puro.
 
@@ -2380,7 +2367,7 @@ Tiempos de unión: el tiempo de existencia debe ser un intervalo, no un punto de
 
 Control anticirculidad: El proceso no puede definirse por sí mismo.
 
-Modo de descontinuación: no sujeto a observación pública → Downgrade a la proposición del dominio observacional;dispersible → Usando uno simple; bucle → lógica inválida; ninguna elección de fenómenos → Diclina al símbolo puro.
+Tratar los fallos según el tipo de objeto, las condiciones de observación pública y A.4.
 
 Distinción del generador nodal: El generador de nodos maneja entidades discretas y marca independientemente identificables o físicos como nodos. Generador de procesos maneja un proceso continuo, marcando el proceso continuo no dispersible como un nodo físico del proceso. Los dos son complementarios y no sustitutos.
 
@@ -2396,7 +2383,7 @@ Condiciones de anclaje: P y Q deben ser ambas proposiciones ancladoras. La combi
 
 Acoplamiento de Timestamp: Coleccionismo de carga. Las ventanas de tiempo existencial P y Q deben superponerse.
 
-Inspección anticircuralidad: Co-opt no puede formar un anillo cerrado.
+Conjunción — las dependencias deben superar A.4. Un ciclo puro no se justifica a sí mismo.
 
 Modo de carga: Si P o Q no está anclando, la combinación se marca como 'a determinar'. Si P o Q es símbolo seguro, la combinación sólo se puede utilizar internamente en dominio simbólico.
 
@@ -2426,7 +2413,7 @@ Condiciones de anclaje: A y B deben ser completados de anclaje. La cadena del ca
 
 Armario: Una ventana de presencia debe ser anterior o igual a B.
 
-Control anticircuralidad: La cadena de conducta no puede cerrarse. “A → B → C → "A" fue bloqueado.
+Derivación — las dependencias deben superar A.4. Un ciclo puro no se justifica a sí mismo.
 
 Modo de carga: Si Un indeterminado, toda la cadena de empuje está marcada como indeterminada. Si B no tiene una caina visible de fenómenos de conexión con A, la extrapolación está marcada como "no anclando la extrapolación".
 
@@ -2440,7 +2427,7 @@ Condición de anclaje: Todas las ramas deben tener la posibilidad de anclaje en 
 
 Coacción de Timestamp: paresing relación port timetamp. La ventana temporal para la existencia de todas las ramas debe ser compatible.
 
-Control anticircuralidad: El análisis no puede crear un anillo cerrado.
+Disyunción — las dependencias deben superar A.4. Un ciclo puro no se justifica a sí mismo.
 
 Modo inválido: Si una rama no puede acceder, la rama está marcada como "indeterminada", pero la otra rama sigue siendo válida.
 
@@ -2570,7 +2557,7 @@ La generación transversal sin intermediario está marcada como "generación dim
 
 V. Anti-Circularity Inspection
 
-La cadena de dependencia que genera acción no puede formar un anillo cerrado.
+Generación — las dependencias deben superar A.4. Un ciclo puro no se justifica a sí mismo.
 
 Apple. ∈ Fruta, fruta. ∈ Apple. Bloqueado.
 
@@ -2676,7 +2663,7 @@ Condición tres: conexiones intermedias de al menos dos dimensiones. El intermed
 
 Estado 4: Generar resultados con etiquetas de dimensión. El nodo de entidad interdimensional recién generado debe marcar la dimensión de su conexión.
 
-Condición cinco: Los resultados de la generación se revisan a través de la anticircuralidad. La cadena de dependencia generada a través de las dimensiones no puede formar un anillo cerrado.
+Condición 5. Generación entre ámbitos — las dependencias deben superar A.4. Un ciclo puro no se justifica a sí mismo.
 
 Estado 6: El resultado de la producción puede ser revisado independientemente. Cualquier sujeto independiente puede reevaluar una generación interdimensional a lo largo del camino de anclaje del intermediario y confirmar que los resultados son consistentes.
 
@@ -2722,7 +2709,11 @@ La generación transversal es un caso especial en el que ocurren nuevos fenómen
 
 El camino de primera generación es más común. La generación transversal es su aplicación específica en una intersección multidimensional.
 
-### 13.4 Generación de los primeros principios
+### 13.4 Generación a partir de primeros principios
+
+Para una entidad teórica propuesta separar definición, correspondencia física, condiciones necesarias, rasgos típicos, objetivos y consecuencias reales. Conservar ejemplos, contraejemplos, casos límite, alternativas y motivos de revisión. Pruebas finitas pueden refutar una propuesta universal sin agotar los casos.
+
+Para «la revolución es resistencia a la opresión», comprobar si la resistencia se dirige contra esa opresión. Registrar el éxito por separado. Distinguir proponer un intercambio de cerrarlo, pedir ayuda de recibirla y llegar de desplazarse voluntariamente.
 
 El primer camino de generación sexual es el mecanismo para generar una nueva Li validada desde cero cuando existe Li validada no puede cubrir nuevos fenómenos. No es una combinación de lo que es correcto, o una extensión de lo que ya existe. Captura nuevo caín de fenómenos directamente desde el dominio Entity, lo convierte en Li validada y luego incorpora el hipergrama de la verdad.
 
@@ -2836,25 +2827,24 @@ Indeterminado se divide en dos tipos, correspondientes a diferentes causas y tra
 
 Tipo I: anclaje falló.
 
-La entidad a la que se refiere la proposición no puede ser sometida por anclaje o no tiene una caina de fenómenos verificable públicamente. Por ejemplo: “El rey francés hoy es calvo. “El rey francés es una entidad que no existe en el dominio de la Entidad, y no puede establecer una relación. Esto está estructurado.
+«A un millón de años luz existe algo que para nosotros es inobservable, inimaginable, indecible e innombrable». Cada carácter admite anclaje y soporte físico. Aunque se identifique cada término, por hipótesis la combinación no permite identificar su referente. La distancia o la invisibilidad temporal no bastan para que falle el anclaje.
 
 Tipo II: Suspendido.
 
-El título es apoyado por la proposición de fenómenos y puede ser extrapolado de Li validada ya existente, pero la condición actual de la observación del dominio de la Entidad no se puede determinar completamente. No puede ser juzgado como verdadero o falso. Sólo puede suspenderse. Por ejemplo, en 1880, “la velocidad de la luz sigue siendo constante”. La proposición no podría estar directamente anclando en el dominio de entonces Entidad, pero estaba anacrónica en el grupo de ecuación de Maxwell, la transformación de Lorenz y los resultados cero del experimento que se desplazó demasiado lejos. No es dominio simbólico vacío, está suspendido de Validated Li.
+El anclaje y la existencia están establecidos, la derivación válida es trazable y falta la observación requerida. La derivación sola no acredita existencia ni observación.
 
 Diferencias básicas entre los dos:
 
-|Dimensión|Anclaje fallido|juicio suspendido|
+|Condición|Fallo de anclaje|Suspensión|
 |---|---|---|
-|Ancla|No se puede establecer|Establecido en Li validada|
-|Cadena de fenómenos|Absentimiento|presentes, condiciones de observación incompletas|
-|Cadena de referencia|Ninguno|Traceable para Li anclada, validada|
-|Situación|Structurally undetermined|Awaiting the relevant time|
-|Condición de activación|Se establece un ancla|Se cumplen las condiciones de observación|
+|Referente|No identificable|Anclado|
+|Existencia|Sin examinar|Confirmada|
+|Observación objetivo|No aplicable|Incompleta|
+|Derivación|No sustituye el anclaje|Válida y trazable|
 
 II. Tratamiento de la justicia suspendida
 
-El juicio sostenido tiene las siguientes características: está respaldado por la cadena de conductor validada de Li, tiene el camino de anclaje y no puede completar actualmente la prueba de presencia del dominio Entity. No se puede llamar una falsificación, no se puede juzgar directamente como verdadera y lleva marcadores de credibilidad estructural.
+¿Cuál es el referente? ¿Qué acredita su existencia en el intervalo? ¿Qué observación falta? Si la segunda pregunta sigue abierta, detenerse en la prueba de existencia.
 
 Esto se hará de la siguiente manera:
 
@@ -2935,27 +2925,17 @@ Algunas proposiciones indeterminadas pueden nunca ser concluyentes. Esto no cons
 
 V. Relación con la anticircuralidad
 
-El sexo indeterminado no activa el control anticirculidad. Control anticircuralidad para comenzar antes de que la acción se genere y sólo comprobar si la cadena de dependencia forma un anillo cerrado. Ningún nudo anclaje no entra en la cadena principal de razonamiento, pero no activan marcas lógicas inválidas.
+La indecidibilidad por sí sola no implica invalidez lógica. A.4 distingue ciclos puros de ciclos con anclaje externo.
 
 Pero no anclar los ganglios se pueden utilizar para la auto-probación. Si los nodos anclajes no se utilizan para demostrar que pueden ser juzgados, este es un argumento circular que activa la comprobación de la incirculabilidad.
 
-VI. Caso modelo: suspenso de la relatividad (1880-1905)
+VI. Observar una predicción de la relatividad (caso hipotético)
 
-Título: “La velocidad de la luz permanece constante. ”
+Supónganse dos dispositivos inerciales en movimiento relativo que ya funcionaron. Registros independientes acreditan las señales luminosas y su propagación. Se investiga si las velocidades medidas de la luz en el vacío coinciden con la precisión fijada.
 
-En 1880 se decidió que:
+Se suponen los sucesos anclados y establecidos, con derivación trazable de las medidas esperadas desde principios válidos anclados. Sin resultados calibrados comparables falta completar la observación. El resultado es indecidibilidad suspendida.
 
-Sendero de Anclaje: Maxwell Equation Group, Lorenz Changed, y fare cero resultados del experimento. Éstas son la Li validada de anclaje, que juntos forman una cadena de razonamiento de la cadena de dominio de la Entidad de fenómenos a esa proposición.
-
-Probabilidad: extremadamente alta. Basado en anclaje 'validated Li 's extrapolación, la cadena de conducta es trazable y el intermediario está completo de fenómenos y no se han encontrado inversos.
-
-Estado: Retenerse a ser determinado canal. No entre en la cadena principal de razonamiento del dominio Entity. Como aporte para el razonamiento condicional, se indica que “basándose en una suposición suspendida”. Los físicos pueden extrapolar las conclusiones de la inflación del tiempo, la contracción de longitud etc. sobre la base de esta suposición de ahorcamiento, pero estos hallazgos están igualmente marcados como suspensión.
-
-Activar la condición: aparece una nueva condición de observación del dominio Entity. Después de 1905 se completó la certificación experimental y se cumplieron las condiciones de observación.
-
-Resultado activado: de la justicia suspendida, a ser testigo de la verdad. Los marcadores de probabilidad son reemplazados por la grabación de dominio Entity.
-
-Nota: El suspenso de la relatividad demuestra que la probabilidad no es un giro vacío, sino una transición del dominio Validated Li a Entity. Permite que el hipergrafo de la verdad se ocupe de propuestas complejas que "han sido extrapolados de Validated Li, pero aún no han completado el anclaje" en el dominio Entity.
+Falta la comparación. Detectar luz no basta para acreditar la coincidencia. Al llegar los registros, revisar la afirmación con esa precisión y conservar la decisión anterior. No se juzga ningún año histórico.
 
 ### 13.6 Condiciones para generar nuevos subconjuntos de Li
 
@@ -3235,7 +3215,7 @@ El segundo nivel de integración: el motor de razonamiento neuronómico.
 
 LLM es responsable de comprender y generar candidatos. Recibe insumos, genera respuestas preliminares y extrae afirmaciones fácticas. El motor de símbolo es responsable de mapear todo el tiempo, anclando búsqueda, comprobación anticircuracy y verificación de horarios. Los dos trabajan juntos.
 
-LLM convierte la aserción en una consulta identificable con el mapa y lo envía al motor de símbolos. El motor del símbolo recupera el nodo correspondiente en el hipergrafo de la verdad, sigue la hiperedge a través de la vía de anclaje, verifique los tiempos y números de la versión, y realice un precheck de la circunscripción anati. Si se afirma que el nodo correspondiente está anclando y actualmente es válido, devuelve "real". Si el nodo no existe, devuelve "falso". Si falta el camino de anclaje, regresa 'indeterminado'. Si se basa en cadenas, devuelve “lógicamente inválido”.
+El modelo propone afirmaciones. El motor aplica A.4, §7.5 y §7.6 por vía. Un nodo ausente activa §7.4. Incluso con nodo se comprueban relación, tiempo y observación.
 
 El motor de símbolo no genera lenguaje. Sólo hace determinaciones estructurales. LLM no ejecuta anclaje. Sólo genera candidatos. Hay una clara división del trabajo entre los dos y no hay sustituto alguno para el otro.
 
@@ -3331,21 +3311,11 @@ Esta forma operativa de A.2 incorpora tiempos de existencia y observación. El t
 
 ### A.4 El axioma anticircularidad
 
-Fórmula: `True(P, R, T_exist) ⇒ ¬Circle(Dep(P), R, T_exist)`
+`True_obs(P, R, T_exist, T_observe) ⇒ ¬ClosedCycle(Dep(P), R, T_exist)`
 
-Nota de idioma natural:
+Examinar cada vía de dependencia. `ClosedCycle` indica un ciclo sin anclaje externo válido tras verificarlo. Marcar ese razonamiento circular como inválido. Si un nodo del ciclo llega por vía independiente a una entidad externa válida, ese ciclo pasa el control.
 
-`True(P, R, T_exist)` significa que la proposición P es verdadera en el dominio R `T_exist` .
-
-⇒ ¬ Círculo( `Dep(P)` , R, `T_exist` : La cadena de dependencia de la proposición no puede ser cerrada.
-
-`Dep(P)` : la proposición de la cadena de dependencia P.
-
-Círculo( `Dep(P)` , R, `T_exist` : Cadena de dependencia en el límite R, tiempo de existencia `T_exist` Por fin va a girar por sí mismo.
-
-Declaración completa: si el título P está en el dominio R, tiempo de existencia `T_exist` La siguiente frase se considera verdadera, por lo que su existencia depende de una cadena que no forma un anillo cerrado.
-
-Posición teórica: una condición previa obligatoria para el procedimiento de determinación del VE. La proposición de que la cadena de dependencia tiene un anillo cerrado está marcada directamente como "válido lógico" y no entra en anclaje o pruebas existenciales.
+Solo se concede la admisión. Comprobar aparte qué respalda el anclaje según referente, relación, alcance, tiempo y pruebas. Véase §7.5 sobre las fuentes.
 
 ### A.5 Estados de productos
 
@@ -3373,7 +3343,7 @@ Interpretación
 
 Verdadero. Se han establecido el anclaje, la existencia y la observación.
 
-Falso. Se establece el anclaje y se demuestra la ausencia en el intervalo especificado. Por ejemplo, los reyes históricos permiten anclar la entidad teórica «rey de Francia». La prueba de existencia se refiere al período concreto. Si la entidad no existe en ese período, el resultado es falso.
+Falso. Hay anclaje y se excluye con fundamento una condición de existencia necesaria (§7.5). Una búsqueda sin resultados no aporta `¬Exists`. Esta vía no exige otra observación positiva. Véase §7.3.2.
 
 Indeterminado por falta de anclaje. No se puede establecer la relación de anclaje.
 
@@ -3381,7 +3351,7 @@ Fuera del proceso de evaluación. Se han establecido el anclaje y la existencia,
 
 Juicio suspendido. Se han establecido el anclaje y la existencia. Falta la observación, pero hay una cadena de inferencia rastreable a partir de Li validado.
 
-Estos son los cinco productos mutuamente excluyentes del procedimiento VE. El autor los lleva a cubrir todos los resultados. `HasChain(P, R)` significa que la proposición P tiene una cadena de inferencia rastreable de Li validada en el dominio R.
+Los cinco resultados se excluyen para una lectura, objeto o relación, ámbito, intervalo y vía fijos. `HasChain(P, R)` indica una derivación válida trazable. Si se desconoce la existencia o la cadena, registrar el avance sin inferir ausencia. Véase §7.6.
 
 ### A.6 Control de la versión en el repositorio de la verdad
 
@@ -3489,23 +3459,23 @@ La aceptación es la misma: una entidad cuya vida se llama Verdadera, y sólo cu
 
 Fórmula de decisión completa: Incluye tiempo de presencia y observación, la producción fue testigo de la verdad.
 
-Axioma anticircuralidad: la cadena de dependencias no puede formar un anillo cerrado.
+Anticircularidad. Examinar cada vía según A.4.
 
-Ineficacia lógica: la cadena de dependencia está cerrada y no entra en el canal de determinación.
+Inválido lógicamente. Ciclo confirmado sin anclaje externo válido.
 
 Horarios: Tiempo de existencia, tiempo de observación, tiempo de determinación.
 
 Tiempo de existencia: la ventana de tiempo real de la entidad.
 
-Tiempo de observación: la entidad es nombrada, observada y completada una ventana de tiempo para el anclaje.
+Tiempo de observación. Momento de la observación pertinente. Registrar por separado obtención, tiempo del suceso e incógnitas.
 
 Tiempo de decisión: El momento de ejecución de la decisión, registrada en metadatos, no entra en la condición de valor de verdad.
 
 Realmente: anclaje establecido, conjunto de presencia, set de observación.
 
-Falso: fundición, fracaso de las pruebas.
+Falso. Anclaje establecido y exclusión fundada de una condición de existencia necesaria.
 
-Indeterminado : crear relaciones no se puede establecer.
+Indecidibilidad por fallo de anclaje. No se puede anclar el referente.
 
 fuera del proceso de evaluación: establecimiento, presencia, observación incompleta y ninguna cadena de empuje Li validada.
 
@@ -3645,7 +3615,7 @@ Trazar las dependencias de la proposición de regreso a sus orígenes y buscar b
 
 Si la cadena está totalmente cerrada sin un anclaje externo, informe “lógicamente inválido” y deténgase.
 
-Si está abierto o tiene un anclaje externo, continúe.
+Continuar si no hay ciclos o cada ciclo tiene anclaje externo válido. Revisar los casos inciertos.
 
 Paso 2. Descomponer la aserción
 
@@ -3665,7 +3635,7 @@ Paso 4. Existencia de prueba
 
 Compruebe si E existe en `T_exist` .
 
-Si E no existe, el resultado es «falso».
+La exclusión suficiente da falso. Si la prueba está incompleta, registrar el motivo y pausar esta vía (§7.5).
 
 Si E existe, continúe.
 
@@ -3679,9 +3649,9 @@ De lo contrario, compruebe una cadena de inferencia rastreable desde Li validada
 
 Si existe esta cadena, se suspende el juicio.
 
-En caso contrario, indicar «fuera del proceso de evaluación».
+Si se acredita la ausencia de cadena, indicar no entrada. Si queda incertidumbre, dejar en revisión.
 
-Paso 6. Recoger los resultados por dominio
+Paso 6. Informar por ámbito y vía. Conservar por separado resultados y pruebas de vías opuestas suficientes.
 
 Para las proposiciones que implican múltiples dominios (Entidad, Símbolo y Observación), repita el procedimiento para cada uno de forma independiente.
 
@@ -3713,9 +3683,9 @@ Autor: P. Wang.
 
 Proyecto Anchor: https://github.com/PingWang-1984/ve-whitepaper
 
-Versión 1.1.1 (texto chino de referencia 1.0.4)
+Edición 1.1.2 (revisión del texto chino 1.0.4)
 
-Fecha de publicación 2026-12-17
+Revisión del 2026-12-18
 
 ## Derechos de autor y licencias
 

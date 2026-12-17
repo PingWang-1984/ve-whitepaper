@@ -4,7 +4,7 @@
 
 [简体中文](whitepaper/zh-CN.md) · [繁體中文](whitepaper/zh-TW.md) · [English](whitepaper/en.md) · [Français](whitepaper/fr.md) · [Español](whitepaper/es.md)
 
-[白皮书 1.1.1 / Whitepaper](whitepaper/) · [VE Engine 0.4.0](engine/v0.4/) · [Downloads](https://github.com/PingWang-1984/ve-whitepaper/releases/tag/v1.1.1) · [版本说明 / Version notes](whitepaper/releases/v1.1.1.md)
+[白皮书 1.1.2 / Whitepaper](whitepaper/) · [VE Engine 0.4.1](engine/v0.4/) · [Downloads](whitepaper/releases/v1.1.2/) · [版本说明 / Version notes](whitepaper/releases/v1.1.2.md)
 
 **如果一个人和一台机器都相信同一条规则，什么样的观测能让双方改变判断？**
 
@@ -26,13 +26,17 @@ Our goal is a program that can propose such a test and discover conditions both 
 
 [研究札记 · 当全部候选都错了](RESEARCH.md) · [Research note · When all the candidates fail](RESEARCH.md#english)
 
-## 本次发行 · Release 1.1.1
+## 规则校订 · Revision 1.1.2
+
+“当今法国国王是秃头”和“当今法国国王不是秃头”都要先找到在位者。若有充分记录确认当今没有在位者，两个断言均假。单凭检索无结果，检验仍未完成。见 [§7.3.2 和 §7.6](whitepaper/zh-CN.md) 及[校订记录](whitepaper/releases/v1.1.2.md)。
+
+Both predicates in the present-king example require an incumbent. Sufficient evidence excluding that prerequisite makes both claims false. An unsuccessful search leaves existence open. See [the English text](whitepaper/en.md) and [revision notes](whitepaper/releases/v1.1.2.md#english).
 
 | 项目 / Component | 范围 / Scope |
 | --- | --- |
-| [中文底本 1.0.4](whitepaper/zh-CN.md) | 1.1.1 是本次公开发行号。中文理论正文采用作者的 1.0.4 稿。引用时请注明版本及章节。 |
-| [Whitepaper 1.1.1](whitepaper/) | The author’s Chinese 1.0.4 manuscript supplies the text for this public edition. It differs from [1.1.0](https://github.com/PingWang-1984/ve-whitepaper/tree/v1.1.0/whitepaper) in substance. Translations are reading aids. |
-| [Engine 0.4.0](engine/v0.4/) | 中文单句输入、有限的公开取证与分界域报告。Experimental Chinese interface with selected retrieval and reasoning paths. |
+| [中文校订稿 1.1.2](whitepaper/zh-CN.md) | 以作者 1.0.4 为底本校订。引用时请注明版本及章节。 |
+| [Whitepaper 1.1.2](whitepaper/) | This revision builds on [1.1.1](https://github.com/PingWang-1984/ve-whitepaper/tree/v1.1.1/whitepaper) and the author's clarifications. Translations are reading aids. |
+| [Engine 0.4.1](engine/v0.4/) | 中文单句输入、有限的公开取证与分界域报告。Experimental Chinese interface with selected retrieval and reasoning paths. |
 | [Engine 0.1](engine/README.md) | 旧版手工材料与批处理入口。The earlier desktop and batch tools remain available. |
 
 通用规则发现、来源独立性的自动验证、可用的共享真值库和真值超图谱仍在研究中。当前原型无法普遍判定任意复合命题。
@@ -50,7 +54,7 @@ python -m unittest discover -s tests -v
 python app.py
 ```
 
-[五种语言 PDF 与 Markdown / Downloads](whitepaper/releases/v1.1.1/) · [本地同步译本 / Sync translations](whitepaper/README.md#sync) · [提交可复核的反例 / Submit a counterexample](https://github.com/PingWang-1984/ve-whitepaper/issues)
+[五种语言 PDF 与 Markdown / Downloads](whitepaper/releases/v1.1.2/) · [本地同步译本 / Sync translations](whitepaper/README.md#sync) · [提交可复核的反例 / Submit a counterexample](https://github.com/PingWang-1984/ve-whitepaper/issues)
 
 ---
 

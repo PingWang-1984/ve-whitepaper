@@ -37,7 +37,7 @@ main{width:min(990px,94%)}main.active{padding-top:22px}.terms,.realms,.condition
 <div id="info">程序先说明各个词指什么，再检验它们之间的关系。不同读法、时段和亲历者分别记录。<br>可试试同一句话加上书名号，或在前面加“我梦见”。不需要填写时间或材料。</div>
 <div id="msg" role="status"></div>
 <div id="report"></div>
-<footer>VE 0.4 · 本机分析。公共词项和作品名可查询辞典及曲目目录，物种名可查询 Wikidata。请勿输入敏感信息。<br>常规规则无法拆分时会尝试本机模型。模型提出的候选只供复核。退出页面后服务将自动停止。</footer>
+<footer>VE 0.4.1 · 本机分析。公共词项和作品名可查询辞典及曲目目录，物种名可查询 Wikidata。请勿输入敏感信息。<br>常规规则无法拆分时会尝试本机模型。模型提出的候选只供复核。退出页面后服务将自动停止。</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id),main=document.querySelector('main');
@@ -63,13 +63,14 @@ function atom(a){
  '<h3>'+esc(a.claim)+'</h3><p>'+esc(a.reason)+'</p>';
  if(a.proposal)out+='<p class="muted">'+Object.entries(a.proposal).filter(([,v])=>v).map(([k,v])=>esc(k)+'　'+esc(v)).join('　·　')+'</p>';
  if(a.support||a.refute)out+='<div class="conditions"><div><b>成立条件</b><span>'+esc(a.support)+'</span></div><div><b>排除条件</b><span>'+esc(a.refute)+'</span></div></div>';
- const foot=[a.scope,a.requires.length?'依赖 '+a.requires.join('、'):''].filter(Boolean);
+ const foot=[a.scope,a.reason_code,a.requires.length?'依赖 '+a.requires.join('、'):''].filter(Boolean);
  if(foot.length||a.evidence.length)out+='<div class="mini">'+esc(foot.join(' · '))+'　'+a.evidence.map((linkUrl,i)=>link(linkUrl,'原件 '+(i+1))).join('　')+'</div>';
  return out+'</article>';
 }
 function draw(r){
  const top=r.verdict?pill(r.verdict):'<b class="state">'+esc(r.state)+'</b>';
  let content='<section class="panel top"><div class="bar">'+top+'<div class="lead">'+esc(r.reading||r.claim)+'</div></div>';
+ if(r.lineage&&r.proofs.length>1)content+='<p class="muted">已标识来源组 '+Object.keys(r.lineage.groups).length+' · 上游不明 '+r.lineage.unknown.length+' · 独立性尚未证实，保留每条路径。</p>';
  if(r.summary)content+='<p>'+esc(r.summary)+'</p>';
  if(r.atoms.length>1)content+='<div class="overview">'+r.atoms.map(a=>'<button data-jump="'+a.id+'">'+esc(a.label)+(a.verdict?pill(a.verdict):'<small>'+esc(a.status)+'</small>')+'</button>').join('')+'</div>';
  if(r.frame.length)content+='<div class="frame">'+r.frame.map(x=>'<span><small>'+esc(x.role)+'</small> '+esc(x.text)+'</span>').join('')+'</div>';
