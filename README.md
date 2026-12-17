@@ -1,43 +1,56 @@
-# VE · Veritas Enuntiationis
+# VE · Veritas Enuntiationis · 句式之真
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22899298.svg)](https://doi.org/10.5281/zenodo.22899298)
 
-[Try the Python engine](engine/README.md) · [中文运行指南](engine/README.zh-CN.md) · [Whitepaper 1.1.0](whitepaper/) · [Releases](https://github.com/PingWang-1984/ve-whitepaper/releases)
-
-**VE (Veritas Enuntiationis)** is a framework for executable truth-value adjudication. It records which claim was tested, what evidence was available and why a judgment was reached.
-
-## VE whitepaper 1.1.0 · 句式之真
-
 [简体中文](whitepaper/zh-CN.md) · [繁體中文](whitepaper/zh-TW.md) · [English](whitepaper/en.md) · [Français](whitepaper/fr.md) · [Español](whitepaper/es.md)
 
-[PDFs and offline Markdown bundle](whitepaper/releases/v1.1.0/) · [中文 PDF](whitepaper/releases/v1.1.0/VE-v1.1.0-zh-CN.pdf) · [English PDF](whitepaper/releases/v1.1.0/VE-v1.1.0-en.pdf)
+[白皮书 1.1.1 / Whitepaper](whitepaper/) · [VE Engine 0.4.0](engine/v0.4/) · [Downloads](https://github.com/PingWang-1984/ve-whitepaper/releases/tag/v1.1.1) · [版本说明 / Version notes](whitepaper/releases/v1.1.1.md)
 
-The Chinese original and four editions cover all fifteen chapters and appendices A–C. French and Spanish are machine translations. Start with §4.2 for the three verdicts, §7 for the worked example, or Appendix C for the test procedure. [Update translations locally](whitepaper/README.md#sync).
+**如果一个人和一台机器都相信同一条规则，什么样的观测能让双方改变判断？**
 
-The paper describes the proposed rules. Engine 0.1 retains more detailed status labels. See §7.6 for the mapping. The shared repository and hypergraph are research designs.
+VE 研究有限的观测者如何从物理现象中抽离规则，再用可独立复核的观测检验这些规则。面对一句自然语言断言，判定者需要说明它指向什么、在哪个界域和时间窗口内成立、什么材料足以支持或排除它，以及检验停在了哪一步。
 
-## VE Engine 0.1
+**What observation could change our minds if both the researcher and the model agreed on the wrong rule?**
 
-If a box is partly obscured and an observer sees no red ball, can the observer conclude that the box contains no red ball? VE records incomplete evidence separately from a negative finding. The [research prototype](engine/) includes a Chinese desktop interface, a JSONL batch runner and a local SQLite history. The rule tests run without a model or API key.
+VE studies how finite observers derive rules from physical phenomena and test them against independently checkable observations. A judgment identifies the claim, its domain and time window, the evidence for or against it, and any question the evidence leaves open.
+
+## 从物到理 · From observation to a rule
+
+假设每次观察时，你都面向北方，左手边的石头也恰好都在西边。“在左边”和“在西边”就能解释同一批记录。多看一千次也未必能区分它们。让石头留在原处，转身面向南方，两条规则才给出相反的预期。
+
+我们希望程序能主动找出这样的检验。更难的一步，是让它发现提出者和模型共同遗漏的条件。即使所有候选规则给出同一答案，仍应允许一条来源独立、对象明确的反例迫使我们重审问题。第三个人应当能够沿着记录复核这次修订，无须先接受我们的定义。
+
+Imagine that every observation was made facing north. A stone on your left was always to the west. A thousand more observations in the same orientation could still leave both rules intact. Leave the stone in place and turn south. The rules now make different predictions.
+
+Our goal is a program that can propose such a test and discover conditions both the author and the model overlooked. An independent reviewer should be able to trace why a counterexample led to a revision, even if they disagree with the original definition.
+
+[研究札记 · 当全部候选都错了](RESEARCH.md) · [Research note · When all the candidates fail](RESEARCH.md#english)
+
+## 本次发行 · Release 1.1.1
+
+| 项目 / Component | 范围 / Scope |
+| --- | --- |
+| [中文底本 1.0.4](whitepaper/zh-CN.md) | 1.1.1 是本次公开发行号。中文理论正文采用作者的 1.0.4 稿。引用时请注明版本及章节。 |
+| [Whitepaper 1.1.1](whitepaper/) | The author’s Chinese 1.0.4 manuscript supplies the text for this public edition. It differs from [1.1.0](https://github.com/PingWang-1984/ve-whitepaper/tree/v1.1.0/whitepaper) in substance. Translations are reading aids. |
+| [Engine 0.4.0](engine/v0.4/) | 中文单句输入、有限的公开取证与分界域报告。Experimental Chinese interface with selected retrieval and reasoning paths. |
+| [Engine 0.1](engine/README.md) | 旧版手工材料与批处理入口。The earlier desktop and batch tools remain available. |
+
+通用规则发现、来源独立性的自动验证、可用的共享真值库和真值超图谱仍在研究中。当前原型无法普遍判定任意复合命题。
+
+General rule discovery, automatic verification of source independence, a shared truth repository and a truth hypergraph remain research goals. The prototype has limited coverage of compound claims.
+
+## 试运行 · Quick start
+
+Use Python 3.10 or later. The interface is in Chinese. Public queries can send extracted terms to external services. Use synthetic or public material only. [运行说明与隐私边界 / Guide and limits](engine/v0.4/README.md)
 
 ```sh
 git clone https://github.com/PingWang-1984/ve-whitepaper.git
-cd ve-whitepaper/engine
-python -m unittest -v
-python batch.py examples.jsonl results.jsonl
+cd ve-whitepaper/engine/v0.4
+python -m unittest discover -s tests -v
+python app.py
 ```
 
-To open the desktop app, run `python desktop.py` with Tk installed. For a guided example, see the [engine guide](engine/README.md). The optional model runs locally through Ollama. Model output requires review before it can become an approved record.
-
-## Framework
-
-- **Three-domain separation** — Entity, Symbolic, Observational
-- **Anchoring** — Truth requires an entity anchor
-- **Anti-circularity** — The engine checks the supplied dependencies for closed loops without independent anchors
-- **Timestamps** — Exist-time and observe-time as distinct conditions
-- **Versioning** — Every adjudication is traceable and revisable
-
-See the [version notes](whitepaper/releases/v1.1.0.md) for changes to the whitepaper.
+[五种语言 PDF 与 Markdown / Downloads](whitepaper/releases/v1.1.1/) · [本地同步译本 / Sync translations](whitepaper/README.md#sync) · [提交可复核的反例 / Submit a counterexample](https://github.com/PingWang-1984/ve-whitepaper/issues)
 
 ---
 

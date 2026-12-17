@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>VE · 自动判定</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#183b36;font:15px/1.7 "Microsoft YaHei UI","PingFang SC",sans-serif}button,input{font:inherit;color:inherit}button,summary{cursor:pointer}button{background:none;border:0;padding:6px 10px;border-radius:7px}button:hover{background:#e3eeea}button:disabled{opacity:.55;cursor:wait}a{color:#116f5a;text-underline-offset:4px}header,.bar,.row,.meta,.ops{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header{padding:16px 5%;background:white;border-bottom:1px solid #dce4de;font-weight:600}header b{font:bold 26px Georgia;background:#153f36;color:#fff;padding:5px 10px;letter-spacing:-2px;border-radius:7px}header span{font-weight:400;font-size:13px;color:#637b72}header button{margin-left:auto;font-weight:400;font-size:13px}main{width:min(920px,92%);margin:auto;padding:clamp(56px,13vh,160px) 0 60px}main.active{padding-top:34px}h1{font-size:clamp(25px,4vw,36px);font-weight:600;letter-spacing:.4px;margin:0 0 18px}.active h1{display:none}
+form{display:flex;background:white;border:1px solid #b6cfc4;border-radius:13px;padding:10px;box-shadow:0 7px 22px #2c563c0a}form:focus-within{border-color:#418470;box-shadow:0 0 0 3px #d6e9e1}input{flex:1;min-width:0;padding:9px 11px;border:0;outline:none;font-size:18px;background:transparent}input::placeholder{color:#83978f}
+#submit{background:#0e6554;color:white;padding:11px 22px;white-space:nowrap;font-weight:600}#submit:hover{background:#145447}
+#quick{margin:16px 0 22px;display:flex;flex-wrap:wrap;gap:7px}#quick button{background:#e6efe9;font-size:13px;padding:6px 11px;color:#365d50}#quick button:hover{background:#cee0d7}.active #quick{margin:10px 0 18px}.active #quick button{background:transparent;padding:3px 7px}
+#info,small,.mini,.meta,details,.muted{font-size:13px;color:#5f776f}#info{max-width:810px;padding:6px 0}.active #info{display:none}
+.panel{padding:21px 25px;border-radius:13px;border:1px solid #d7e3da;background:#fff;overflow-wrap:anywhere}.top{border-top:4px solid var(--tone,#648175)}.good{--tone:#05654c;--bg:#e2f3e9}.bad{--tone:#a14234;--bg:#faebe9}.unknown{--tone:#88591f;--bg:#faf1dd}.badge{background:var(--bg);color:var(--tone);border-radius:7px;font-weight:600;padding:2px 10px;display:inline-block;white-space:nowrap}.bar{justify-content:space-between}.bar .badge{font-size:25px;padding:2px 16px}.lead{font-size:19px;font-weight:600;flex:1;min-width:180px}.meta{margin-top:12px;border-top:1px solid #e3ebe6;padding-top:10px}.meta span+span{margin-left:auto}h2{margin:24px 0 10px;font-size:17px;letter-spacing:.2px}h3{margin:10px 0 3px;font-size:17px;font-weight:600}p{margin:7px 0}.record+.record{border-top:1px solid #e1eae4;margin-top:18px;padding-top:18px}.record .row{font-size:13px}.record .row a{margin-left:auto}details{margin-top:10px}summary{color:#276958}details p{margin:4px 0}.mini{padding:9px 0 3px}code{font:12px/1.6 Consolas,monospace;overflow-wrap:anywhere}.ops{margin-top:14px;justify-content:flex-end}.ops button{background:white;border:1px solid #d1dfd8;font-size:13px}footer{margin-top:28px;padding-top:15px;border-top:1px solid #dae5dd;color:#657c72;font-size:12px}.waiting{color:#146a57;font-size:17px}#msg{margin:15px 0}#msg:empty{display:none}
+@media(max-width:610px){input{font-size:16px;padding:6px}#submit{padding:8px 12px}form{padding:6px}.panel{padding:15px}.record .row a{margin-left:0}.meta{display:block}.meta span{display:block}.bar .badge{font-size:22px}.lead{font-size:16px}header{padding:10px 4%}header span{display:none}main{padding-top:56px}main.active{padding-top:20px}.row{gap:6px}#quick button{font-size:12px}}
+main{width:min(990px,94%)}main.active{padding-top:22px}.terms,.realms,.conditions{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{padding:15px 20px;background:white;border:1px solid #d7e3da;border-radius:11px;overflow-wrap:anywhere}
+.card b{font-size:18px}.card p{margin:4px 0}.realms{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:15px;gap:8px}
+.realms>div{background:#f3f5f3;padding:10px 12px;border-radius:7px;color:#5b726a;display:flex;flex-wrap:wrap;gap:4px 10px;align-content:flex-start;font-size:13px}
+.realms .used{background:#e5f2ec;color:#12594d}.realms small{font-size:12px;line-height:1.5}.realms b{font-size:14px}
+.frame{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600;border-top:1px solid #e2ece7;padding-top:11px;margin-top:12px}
+.frame small,h2 small{font-weight:400;margin-right:4px}h2 small{margin-left:8px}.state{background:#eef0f7;color:#435681;padding:2px 10px;border-radius:6px;font-size:13px}.bar .state{font-size:17px;padding:5px 12px}
+.conditions{margin-top:9px;gap:14px;padding:10px 14px;background:#f5f7f4;border-radius:6px;font-size:13px;color:#39564d}
+.conditions b{display:block;color:#07654c}.conditions div+div b{color:#914630}
+.principle{padding:0 0 12px 0;margin:0 0 16px;border-bottom:1px solid #dbe6de}
+.mono{font:600 14px Consolas,monospace}.record .row{font-size:14px}.record .row b{margin-right:2px}
+#report{overflow-wrap:anywhere}.top{border-top-color:#18695a}.panel{padding:18px 22px}h2{margin:16px 0 8px}
+@media(max-width:660px){.terms,.realms,.conditions{grid-template-columns:1fr;gap:6px}.realms>div{padding:7px 9px}.panel,.card{padding:14px}.lead{font-size:15px}.bar .state{font-size:14px}.record h3{font-size:16px}.active #quick{gap:3px}.active #quick button{font-size:11px}}
+.overview{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:10px 0 3px}
+.overview button{display:flex;align-items:center;gap:7px;padding:3px 8px;background:#f5f7f6;font-size:13px}
+.overview button:hover{background:#dceee7}.overview .badge{font-size:13px}.realms small{flex-basis:100%}
+.record{scroll-margin-top:15px}.record.flash{background:#f3faf4}
+</style></head>
+<body>
+<header><b>VE</b>三界判定 <span>0.4</span><button id="exit">退出程序</button></header>
+<main><h1>输入一句想核验的话</h1>
+<form><input aria-label="要核验的句子" autocomplete="off" autofocus id="sentence" required maxlength="130" placeholder="输入一句话，按回车检验"><button id="submit">判定 ↵</button></form>
+<div id="quick"></div>
+<div id="info">程序先说明各个词指什么，再检验它们之间的关系。不同读法、时段和亲历者分别记录。<br>可试试同一句话加上书名号，或在前面加“我梦见”。不需要填写时间或材料。</div>
+<div id="msg" role="status"></div>
+<div id="report"></div>
+<footer>VE 0.4 · 本机分析。公共词项和作品名可查询辞典及曲目目录，物种名可查询 Wikidata。请勿输入敏感信息。<br>常规规则无法拆分时会尝试本机模型。模型提出的候选只供复核。退出页面后服务将自动停止。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),main=document.querySelector('main');
+let saved=null,busy=false,job=0;
+const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const pill=v=>'<span class="badge '+(v==='真'?'good':v==='假'?'bad':'unknown')+'">'+esc(v)+'</span>';
+const link=(url,txt)=>'<a rel="noreferrer noopener" target="_blank" href="'+esc(url)+'">'+esc(txt)+' ↗</a>';
+const dt=t=>t.slice(0,19).replace('T',' ');
+function path(p){
+ const trace=p.trace.map(t=>'<p>'+link(t.url,new URL(t.url).hostname)+'　'+esc(t.mode)+' · '+dt(t.fetched)+'</p><code>SHA-256　'+esc(t.sha256)+'</code>').join('');
+ return '<div class="record"><div class="row">'+(p.verdict?pill(p.verdict):'<span class="muted">不参与判真</span>')+esc(p.method)+link(p.url,p.source)+'</div><h3>'+esc(p.fact)+'</h3>'+
+ (p.reason?'<p>'+esc(p.reason)+'</p>':'')+'<p class="muted">'+esc(p.note)+'</p><details><summary>查看取证路径</summary><p>'+esc(p.locator)+'</p>'+trace+'</details></div>';
+}
+const grid=(items,cl='terms')=>'<div class="'+cl+'">'+items.join('')+'</div>';
+function term(t){
+ const content=t.senses.length?esc(t.senses[0].slice(0,110))+(t.senses[0].length>110?'…':''):'没有取到可定位的释义。';
+ return '<div class="card"><div class="row"><small>'+t.id+' · '+esc(t.role)+'</small><b>'+esc(t.term)+'</b><small>'+esc(t.type)+'</small></div><p>'+content+'</p>'+
+ (t.url?'<details><summary>核对释义与其他义项</summary><p>'+esc(t.definition)+'</p>'+t.senses.slice(1).map(x=>'<p>'+esc(x)+'</p>').join('')+link(t.url,'萌典 · '+t.title)+' · '+dt(t.trace[0].fetched)+'</details>':'')+'</div>';
+}
+function atom(a){
+ const status=a.verdict?pill(a.verdict)+(a.status!==a.verdict?'<small>'+esc(a.status)+'</small>':''):'<span class="state">'+esc(a.status)+'</span>';
+ let out='<article class="record" id="'+a.id+'"><div class="row"><small class="mono">'+a.id+'</small><b>'+esc(a.label)+'</b>'+status+'<small>'+esc(a.domain)+'</small></div>'+
+ '<h3>'+esc(a.claim)+'</h3><p>'+esc(a.reason)+'</p>';
+ if(a.proposal)out+='<p class="muted">'+Object.entries(a.proposal).filter(([,v])=>v).map(([k,v])=>esc(k)+'　'+esc(v)).join('　·　')+'</p>';
+ if(a.support||a.refute)out+='<div class="conditions"><div><b>成立条件</b><span>'+esc(a.support)+'</span></div><div><b>排除条件</b><span>'+esc(a.refute)+'</span></div></div>';
+ const foot=[a.scope,a.requires.length?'依赖 '+a.requires.join('、'):''].filter(Boolean);
+ if(foot.length||a.evidence.length)out+='<div class="mini">'+esc(foot.join(' · '))+'　'+a.evidence.map((linkUrl,i)=>link(linkUrl,'原件 '+(i+1))).join('　')+'</div>';
+ return out+'</article>';
+}
+function draw(r){
+ const top=r.verdict?pill(r.verdict):'<b class="state">'+esc(r.state)+'</b>';
+ let content='<section class="panel top"><div class="bar">'+top+'<div class="lead">'+esc(r.reading||r.claim)+'</div></div>';
+ if(r.summary)content+='<p>'+esc(r.summary)+'</p>';
+ if(r.atoms.length>1)content+='<div class="overview">'+r.atoms.map(a=>'<button data-jump="'+a.id+'">'+esc(a.label)+(a.verdict?pill(a.verdict):'<small>'+esc(a.status)+'</small>')+'</button>').join('')+'</div>';
+ if(r.frame.length)content+='<div class="frame">'+r.frame.map(x=>'<span><small>'+esc(x.role)+'</small> '+esc(x.text)+'</span>').join('')+'</div>';
+ content+=grid(r.domains.map(x=>'<div class="'+(x.ids.length?'used':'')+'"><b>'+esc(x.domain)+'</b><span>'+esc(x.ids.join(' · ')||'无独立断言')+'</span>'+(x.ids.length?'':'<small>'+esc(x.note)+'</small>')+'</div>'),'realms')+'</section>';
+ if(r.terms.length)content+='<h2>词项指认 <small>释义只用于固定读法</small></h2>'+grid(r.terms.map(term));
+ if(r.atoms.length)content+='<h2>逐项检验 <small>'+r.atoms.length+' 项</small></h2><section class="panel">'+(r.condition?'<p class="principle">'+esc(r.condition)+'</p>':'')+r.atoms.map(atom).join('')+'</section>';
+ if(r.notes.length)content+='<div class="mini">'+r.notes.map(n=>'<p>'+esc(n)+'</p>').join('')+'</div>';
+ if(r.proofs.length)content+='<h2>采用的证据 <small>只支持对应的断言</small></h2><section class="panel">'+r.proofs.map(path).join('')+'</section>';
+ if(r.hints.length)content+='<h2>旁证</h2><section class="panel">'+r.hints.map(path).join('')+'</section>';
+ if(r.sources.length)content+='<details><summary>取证记录 · '+r.sources.length+' 份材料</summary>'+r.sources.map(t=>'<p>'+link(t.url,new URL(t.url).hostname+decodeURI(new URL(t.url).pathname))+' · '+esc(t.mode)+' · '+dt(t.fetched)+'</p>').join('')+'</details>';
+ content+='<div class="meta"><span>'+esc(r.parser)+'　'+esc(r.period)+'　'+esc(r.window)+'</span><span>判定于 '+dt(r.judged)+' · 北京时间</span></div>';
+ $('report').innerHTML=content+(r.private?'<div class="mini">含私人体验或私人表述，仅在此页显示，不提供公共报告导出。</div>':'<div class="ops"><button id="refresh">重新联网核验</button><button id="save">保存判定报告</button></div>');
+ for(const b of document.querySelectorAll('[data-jump]')) b.onclick=()=>{const a=$(b.dataset.jump);a.scrollIntoView({block:'start',behavior:'smooth'});a.classList.add('flash');setTimeout(()=>a.classList.remove('flash'),1400);};
+ if(r.private)return;
+ $('refresh').onclick=()=>run(true);
+ $('save').onclick=()=>{const a=document.createElement('a');a.download='VE-'+r.judged.slice(0,19).replace(/[:T]/g,'-')+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+}
+async function run(refresh=false){
+ const claim=$('sentence').value.trim();if(!claim||busy)return;
+ const id=++job;main.classList.add('active');busy=true;$('submit').disabled=true;$('report').innerHTML='';
+ $('msg').innerHTML='<p class="waiting">正在拆分断言，核对指称、关系和证据…</p>';
+ try{
+ const res=await fetch('judge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({claim,refresh})});
+ const r=await res.json();if(id!==job)return;
+ if(!res.ok||r.error)throw Error(r.error||'检验未完成');
+ saved=r;$('msg').textContent='';draw(r);
+ }catch(e){if(id===job)$('msg').textContent='核验没有完成。如本地服务已退出，请重新打开“启动 VE”。';}
+ finally{if(id===job){busy=false;$('submit').disabled=false;}}
+}
+function clear(){++job;busy=false;$('submit').disabled=false;$('report').innerHTML='';$('msg').textContent='';saved=null;main.classList.remove('active');}
+$('sentence').oninput=clear;
+document.querySelector('form').onsubmit=e=>{e.preventDefault();run();};
+for(const t of ['死亡是歌曲','人类在2026年灭绝了','《死亡》是歌曲','我梦见人类灭绝了','太阳是恒星','苹果这种水果在地球存在。']){
+ const b=document.createElement('button');b.textContent=t;b.onclick=()=>{clear();$('sentence').value=t;run();};$('quick').append(b);
+}
+const alive=setInterval(()=>fetch('alive',{method:'POST'}).catch(()=>clearInterval(alive)),60000);
+$('exit').onclick=async()=>{clearInterval(alive);++job;await fetch('exit',{method:'POST'}).catch(()=>{});main.innerHTML='<p>本地服务已退出，可以关闭此页面。</p>';$('exit').disabled=true;};
+</script></body></html>

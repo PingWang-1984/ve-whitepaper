@@ -1,5 +1,7 @@
 # VE 判定工作台 0.1
 
+新版 [VE Engine 0.4.0](v0.4/README.md) 提供中文单句判定。本页保留 0.1 的手工核验与批处理说明。
+
 [English](README.md) · [白皮书](https://github.com/PingWang-1984/ve-whitepaper/releases) · [软件授权](LICENSING.md)
 
 VE 根据给定材料逐条检验断言，并记录无法下结论的原因。版本 0.1 实现了 VE 的部分判定规则。它不能自行确认外部材料的真实性。校准案例和测试材料不作为新事实。

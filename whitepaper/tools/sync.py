@@ -60,11 +60,14 @@ def rebuild(s, values):
     return prefix(s)+values[0]
 
 def frozen(s):
-    return (s.startswith((chr(96),"[简体中文]","Veritas Enuntiationis ·")) or
+    return (re.fullmatch(r"`[^`]*`",s) is not None or
+            s.startswith(("[简体中文]","Veritas Enuntiationis ·")) or
             not re.search(r"[\u3400-\u9fffA-Za-zÀ-ÿ]",s) or
             s in {"K","S","D","Abst","Flow","T_exist","T_observe","T_judge","x ∈ S","S ⊆ T","T ⊃ S","H(V, R)","A1","A2","A3"})
 
 def structure(a,b):
+    if "<unk>" in b or re.search(r"[\x00-\x09\x0b-\x1f]",b):
+        raise ValueError("Invalid translation token: "+b[:64])
     if not b.strip() or prefix(a)!=prefix(b) or a.startswith("|")!=b.startswith("|"):
         raise ValueError("Block mismatch: "+b[:64])
     if a.startswith("|") and [l.count("|") for l in a.splitlines()]!=[l.count("|") for l in b.splitlines()]:
@@ -80,7 +83,11 @@ def translate(lang,items):
     if lang=="zh-TW":
         from opencc import OpenCC
         convert=OpenCC("s2twp").convert
-        return {s:s if frozen(s) else convert(s) for s in items}
+        def traditional(s):
+            if frozen(s):return s
+            parts=re.split(r"(`[^`]*`|\]\([^)]+\)|https?://\S+)",s)
+            return "".join(x if i%2 else convert(x) for i,x in enumerate(parts))
+        return {s:traditional(s) for s in items}
     lex=json.loads((ROOT/"terms.json").read_text(encoding="utf8"))[lang]
     out={s:lex.get(s,s) for s in items if frozen(s) or s in lex}
     todo=[s for s in items if s not in out]
@@ -91,7 +98,7 @@ def translate(lang,items):
     mt=ctranslate2.Translator(str(path/"model"),device="cpu",compute_type="int8",intra_threads=3)
     def cut(s):
         # Keep URLs, math notation, section references and stable identifiers intact.
-        parts=re.split(r"(\[[^\]]+\]\([^)]+\)|https?://\S+|[\w+.-]+@[\w.-]+|\x60[^\x60]*\x60|On\(c,m,s,Te\)|\b(?:T_judge|T_exist|T_observe|P_[ESO]|R_[ESO])\b)",s)
+        parts=re.split(r"(\[[^\]]+\]\([^)]+\)|https?://\S+|[\w+.-]+@[\w.-]+|\x60[^\x60]*\x60|On\(c,m,s,Te\)|[⇔⇒∧∃∀∈⇏⊆⊃⊊∩∪⊂∉∅∧∨¬→≠≥≤⊗↦⟶↝]+|\b(?:T_judge|T_exist|T_observe|P_[ESO]|R_[ESO])\b)",s)
         for i,p in enumerate(parts):
             if i%2:yield True,p
             else:

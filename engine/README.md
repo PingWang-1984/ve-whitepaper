@@ -1,5 +1,7 @@
 # VE Engine 0.1
 
+[VE Engine 0.4.0](v0.4/README.md) is the current single-sentence research prototype. This page documents the earlier desktop and batch tools.
+
 [中文运行指南](README.zh-CN.md) · [Framework and papers](../README.md) · [Software licensing](LICENSING.md)
 
 VE Engine is an experimental Python implementation of selected rules from **Veritas Enuntiationis**. Give it a claim, a time window and, when available, a source and observation. It produces a report for each assertion, including its domain, the evidence used and the reason for the result. The current interface and language heuristics are in Chinese.
