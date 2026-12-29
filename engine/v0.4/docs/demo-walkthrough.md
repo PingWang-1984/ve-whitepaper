@@ -63,9 +63,12 @@ A、B、C 均为虚构记录。同时给出 B 和 C 时，程序分别保留两�
 
 ### 三组失败的一键离线复现
 
-从仓库根目录执行：
+为复现下述冻结结果，使用包含该脚本的固定提交（审阅期间 main 可能尚未包含新文件）：
 
 ```sh
+git clone https://github.com/PingWang-1984/ve-whitepaper.git
+cd ve-whitepaper
+git checkout ae80291fda7a207ea00e18b6901425f76bc97dfe
 python -B -X utf8 engine/v0.4/docs/known_failure_repro.py
 ```
 
@@ -145,9 +148,12 @@ To review, adapt the in-memory fixtures in the existing [offline tests](../tests
 
 ### Run the three known failures offline
 
-From the repository root:
+Use the pinned commit that includes the script and the reproduced fixtures; main may not contain the new file during review:
 
 ```sh
+git clone https://github.com/PingWang-1984/ve-whitepaper.git
+cd ve-whitepaper
+git checkout ae80291fda7a207ea00e18b6901425f76bc97dfe
 python -B -X utf8 engine/v0.4/docs/known_failure_repro.py
 ```
 
