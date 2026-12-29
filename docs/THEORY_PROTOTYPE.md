@@ -10,37 +10,56 @@
 
 ## 结构总览
 
-【理论】物不依赖观察者才存在。观察者自身亦在物中；认识从现象中提取关系、类别、规则（理），再藉符号表达。符号使理解能够被共享，却不能代替被认识的事物。VE 试图把“一个认识如何成立”转化为能被第三方循证复核的判定程序，同时保留认识无法穷尽存在的边界。
+【理论】物独立于观测者及命名而存在，观测者自身亦是物。象征界则是共享的符号系统，它可以先于一位具体观测者而存在。观测者可以调用既有的能指、合法理与关系，指认和表达所观测的事物；也可以从已有结构尚不能覆盖的现象中捕获新的候选理。符号能够指向物或理，但不能代替所指本身，也不保证命题在实体界成立。
+
+**既有结构的运用与新结构的生成是两条不同路径。**
+
+- **运用既有结构：** 对已有命题分解断言、定位所指及关系，核查界域、证据路径与时段，再分别判定。符号可直接锚定可观测物理实体；理论实体通过现象链锚定；纯象征在其自身界域内接受判定。已锚定的节点、理子集与超边可被查询和遍历，并非每次都要重新抽象。
+- **生成或修订结构：** 当新现象或反例超出现有结构，用象征系统捕获现象链、提出待判定理；必要时创设能指或运用抽象等生成算子，经锚定、反循环、时间戳与复核后才可纳入合法理主链。新命名不等于新理，缺少锚定记录也不等于必须发明概念。由既有合法理推导扩展与从新现象链出发的第一性生成互补。
 
 ```mermaid
 flowchart TB
-    W["物 Wu · 物理实体与过程"]
+    W["物 Wu · 独立于命名与观测"]
     O["有限观测者 · 本身也是物"]
-    F["观察现象 · 保留条件与记录"]
-    L["抽出候选理 Li · 属性 / 关系 / 类别 / 规则"]
-    S["象征表达 · 命题与候选定义"]
-    A["分解断言 · 锚定对象及关系、范围、界域、时间"]
-    G["预检与检验 · 可追溯依赖、存在、观测、充分排除"]
-    E["实体界报告 · 公共可检验的物理 / 理论实体"]
-    Y["象征界报告 · 指定符号系统内的成立"]
-    X["观测界报告 · 亲历者确认的体验"]
-    R["实在界 · 不可穷尽的理论边界 / 不输出判词"]
-    P["分路径报告 · 不合并三界总判词"]
-    V["反例 / 新观察 / 竞争解释 · 修订认识"]
-    W -->|观测者属于物| O
-    O --> F --> L --> S --> A --> G
-    F -->|返回现象核验| G
-    G --> E
-    G --> Y
-    G --> X
-    E --> P
-    Y --> P
-    X -->|私人体验报告，不入公共库| P
-    P --> V --> F
-    P -.->|认识并未穷尽存在| R
+    F["所观测的现象 / 条件 / 记录"]
+    S["既有象征系统 · 能指、表达、规则"]
+    K["既有已锚定结构 · 合法理、节点、关系"]
+    P["输入或表达命题"]
+    A["分解断言 · 所指、关系、范围、界域、时间"]
+    C["反循环预检 · 查阅锚定记录 / 适用条件"]
+    E["实体界 · 物理实体直接锚定 / 理论实体现象链检验"]
+    Y["象征界 · 合法位置与内部规则检验"]
+    X["观测界 · 亲历者本人确认"]
+    R["分界报告 · 不合并三界总判词"]
+    U["新现象或反例超出已有结构"]
+    N["象征捕获 / 候选理 · 必要时抽象或命名"]
+    G["锚定、反循环、时间、独立复核"]
+    H["待核 / 纯象征 · 不入实体推理主链"]
+    B["实在界 · 不可穷尽的理论边界，不输出判词"]
+    W --> O --> F
+    S -->|指认、解释与表达| P
+    K -->|既有关系作为参照| P
+    F -->|表达或检验| P
+    P -->|已有依赖先预检| A --> C
+    K -->|检索与遍历| C
+    C --> E
+    C --> Y
+    A -->|亲历体验的权限通道| X
+    F -->|公共现象记录| E
+    E --> R
+    Y --> R
+    X -->|不存入公共库| R
+    F -->|新现象超出现有结构时| U
+    R -->|反例确需新结构时| U
+    S -->|捕获与命名| N
+    U --> N --> G
+    G -->|通过| K
+    G -->|未通过或待核| H
+    E -->|合格公共锚定记录| K
+    R -.->|认识未穷尽存在| B
 ```
 
-*图为概念结构，箭头表示认识与检验过程，而非已经部署的计算管线。实在界不参与状态转换；观测界的私人体验确认不同于一般的公开观察记录。*
+*图示分开既有结构的运用和条件性生成；象征系统不是抽象完成之后才出现的阶段。现象记录不等于私人体验或已认证证据；实在界不参与判词转换。该图不是已部署的计算管线。*
 
 ### 三界判定，四界理论
 
@@ -53,7 +72,7 @@ flowchart TB
 
 物只含物理实体，实体界还涵盖经检验获得锚定的理论实体；理可有合法理及纯象征之分，后者不因缺乏物理锚点便丧失符号系统内的成立资格。公共真值库不存私人观测界体验；白皮书另讨论象征界嵌套的观测界，但公共判定通道不输出其亲历体验的真值。
 
-源：固定原文 [第6章，L659–994](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L659-L994)、[第11章，L1487–1621](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L1487-L1621)。
+源：固定原文 [§6.2.1、§6.2.5，L731–803](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L731-L803)、[§13.1，L2328–2354](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L2328-L2354)、[§13.3–13.4，L2694–2796](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L2694-L2796)、[第6章，L659–994](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L659-L994)、[第11章，L1487–1621](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L1487-L1621)。
 
 ## 判定对象与规则
 
@@ -159,9 +178,11 @@ flowchart TB
     REV -->|未完成或冲突| HOLD["待核与差异记录"]
     REV -->|符合录入规则| DB["真值库 · 锚定档案 / 证据路径 / 历史版本"]
     DB --> HG["真值超图谱 · 节点 / 理子集 / n 元超边 / 关系模板"]
-    HG --> GEN["元映射器 · 候选生成"]
+    HG -->|查询与遍历既有结构| REV
+    HG -->|需要扩展时| GEN["元映射器 · 推导生成"]
     GEN -->|重新检验，不能自动升级| REV
-    RAW --> FIRST["第一性生成 · 新现象 / 旧规则反例"] --> GEN
+    RAW -->|已有结构无法覆盖| FIRST["第一性生成 · 新现象 / 旧规则反例"]
+    FIRST -->|捕获候选理后检验| REV
     REV --> EX["独立节点复核 / 交换路径"]
     EX --> ROOT["被动根记录层 · 汇聚 / 版本对齐 / 增量分发"]
     ROOT -->|各节点自主选择接纳| DB
@@ -172,7 +193,7 @@ flowchart TB
 | 真值库 | 保存锚定、时段、版本记录 | r1–r3 证据定位不丢失；新材料以新版本追加，不删除旧路径（A.6） |
 | 真值超图谱 | 构造物理/理论节点、理子集、超边与关系模板，映射依赖锚定 | H1/H2 和 r1–r3 的支持/排除路径各自可追溯；保留角色及参照系 |
 | 元映射器 | v1.1.2 给出 `1`、`Flow`、`∈`、`Abst`、`∧`、`¬`、`→`、`∨`、`=`、时间戳、反循环十一项；生成受合法性约束 | 从已有结构提出候选，但不能仅靠逻辑连接将候选写为已锚定合法理；方向性映射不自动等于因果 |
-| 第一性生成 | 当新现象、反例或跨维度条件超出现有结构，重新提炼并检验候选理 | r3 令 H2 失效，继续寻找独立检验 H1 或新解释；保留预测、反例和修订理由 |
+| 第一性生成 | 当新现象、反例或跨维度条件超出现有结构，重新提炼并检验候选理 | r3 在设定内推翻 H2 的全称预测，先复核证据及适用范围；确有需要时另提候选，保留旧版本与反例 |
 | 分布式认知生态 | 节点自主复核、根节点机械汇聚，不以权威裁决取代证据；允许差异与分叉 | 第二位研究者能循原路径复核不同结果，而不是被迫接受上传标签 |
 
 这不是说现有数据库/知识图谱/逻辑系统均无法表示这些结构；VE 的理论提案在于将可检验锚定、候选生成及版本化反例修订一起作为约束，具体比较尚待开展。
@@ -198,6 +219,8 @@ flowchart TB
 VE is an open theory of how a finite observer can extract, express and revise knowledge about a world that exceeds its representations. The Chinese 1.1.2 whitepaper is authoritative. This page is a reviewable **theory prototype**, not an implementation claim or empirical endorsement.
 
 - **Ontology and limits:** Wu denotes physical things and processes. Li covers extracted relations, categories and rules; only publicly grounded theoretical entities enter the Entity domain's reasoning path. The Symbolic domain assesses contents within a specified symbol system; the Observational domain concerns first-person experience, confirmed by the experiencer. The Real is the inexhaustible remainder, not a fourth verdict. See [Chapter 6, English working draft](../whitepaper/en.md#6-the-four-domains-of-ve) and [governing Chinese Chapter 6](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L659-L994) and [Chapter 11](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L1487-L1621).
+
+- **Use versus generation:** a shared symbolic system can predate an individual observer (Ch. 6). Existing signs and grounded relations can be used and tested without recreating their abstractions; physical referents may be grounded directly, theoretical entities via phenomenon chains, and pure symbolic constructs assessed within their own domain. First-principles generation is activated when existing structures fail to cover new phenomena; it uses the symbolic system to formulate a candidate Li, followed by grounding, cycle checks, timestamps and independent review. It complements derivation from existing grounded structures. [§6.2, §13.3–13.4, Chinese source](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L731-L803) · [generation paths](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L2694-L2796).
 
 - **Determination:** distinguish ontological truth conditions (A.2) from witnessed truth (A.3). Apply the five formal outcomes to a fixed reading, referent, relation, domain, time and evidential path. A missing record is not sufficient exclusion. Prechecking pure circular dependencies only determines admissibility. Separate domains and conflicting paths; preserve timestamps and history. [A.2–A.9, governing source](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L3272-L3430).
 
