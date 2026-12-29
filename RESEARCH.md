@@ -1,6 +1,6 @@
 # 从物到理，当全部候选都错了
 
-[English](#english) · [白皮书第十一章 · 1.1.2 固定版](https://github.com/PingWang-1984/ve-whitepaper/blob/9d7fb8885a68475526b78d6be473b29a7e002c37/whitepaper/zh-CN.md#L1487) · [返回首页](README.md)
+[English](#english) · [白皮书第十一章 · 1.1.2 固定版](https://github.com/PingWang-1984/ve-whitepaper/blob/9d7fb8885a68475526b78d6be473b29a7e002c37/whitepaper/zh-CN.md#L1487) · [返回首页](README.md) · [理论原型](docs/THEORY_PROTOTYPE.md) · [研究进度](docs/RESEARCH_PROGRESS.md)
 
 这是一份关于认识如何形成、表达并接受现实检验的研究札记。若首次了解 VE 的理论问题，先读[中文首页](README.zh-CN.md)或[白皮书](whitepaper/zh-CN.md)。
 
