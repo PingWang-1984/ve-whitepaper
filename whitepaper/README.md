@@ -2,6 +2,8 @@
 
 [简体中文原文](zh-CN.md) · [繁體中文](zh-TW.md) · [English](en.md) · [Français](fr.md) · [Español](es.md)
 
+[理论原型](../docs/THEORY_PROTOTYPE.md) · [工程蓝图](../docs/ENGINEERING_ROADMAP.md) · [研究进度](../docs/RESEARCH_PROGRESS.md)
+
 [版本说明](releases/v1.1.2.md) · [PDF 与离线包](releases/v1.1.2/) · [判定程序 0.4.1](../engine/v0.4/) · [研究札记](../RESEARCH.md)
 
 本版以作者中文底本 1.0.4 为基础，校订了反循环、存在检验、属性否定、观测与悬置的判定条件。完整转换表见 §7.6。请从第 4 章、附录 A.5 和附录 C 核对判定规则。第 11 章讨论物与理，第 15.3 节讨论系统边界。
