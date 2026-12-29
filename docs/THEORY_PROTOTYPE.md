@@ -163,8 +163,8 @@ flowchart TB
     GEN -->|重新检验，不能自动升级| REV
     RAW --> FIRST["第一性生成 · 新现象 / 旧规则反例"] --> GEN
     REV --> EX["独立节点复核 / 交换路径"]
-    EX --> ROOT["被动根记录层 · 汇聚 / 版本对齐 / 选择性分发"]
-    ROOT --> DB
+    EX --> ROOT["被动根记录层 · 汇聚 / 版本对齐 / 增量分发"]
+    ROOT -->|各节点自主选择接纳| DB
 ```
 
 | 理论模块 | 白皮书中的设计职责 | 本案例中可检查的目标 |
@@ -200,6 +200,20 @@ VE is an open theory of how a finite observer can extract, express and revise kn
 - **Ontology and limits:** Wu denotes physical things and processes. Li covers extracted relations, categories and rules; only publicly grounded theoretical entities enter the Entity domain's reasoning path. The Symbolic domain assesses contents within a specified symbol system; the Observational domain concerns first-person experience, confirmed by the experiencer. The Real is the inexhaustible remainder, not a fourth verdict. See [Chapter 6, English working draft](../whitepaper/en.md#6-the-four-domains-of-ve) and [governing Chinese Chapter 6](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L659-L994) and [Chapter 11](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L1487-L1621).
 
 - **Determination:** distinguish ontological truth conditions (A.2) from witnessed truth (A.3). Apply the five formal outcomes to a fixed reading, referent, relation, domain, time and evidential path. A missing record is not sufficient exclusion. Prechecking pure circular dependencies only determines admissibility. Separate domains and conflicting paths; preserve timestamps and history. [A.2–A.9, governing source](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L3272-L3430).
+
+### Five formal outcomes at a glance
+
+For a fixed reading, referent/relation, domain, time window and reviewed evidential path:
+
+| Grounding | Existence | Witnessing / chain | Formal outcome |
+|---|---|---|---|
+| Verified failure to establish the referent | — | — | Undecidable due to anchoring failure |
+| Established | Sufficient grounds for exclusion | — | False |
+| Established | Established | Witnessing complete | Observed truth |
+| Established | Established | Not witnessed; no lawful chain after review | Not entered into determination |
+| Established | Established | Not witnessed; lawful, traceable chain | Suspended (undecidable) |
+
+A still-unchecked referent, incomplete existence check or unreviewed chain is a progress state, not another truth value; conflicting adequate paths remain separate. A third party cannot decide a private first-person experience in the experiencer's place. See [A.5, authoritative Chinese source](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L3320-L3354).
 
 - **Worked conceptual experiment:** the invented records r1/r2 show a north-facing observer choosing the western stone with a mark X. They fit both ‘relative left’ and ‘geographic west’. Freeze distinct predictions before r3: facing south, X selects the eastern stone. This invented counterexample rejects the universal west hypothesis under stipulated conditions; it does not prove the left hypothesis uniquely. The example traces the same events into E/S/O judgments, a proposed n-ary event structure, and a versioned revision. None of it is an executed experiment of Engine 0.4.1.
 
