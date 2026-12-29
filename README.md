@@ -6,7 +6,7 @@
 
 [中文](README.zh-CN.md) · [Theory prototype](docs/THEORY_PROTOTYPE.md#english-guide) · [Engineering blueprint](docs/ENGINEERING_ROADMAP.md#english) · [Research progress](docs/RESEARCH_PROGRESS.md#english) · [Whitepaper](whitepaper/) · [Contribute](#support-the-research)
 
-![VE research map: world, observation, candidate abstractions, symbols and renewed tests against the world; three research assets show documented theory, limited software, and future work](docs/assets/research-map-en.svg)
+![VE research map: things independent of naming; use existing signs and grounded relations for determination; new phenomena trigger candidate generation and testing; three research assets](docs/assets/research-map-en.svg)
 
 ## Three core research assets
 
@@ -16,9 +16,9 @@
 | **02 · Engineering blueprint** | [Architecture, interface contracts and acceptance gates](docs/ENGINEERING_ROADMAP.md#english): a staged path from limited determination to event-based evidence, versioned records, a bounded hypergraph and rule testing. |
 | **03 · Research record** | [Public assets, runnable evidence, known failures and proposed tests](docs/RESEARCH_PROGRESS.md#english): progress from verifiable artifacts, not invented percentages. |
 
-## The research question
+## Existing symbols and new understanding
 
-**A proposed rule should face an observation that can distinguish competing explanations.**
+**Using established symbols and relations need not recreate a concept for every observation.** Existing structures can support derivation; when they fail to cover new phenomena, new candidate Li must be formulated and tested.
 
 Imagine a north-facing observer repeatedly marking the western stone. The rules “left” and “west” fit every old record. Let the observer turn south while the stones stay fixed. **Freeze both predictions before observing again.** Choosing the eastern stone would contradict the “west” rule, without making “left” the only possible explanation.
 
