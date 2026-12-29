@@ -32,7 +32,7 @@ flowchart TD
     D["已实现｜Existing<br/>给定目标与审查条件的单路径判定<br/>Scoped determination"]
 
     R["有限原型｜Limited<br/>分路径报告、冲突与检验缺口<br/>Judgments, conflicts and gaps"]
-    O["有限原型｜Limited<br/>亲历体验独立判定通道<br/>Private experiential judgment"]
+    O["有限原型｜Limited<br/>私人体验分流；仅本人确认<br/>Private routing / experiencer-only confirmation"]
 
     V["待建设｜Planned<br/>版本化实体与关系锚定记录<br/>Versioned truth repository"]
     X["待建设｜Planned<br/>限定的物理与理论实体超图<br/>Grounded hypergraph"]
@@ -279,7 +279,7 @@ determination.decide(...)
 | 数据与存储 | 在许可允许时，形成能够重新检查的材料与复现包 |
 | 有限算力 | 执行预先冻结、设定调用与费用上限的试验 |
 
-M1–M3 优先使用普通 CPU 与离线测试，M4 从小型可复现结构开始。M5 的模型调用须另行获得资源授权，并在启动前确定预算。
+M1–M3 优先使用普通 CPU 与离线测试，M4 从小型可复现结构开始。各阶段工期、工时与分项费用须在获得资源和确定范围后单独估算，不将拟议验收闸门视为交付期限。M5 的模型调用须另行获得资源授权，并在启动前确定预算。
 
 **停止或修订条件：** 已知错误未修复、独立参考尚不能合理建立、来源不可核验、隐私边界无法满足，或资源上限耗尽时，停止扩大试验，公开说明未完成部分。不能以规模代替证据，也不能以通过有限测试宣称整套理论已经得到证明。
 
@@ -346,7 +346,7 @@ The pilot evaluates a review-prompt intervention, not the marginal effect of the
 
 ### Resources and stopping conditions
 
-The immediate priorities are software engineering, independent annotation, source review and reproducibility. M1–M3 prioritize CPU-based offline development; M4 starts with bounded structures. Model calls require separately authorized resources and a frozen cost cap.
+The immediate priorities are software engineering, independent annotation, source review and reproducibility. M1–M3 prioritize CPU-based offline development; M4 starts with bounded structures. Stage duration, effort and line-item budgets remain to be scoped; the gates are not delivery dates. Model calls require separately authorized resources and a frozen cost cap.
 
 Stop or revise when evidence cannot be validated, independent reference annotations cannot be established, privacy cannot be preserved, a stage fails its acceptance criteria, or its resource cap is reached. Negative results remain part of the research record.
 
