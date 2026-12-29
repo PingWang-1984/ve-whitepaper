@@ -2,7 +2,9 @@
 
 [English](#english) · [白皮书第十一章 · 1.1.2 固定版](https://github.com/PingWang-1984/ve-whitepaper/blob/9d7fb8885a68475526b78d6be473b29a7e002c37/whitepaper/zh-CN.md#L1487) · [返回首页](README.md)
 
-这是一份研究札记。下文的例子是思想实验和手工构造的对照，供读者复核。它们不进入真值库，也不代表引擎已经获得这些能力。
+这是一份关于认识如何形成、表达并接受现实检验的研究札记。若首次了解 VE 的理论问题，先读[中文首页](README.zh-CN.md)或[白皮书](whitepaper/zh-CN.md)。
+
+下文的例子是思想实验和手工构造的对照，供读者复核。它们不进入真值库，也不代表引擎已经获得这些能力。
 
 ## 一次转身
 
@@ -61,6 +63,8 @@ VE 1.1.2 的 [§7.3.3](https://github.com/PingWang-1984/ve-whitepaper/blob/9d7fb
 ## English
 
 ### When every candidate fails
+
+This note develops the question of how understanding is formed, expressed and tested against the world. Start with the [English homepage](README.md) or the [whitepaper](whitepaper/en.md) for VE's theoretical framework.
 
 This research note uses thought experiments and hand-built contrasts. They carry no evidential weight as observations of real events. The procedure below is a test for a research program, not a claim about the capabilities of the released software.
 
