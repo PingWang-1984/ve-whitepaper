@@ -6,7 +6,7 @@ VE studies how understanding forms, becomes symbols, and returns to the world fo
 
 ## Is the theatre on fire?
 
-Suppose an actor shouts “Fire!”, the script prescribes that line, and you confirm your fear. These concern a physical event, symbolic content, and firsthand experience. None establishes or excludes an actual fire. A real fire could leave identical words.
+Suppose an actor shouts “Fire!”, the script prescribes that line, and you confirm your fear. The shout is an event, the line is symbolic content, and fear is firsthand experience. None establishes or excludes an actual fire. A real fire could leave identical words.
 
 **VE studies claim judgment and how new observations can reveal missing distinctions and correct rules.** Today's prototype checks selected Chinese claims and structured evidence.
 
@@ -22,13 +22,17 @@ In VE's ontology, physical things (Wu, 物) exist independently of observers, wh
 
 A recording may establish that someone shouted “Fire!”, not that the script prescribes those words or that a fire occurred at that place and time. A performance and an actual fire can even coincide. Different evidence answers different questions.
 
-Suppose past fires suggested the rule that shouting “Fire!” entails a real fire there and then. A case in which those words are shouted and sufficient evidence excludes a fire **at that same place and time** overturns the rule, but does not establish every correct alternative.
+Suppose the candidate rule is that shouting “Fire!” entails a real fire there and then. A rehearsal with the same shout and checked evidence sufficient to exclude fire across that same place and interval refutes it. Merely finding no fire report is insufficient. One counterexample does not establish every correct alternative.
 
 **When we compress our understanding of the world into language, what is preserved, and what is lost?**
 
-The Entity domain includes physical entities and theoretical entities anchored in phenomena; the Symbolic domain concerns contents and rules within a specified system; the Observational domain concerns experiences confirmed by their experiencers. Different claims, readings or evidence paths are judged separately, not merged into one verdict. The Real is what the three cannot exhaust, not a missing record or a fourth verdict.
+### How is understanding tested?
 
-Determination fixes the referent, relation, domain, scope and event time. Existence, observation and judgment times are recorded separately; judgment time enables provenance, not a change in truth. Cycle prechecks do not establish truth. Pure cycles verified to lack effective external anchors cannot justify themselves. Insufficient evidence leaves the relevant check incomplete.
+- **Identify the referent.** Not knowing what “it” denotes in “it is burning” differs from knowing which theatre is meant but lacking evidence of a fire.
+- **Separate domains.** Entity: physical entities and theoretical entities anchored in phenomena. Symbolic: contents and rules within a specified system. Observational: first-person experience confirmed by its experiencer. The same proposition may be assessed independently across domains, without merging verdicts.
+- **Match evidence to the claim.** Fix relation, scope and event time. Record existence, observation and judgment times separately; judgment time is for provenance. An independent external anchor must connect to the relevant dependency path. Admission by a cycle precheck is not evidence for the specific claim. Pure cycles verified to lack effective external anchors cannot justify themselves; insufficient evidence leaves the relevant check incomplete.
+
+The Real is what the three domains cannot exhaust, not a missing record or a fourth verdict.
 
 [Whitepaper reading guide, Chapters 6, 7, 11 and Appendix A](whitepaper/) · [Research note: distinguishing left from west](RESEARCH.md#english)
 
@@ -52,7 +56,7 @@ cd ve-whitepaper
 python -B -X utf8 engine/v0.4/demo.py --same-record
 ```
 
-A synthetic half-year production record supports an existence claim for apples in China in 2024, yet does not settle an annual production threshold. See the four actual outputs.
+The same synthetic half-year record returns two actual outputs: “Apples existed in China in 2024” → `真` (true); “China's 2024 apple production exceeded 50 million tonnes” → `verdict=None` (check incomplete).
 
 [Demo, actual output and runnable failure reproductions](engine/v0.4/docs/demo-walkthrough.md#english) · [JSON verdicts and trace](engine/v0.4/docs/demo-walkthrough.md#run-the-demo)
 
@@ -62,9 +66,9 @@ The prototype cannot reliably interpret arbitrary claims, authenticate all evide
 
 ## Papers and software
 
-[简体中文 · Original](whitepaper/zh-CN.md) · [繁體中文](whitepaper/zh-TW.md) · [English](whitepaper/en.md) · [Français](whitepaper/fr.md) · [Español](whitepaper/es.md)
+[简体中文 · Original](whitepaper/zh-CN.md) · [繁體中文](whitepaper/zh-TW.md) · [English working draft](whitepaper/en.md) · [Français](whitepaper/fr.md) · [Español](whitepaper/es.md)
 
-[PDF and archives](whitepaper/releases/v1.1.2/) · [Versions and citation](docs/PROJECT_REFERENCE.md#papers-and-software). Simplified Chinese is the original; translations still require semantic review.
+[PDF and archives](whitepaper/releases/v1.1.2/) · [Versions and citation](docs/PROJECT_REFERENCE.md#papers-and-software). Simplified Chinese is the governing original; translations are working drafts. See the [reading guide and translation note](whitepaper/).
 
 ## Support the research
 
