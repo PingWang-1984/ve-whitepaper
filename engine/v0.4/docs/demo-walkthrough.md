@@ -61,6 +61,24 @@ A、B、C 均为虚构记录。同时给出 B 和 C 时，程序分别保留两�
 
 读者可在已有 [离线测试](../tests/test_auto.py) 的内存信源夹具及上述入口上加入分别只改变否定、事发年份/事实状态、活体条件的正反对照。必须核对原句、原始材料、解析目标与实际判词，不以事后修正的读法代替程序输出。
 
+### 三组失败的一键离线复现
+
+从仓库根目录执行：
+
+```sh
+python -B -X utf8 engine/v0.4/docs/known_failure_repro.py
+```
+
+[合成输入与脚本](known_failure_repro.py) 给出每条断言、预期证据状态、实际判词及原因码。已在同一公开引擎代码上实际运行：13 条定向夹具（不是独立自然样本），其中 6 条与预期不符、7 条对照符合。它们只用于复现已知缺陷，不估计现实错误率，也不检验 VE 整体理论。
+
+| 路径（材料均为合成） | 预期 | 当前实际 |
+|---|---|---|
+| C1 · 日本从未有香蕉，另给同国2023年正产量 | 假 | 真（否定丢失） |
+| C2 · 2025年猕猴桃公报数字被标为2024历史或纯假设 | 对2025年存在及不存在均留空 | 存在真、不存在假 |
+| C3 · 虚构物种仅有2025年观察旧遗骸的记录，问2024年灭绝 | 留空 | 假（遗骸当作活体） |
+
+脚本含当前实测、活体、普通否定等对照，缺少模拟应答时不会查询网络；输出的 `null` 是未完成检验，不是“假”。
+
 ## English
 
 [中文首页](../../../README.zh-CN.md) · [README](../../../README.md) · [Evidence interface](evidence.md#english)
@@ -123,4 +141,23 @@ At the fixed public Engine 0.4.1 [commit b58d2505](https://github.com/PingWang-1
 - The [species adapter](../engine.py) may accept matching species, time, location and observation fields even when remarks describe dead remains; [extinction reasoning](../reasoning.py) may treat it as a living instance. This is not an assessment of the real-world species database.
 
 To review, adapt the in-memory fixtures in the existing [offline tests](../tests/test_auto.py) to vary only negation, event year/factual status, or whether the individual is alive, while retaining positive controls. Compare the exact claim, supplied material, parsed target and actual verdict; never substitute an after-the-fact corrected reading for program output.
+
+
+### Run the three known failures offline
+
+From the repository root:
+
+```sh
+python -B -X utf8 engine/v0.4/docs/known_failure_repro.py
+```
+
+The [synthetic fixtures and script](known_failure_repro.py) print the claim, expected evidential status, actual verdict and reason code. Running the same public engine code produced 6 mismatches and 7 matching controls out of 13 deliberately targeted fixtures. This is not a random real-world sample, error-rate estimate, or test of VE's overall theory.
+
+| Path (all evidence synthetic) | Expected | Actual |
+|---|---|---|
+| C1 · a negative claim that bananas never existed in Japan, with positive 2023 production | false | true (negation lost) |
+| C2 · a 2025 kiwifruit report whose figures are explicitly from 2024 or hypothetical | both 2025 existence and absence remain open | existence true, absence false |
+| C3 · a fictional species, with only old remains observed in 2025, claimed extinct in 2024 | open | false (remains treated as living) |
+
+Positive and negative controls are retained; missing mock responses are never retrieved from the network. A `null` verdict means an incomplete check, not false.
 
