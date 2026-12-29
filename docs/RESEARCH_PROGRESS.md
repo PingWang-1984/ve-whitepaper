@@ -4,7 +4,7 @@
 
 VE 的核心资产不是当前程序的成熟度，而是可逐条解释、提出反例并接受检验的理论原型，以及将理论转化为工程问题的研究路径。下面列出已经公开的成果、可复核的软件行为和尚未完成的工作；不把设计当实现、回归测试当实证、试验方案当结果，也不以虚构的完成百分比衡量理论研究。
 
-核对范围：[已公开主分支基准 f9a73c7](https://github.com/PingWang-1984/ve-whitepaper/tree/f9a73c791f8c23aecfafd725a3f2779c8a0994aa) 与 [独立审查候选 R3 1772efc](https://github.com/PingWang-1984/ve-whitepaper/tree/1772efc3819b49373fcd402b174d23d953c546de)。后者新增可运行的缺陷复现，不能倒算为 f9 当时的能力；本展示资产仅记录明确的公开证据，不把未公开研究算作完成项。就该固定公开快照而言，没有供独立重算的真实模型对照或自然实证报告；本账本不评价未公开工作。
+核对范围：[已公开主分支基准 f9a73c7](https://github.com/PingWang-1984/ve-whitepaper/tree/f9a73c791f8c23aecfafd725a3f2779c8a0994aa) 与 [R3 内部AI辅助复核快照 1772efc](https://github.com/PingWang-1984/ve-whitepaper/tree/1772efc3819b49373fcd402b174d23d953c546de)。后者新增可运行的缺陷复现，不能倒算为 f9 当时的能力；本展示资产仅记录明确的公开证据，不把未公开研究算作完成项。就该固定公开快照而言，没有供独立重算的真实模型对照或自然实证报告；本账本不评价未公开工作。
 
 ## 公开资产与状态
 
@@ -28,7 +28,7 @@ VE 的核心资产不是当前程序的成熟度，而是可逐条解释、提�
 
 - 固定 b58d2505：当前有限软件演示、测试与已知缺陷可被复查；固定 f9a73c7：更新双语入口及公开失败说明，属于文档更新而非理论或引擎能力的新突破。
 
-- 后续审查版本 1772efc 增加了阅读入口与可复现失败脚本，并通过[该固定候选的 CI](https://github.com/PingWang-1984/ve-whitepaper/actions/runs/52541415611)。该证据单列，不作为上述 f9 快照已经有的能力。候选13条定向合成夹具中6条复现预期不符、7条对照符合；这不产生总体错误率。
+- 后续审查版本 1772efc 增加了阅读入口与可复现失败脚本，并通过[该固定候选的 CI](https://github.com/PingWang-1984/ve-whitepaper/actions/runs/52541415611)。该复核是AI协作者与独立程序的内部核验，不是外部同行评议；该证据单列，不作为上述 f9 快照已经有的能力。候选13条定向合成夹具中6条复现预期不符、7条对照符合；这不产生总体错误率。
 
 引用请注明白皮书版本与章节；引用软件则记录提交、环境、命令和实际输出。[引用元数据](../CITATION.cff)。
 
@@ -48,7 +48,7 @@ VE 的核心资产不是当前程序的成熟度，而是可逐条解释、提�
 
 [中文](#公开资产与状态) · [Theory prototype](THEORY_PROTOTYPE.md#english-guide) · [Engineering roadmap](ENGINEERING_ROADMAP.md#english) · [Whitepaper](../whitepaper/) · [Research notes](../RESEARCH.md#english) · [Project reference](PROJECT_REFERENCE.md#english) · [Home](../README.md)
 
-VE's primary research asset is a theoretical prototype with explicit claims, counterexamples and possible engineering tests. Software maturity, theoretical validity and empirical support are distinct. No completion percentage is asserted. Evidence is scoped to the [public baseline f9a73c7](https://github.com/PingWang-1984/ve-whitepaper/tree/f9a73c791f8c23aecfafd725a3f2779c8a0994aa) and [independently reviewed snapshot R3 1772efc](https://github.com/PingWang-1984/ve-whitepaper/tree/1772efc3819b49373fcd402b174d23d953c546de). The later runnable failure reproductions were not in the baseline. Unpublished work is outside this ledger. This public snapshot does not establish a reproducible empirical model comparison; unpublished work is outside this ledger.
+VE's primary research asset is a theoretical prototype with explicit claims, counterexamples and possible engineering tests. Software maturity, theoretical validity and empirical support are distinct. No completion percentage is asserted. Evidence is scoped to the [public baseline f9a73c7](https://github.com/PingWang-1984/ve-whitepaper/tree/f9a73c791f8c23aecfafd725a3f2779c8a0994aa) and [internally reviewed snapshot R3 1772efc](https://github.com/PingWang-1984/ve-whitepaper/tree/1772efc3819b49373fcd402b174d23d953c546de). The later runnable failure reproductions were not in the baseline. Unpublished work is outside this ledger. This public snapshot does not establish a reproducible empirical model comparison; unpublished work is outside this ledger.
 
 | Asset | Status and evidence |
 | --- | --- |
