@@ -1,46 +1,61 @@
 # VE · Veritas Enuntiationis
 
-**VE studies what evidence establishes and what remains open.**
+[P. Wang](https://github.com/PingWang-1984)
 
-[中文首页](README.zh-CN.md) · [Run the prototype](#run-the-demo) · [Evidence & limits](#evidence-and-limits) · [Whitepaper](#papers-and-software) · [Support the research](#support-the-research)
+> **How can finite minds know a world they cannot exhaust, and know in what sense their understanding holds?**
 
-## Can a real video prove today's snowfall?
+VE is open research on existence, knowledge and truth determination.
 
-*Thought experiment, not software output.* A Beijing street video says “Filmed today, 8 a.m.” Original footage and records establish actual snowfall there last year.
+**World → observation → understanding → symbols → test understanding against the world**
 
-- **Supported:** snow fell there during last year's recording.
-- **Refuted:** this video was filmed at 8 a.m. today.
-- **Open (insufficient evidence):** whether snow was falling there at 8 a.m. today.
+[中文](README.zh-CN.md) · [Theory](whitepaper/) · [Research](RESEARCH.md#english) · [Prototype](#run-the-demo) · [Contribute](#support-the-research)
 
-The footage fits snow or no snow today. Check applicable evidence for that place/time; missing records do not prove absence.
+## One sentence, two worlds
 
-*Prototype: selected Chinese claims and structured evidence.*
+An actor shouts “Fire!” So might someone in a real fire. The text alone cannot distinguish them.
 
-## What is VE?
+In the performance:
 
-VE (Veritas Enuntiationis) is an open research framework and experimental software project by [P. Wang](https://github.com/PingWang-1984). A claim being true is distinct from our being able to establish its truth now. Search retrieves material, logic assesses inference, and language models help interpret text. VE studies how to make judgments accountable to reviewable evidence.
+- The actor shouted (**Entity domain**).
+- The script prescribes the line (**Symbolic domain**).
+- You confirm your own fear (**Observational domain**).
 
-- **Identify the referent:** fix the entity, relation, domain, scope and time.
-- **Assess the evidence:** distinguish applicable positive grounds, sufficient grounds for exclusion and insufficient material. Source independence and circularity also need checking.
-- **Separate domains:** the Entity domain (publicly testable physical and theoretical entities and relations), Symbolic domain (symbolic contents and rules), and Observational domain (first-person experience) have separate judgments, not one combined verdict. A screen displaying an image, the meaning of its caption, the actual snowfall and your experience of viewing it are distinct questions. An outside observer can check your report and related public evidence, not confirm your experience on your behalf. The Real is the remainder the three cannot exhaust.
+All three can hold without proving or excluding a fire.
 
-A missing search result does not establish absence. Keep conflicting paths separate and unresolved conditions open. See [chapters 6–7 and Appendix A](whitepaper/en.md) and the [original screen/event example](https://github.com/PingWang-1984/ve-whitepaper/blob/b58d2505e139d062cfdbc3042747daf9439fa510/whitepaper/zh-CN.md#L1117-L1119).
+**Symbols convey understanding, not necessarily the conditions that warrant it.**
+
+*Thought experiment, not software output.*
 
 ## The research question
 
-An observer faces north and always marks a stone to their west with a symbol. Does it mean “left” or “west”? Ten thousand identical observations cannot distinguish the two.
+In VE's ontology, physical things (Wu, 物) exist independently of observers, who are themselves part of the world. We abstract candidate relations, categories and rules (Li, 理) from phenomena, express them in symbols, then return to publicly reviewable phenomena to test our understanding.
 
-The observer stands between an eastern and western stone. Write down both predictions, then have them face south without moving the stones. If the symbol means “left”, they will mark the eastern stone; if it means “west”, the western one.
+Suppose past fires suggested a rule: whenever someone shouts “Fire!”, there must be a fire. A rehearsal with those same words and sufficient evidence of no fire overturns that rule, without establishing every correct alternative.
 
-**Seek new observations that distinguish competing explanations so that reality can correct a rule.** This is a long-term research direction, not an existing general capability of the prototype. Other explanations may fit. See [the research note on observation and rules](RESEARCH.md#english).
+**When we compress our understanding of the world into language, what is preserved, and what is lost?**
 
-[Research plan and concrete deliverables](#support-the-research) · [Run the current prototype](#run-the-demo)
+VE separates three domains of judgment:
+- **Entity domain:** physical entities and theoretical entities anchored in phenomena. Wu denotes physical things only.
+- **Symbolic domain:** symbolic content and rules. A character's claim about fire does not establish a fire within the story.
+- **Observational domain:** first-person experience, which others cannot confirm on the experiencer's behalf.
 
-## Run the demo
+These domains have separate judgments. The Real is the remainder they cannot exhaust, not a missing record or fourth verdict. Wu–Li mappings require existence, observation and judgment timestamps. Pure cycles verified to lack effective external anchors cannot establish their own truth. Passing the cycle check does not establish truth; insufficient evidence leaves the relevant check incomplete.
 
-The public Engine **0.4.1** is a limited research prototype for selected Chinese claim types and evidence paths. Given structured records, it checks selected entity, scope, time and evidence conditions and retains supporting, excluding, unresolved and conflicting paths. It cannot understand arbitrary sentences or videos or authenticate every source independently.
+[Whitepaper, Chapters 6, 7, 11 and Appendix A](whitepaper/en.md) · [Research notes: finding missing distinctions](RESEARCH.md#english)
 
-Python 3.10+ and standard library. Clone main; offline demo requires no account, model or API key:
+## Where the research stands
+
+| Layer | Scope |
+| --- | --- |
+| **Theory** | [Whitepaper 1.1.2](whitepaper/): mappings from physical things to abstractions, distinct domains, anchoring and conditions for truth assessment. |
+| **Software** | [Engine 0.4.1](engine/v0.4/): limited Chinese parsing, structured evidence checks, cycle prechecks and path-specific judgments. |
+| **Long-term research** | [Research notes](RESEARCH.md#english): finding missing distinctions and observations that separate competing explanations. |
+
+Reducing AI hallucinations is a possible engineering benefit, not the theoretical identity of VE.
+
+### Run the demo
+
+Python 3.10+. Clone main for an offline demo without a model or API key:
 
 ```sh
 git clone https://github.com/PingWang-1984/ve-whitepaper.git
@@ -48,43 +63,26 @@ cd ve-whitepaper
 python -B -X utf8 engine/v0.4/demo.py --same-record
 ```
 
-Actual synthetic output: one half-year record supports existence, refutes absence and leaves an annual threshold open; the fourth claim has a parsing mismatch: the demo adds a reading-review warning and the engine leaves the verdict unset, with the existence check incomplete. Source reliability is stipulated, not authenticated. Run `python -B -X utf8 engine/v0.4/demo.py --same-record --json` to inspect actual parses, paths and limits.
+Actual synthetic results: support, refutation, incomplete check, and a parsing mismatch with an incomplete check.
 
-[Walk through the synthetic demo and actual output](engine/v0.4/docs/demo-walkthrough.md#english) · [Evidence interface and failure boundaries](engine/v0.4/docs/evidence.md#english) · [Local interface](engine/v0.4/README.md#english) (live lookups may send query terms to external services; use public or fictional inputs only).
+[Demo and actual output](engine/v0.4/docs/demo-walkthrough.md#english) · [JSON verdicts and trace](engine/v0.4/docs/demo-walkthrough.md#run-the-demo)
 
-## Evidence and limits
+### Evidence and limits
 
-- A finite software regression covers **13,824** three-node graph and anchor-status combinations for reachable-cycle checks. This is not an authentication of actual scientific arguments.
-- [Public CI](https://github.com/PingWang-1984/ve-whitepaper/actions/runs/52528752995) at commit b58d2505: Windows Python 3.10 / 3.12 each 57/57; Linux 52/57 (five known meaning-test failures); historical suite 19/19. These are not accuracy rates on unseen claims.
-- The prototype can still misread negation, misattribute a record's event time or factual status, or mistake evidence of occurrence for evidence of a living individual ([offline synthetic review](engine/v0.4/docs/demo-walkthrough.md#known-failure-paths-offline-synthetic-review)). Adapters or reviewers must substantiate records. No universal truth authentication, shared truth database or operational truth hypergraph exists in this prototype.
-- [Report reproducible counterexamples](https://github.com/PingWang-1984/ve-whitepaper/issues) or read the [review method and implemented scope](engine/v0.4/docs/evidence.md#english).
+The prototype cannot reliably interpret arbitrary claims, authenticate all evidence or discover rules autonomously. No shared truth repository or truth hypergraph is operational. Known negation, event-attribution and living-instance failure paths remain documented. [Implementation, independent review and known failures](docs/PROJECT_REFERENCE.md#evidence-and-limits)
 
 ## Papers and software
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22899298.svg)](https://doi.org/10.5281/zenodo.22899298)
-
 [简体中文 · Original](whitepaper/zh-CN.md) · [繁體中文](whitepaper/zh-TW.md) · [English](whitepaper/en.md) · [Français](whitepaper/fr.md) · [Español](whitepaper/es.md)
 
-- **Current main:** [Whitepaper 1.1.2](whitepaper/) · [revision notes](whitepaper/releases/v1.1.2.md#english) · [five-language PDF and Markdown](whitepaper/releases/v1.1.2/) · [Engine 0.4.1](engine/v0.4/).
-- **Historical archive:** [0.4.1 ZIP](whitepaper/releases/v1.1.2/VE-Engine-0.4.1.zip) predates the added demo. Use main for the demo. See also [historical Engine 0.1](engine/README.md).
-- **Latest formal GitHub release:** [v1.1.1 / Engine 0.4.0](https://github.com/PingWang-1984/ve-whitepaper/releases/tag/v1.1.1) with [version DOI 10.5281/zenodo.25331081](https://doi.org/10.5281/zenodo.25331081); the [concept DOI](https://doi.org/10.5281/zenodo.22899298) covers the version family. Neither identifies newer main contents.
-
-Simplified Chinese is the original; the other four editions are translations. [Translation sync](whitepaper/README.md#sync) checks structure, not translation accuracy. [Citation metadata](CITATION.cff): cite version, section, commit, environment and command.
+[PDF and archives](whitepaper/releases/v1.1.2/) · [Versions and citation](docs/PROJECT_REFERENCE.md#papers-and-software). Simplified Chinese is the original; translations still require semantic review.
 
 ## Support the research
 
-**Seeking small research grants, compute and independent review** for Chinese annotation, failure-case review and bounded, falsifiable experiments.
+Independent review, counterexamples, collaboration and small research grants are welcome. The [proposed pilot](PILOT.md) plans 100 Chinese minimal pairs, two independent annotators, 80 held-out pairs and at most 600 inference calls. It has not run; it tests a review-prompt method, not the entire theory of VE.
 
-The [proposed pilot](PILOT.md) plans 100 Chinese minimal pairs (200 items), independently annotated by two reviewers (400 initial annotations), with 80 held-out pairs and at most 600 inference calls. Planned deliverables are annotations and disagreements, a scoring protocol, reproducible results and failures. It compares explicit evidence-attribution review with ordinary review using the same model, initial answer, materials, and input/output budget limits. The primary outcome is the fraction of all 80 held-out pairs with both items' verdicts and decisive evidence or missing conditions (including conflicts) correct. A separate cost cap and resource authorization precede inference; failures stay in the denominator and results, including negative findings, are released where redistribution permits. It tests a prompting approach, not an already demonstrated engine advantage. The formal pilot has not yet run. The [scorer self-test](pilot/score_example.py) is a synthetic software check, not a model evaluation. If the approach cannot reliably reduce errors without merely increasing abstentions, revise it first and preserve negative findings.
-
-[Discuss research collaboration](https://github.com/PingWang-1984/ve-whitepaper/issues/new?title=Research%20partnership%20%7C%20VE%20pilot) · [Full pilot plan](PILOT.md). Do not enter private details in public discussions.
+[Discuss collaboration](https://github.com/PingWang-1984/ve-whitepaper/issues/new?title=Research%20partnership%20%7C%20VE%20pilot) · [Report a counterexample](https://github.com/PingWang-1984/ve-whitepaper/issues)
 
 ## Licensing
 
-| Material | License | Commercial use |
-| --- | --- | --- |
-| [VE Engine](engine/) including its tests, examples and guides; [pilot scoring software](pilot/score_example.py) and its [synthetic fixture](pilot/score_example_synthetic.json) | [GNU AGPL v3 only](engine/LICENSE) | Permitted under the AGPL. [Alternative terms](engine/LICENSING.md) are available by separate written agreement where rights permit. |
-| [Translation tools](whitepaper/tools/) and launcher | [GNU AGPL v3 only](engine/LICENSE) | Permitted under the AGPL. |
-| Whitepaper, glossary and theoretical appendices | [CC BY-SA 4.0](LICENSE) | Permitted under CC BY-SA. See [commercial licensing for the documents](COMMERCIAL.md) if different terms are needed. |
-
-The [Academic Use Agreement](Academic-Use-Agreement.md) provides additional permission for qualifying academic uses of the theoretical documents, not a prerequisite for exercising rights already granted by the applicable open license. The root license and document agreements do not govern the software and accompanying examples listed under the AGPL above.
+Theoretical documents: [CC BY-SA 4.0](LICENSE); software: [GNU AGPL v3 only](engine/LICENSE). [Full licensing and alternative terms](docs/PROJECT_REFERENCE.md#licensing).
