@@ -63,7 +63,7 @@ cd engine/v0.4
 python -B -m unittest discover -s tests -v
 ```
 
-**Verification status for this main-branch update:** demo tests 5/5 and historical Engine 0.1 tests 19/19 passed; translation-sync structural checks passed (not a linguistic accuracy assessment). The clean Linux baseline passed 49/54, and the updated suite passed 52/57 with the same five pre-existing meaning-test failures associated with Windows-based simplified/traditional Chinese conversion. The old Windows suite passed 54/54; the three new tests have not been rerun on Windows. These are software test counts, not a benchmark of truth judgment on unseen claims.
+**Verification status for this main-branch update:** demo tests 5/5 and historical Engine 0.1 tests 19/19 passed; translation-sync structural checks passed (not a linguistic accuracy assessment). The clean Linux baseline passed 49/54, and the updated suite passed 52/57 with the same five pre-existing meaning-test failures associated with Windows-based simplified/traditional Chinese conversion. The updated Windows suite passed all 57 tests on Python 3.10 and 3.12 in the [GitHub Actions verification run](https://github.com/PingWang-1984/ve-whitepaper/actions/runs/52527835572). These are software test counts, not a benchmark of truth judgment on unseen claims.
 
 Run `python app.py` in the same directory for the experimental Chinese web interface. **Live lookups can send query terms to external services.** Use public or synthetic examples and see the [privacy and coverage notes](engine/v0.4/README.md#english).
 
