@@ -1,47 +1,36 @@
 # VE · Veritas Enuntiationis
 
-[P. Wang](https://github.com/PingWang-1984)
+> **How can finite minds know a world they cannot exhaust, and know what warrants their understanding?**
 
-> **How can finite minds know a world they cannot exhaust, and know in what sense their understanding holds?**
+VE studies how understanding forms, becomes symbols, and returns to the world for testing.
 
-VE is open research on existence, knowledge and truth determination.
+## Is the theatre on fire?
 
-**World → observation → understanding → symbols → test understanding against the world**
+Suppose an actor shouts “Fire!”, the script prescribes that line, and you confirm your fear. These concern a physical event, symbolic content, and firsthand experience. None establishes or excludes an actual fire. A real fire could leave identical words.
 
-[中文](README.zh-CN.md) · [Theory](whitepaper/) · [Research](RESEARCH.md#english) · [Prototype](#run-the-demo) · [Contribute](#support-the-research)
-
-## One sentence, two worlds
-
-An actor shouts “Fire!” So might someone in a real fire. The text alone cannot distinguish them.
-
-In the performance:
-
-- The actor shouted (**Entity domain**).
-- The script prescribes the line (**Symbolic domain**).
-- You confirm your own fear (**Observational domain**).
-
-All three can hold without proving or excluding a fire.
-
-**Symbols convey understanding, not necessarily the conditions that warrant it.**
+**VE studies claim judgment and how new observations can reveal missing distinctions and correct rules.** Today's prototype checks selected Chinese claims and structured evidence.
 
 *Thought experiment, not software output.*
 
+[P. Wang](https://github.com/PingWang-1984) · [中文](README.zh-CN.md) · [Theory & reading guide](whitepaper/) · [Research](RESEARCH.md#english) · [Prototype](#run-the-demo) · [Contribute](#support-the-research)
+
 ## The research question
 
-In VE's ontology, physical things (Wu, 物) exist independently of observers, who are themselves part of the world. We abstract candidate relations, categories and rules (Li, 理) from phenomena, express them in symbols, then return to publicly reviewable phenomena to test our understanding.
+**World → observation → understanding → symbols → test understanding against the world**
 
-Suppose past fires suggested a rule: whenever someone shouts “Fire!”, there must be a fire. A rehearsal with those same words and sufficient evidence of no fire overturns that rule, without establishing every correct alternative.
+In VE's ontology, physical things (Wu, 物) exist independently of observers, who are themselves physical beings. We abstract candidate relations, categories and rules (Li, 理), express them in symbols, then test them against publicly reviewable phenomena.
+
+A recording may establish that someone shouted “Fire!”, not that the script prescribes those words or that a fire occurred at that place and time. A performance and an actual fire can even coincide. Different evidence answers different questions.
+
+Suppose past fires suggested the rule that shouting “Fire!” entails a real fire there and then. A case in which those words are shouted and sufficient evidence excludes a fire **at that same place and time** overturns the rule, but does not establish every correct alternative.
 
 **When we compress our understanding of the world into language, what is preserved, and what is lost?**
 
-VE separates three domains of judgment:
-- **Entity domain:** physical entities and theoretical entities anchored in phenomena. Wu denotes physical things only.
-- **Symbolic domain:** symbolic content and rules. A character's claim about fire does not establish a fire within the story.
-- **Observational domain:** first-person experience, which others cannot confirm on the experiencer's behalf.
+The Entity domain includes physical entities and theoretical entities anchored in phenomena; the Symbolic domain concerns contents and rules within a specified system; the Observational domain concerns experiences confirmed by their experiencers. Different claims, readings or evidence paths are judged separately, not merged into one verdict. The Real is what the three cannot exhaust, not a missing record or a fourth verdict.
 
-These domains have separate judgments. The Real is the remainder they cannot exhaust, not a missing record or fourth verdict. Wu–Li mappings require existence, observation and judgment timestamps. Pure cycles verified to lack effective external anchors cannot establish their own truth. Passing the cycle check does not establish truth; insufficient evidence leaves the relevant check incomplete.
+Determination fixes the referent, relation, domain, scope and event time. Existence, observation and judgment times are recorded separately; judgment time enables provenance, not a change in truth. Cycle prechecks do not establish truth. Pure cycles verified to lack effective external anchors cannot justify themselves. Insufficient evidence leaves the relevant check incomplete.
 
-[Whitepaper, Chapters 6, 7, 11 and Appendix A](whitepaper/en.md) · [Research notes: finding missing distinctions](RESEARCH.md#english)
+[Whitepaper reading guide, Chapters 6, 7, 11 and Appendix A](whitepaper/) · [Research note: distinguishing left from west](RESEARCH.md#english)
 
 ## Where the research stands
 
@@ -63,9 +52,9 @@ cd ve-whitepaper
 python -B -X utf8 engine/v0.4/demo.py --same-record
 ```
 
-Actual synthetic results: support, refutation, incomplete check, and a parsing mismatch with an incomplete check.
+A synthetic half-year production record supports an existence claim for apples in China in 2024, yet does not settle an annual production threshold. See the four actual outputs.
 
-[Demo and actual output](engine/v0.4/docs/demo-walkthrough.md#english) · [JSON verdicts and trace](engine/v0.4/docs/demo-walkthrough.md#run-the-demo)
+[Demo, actual output and runnable failure reproductions](engine/v0.4/docs/demo-walkthrough.md#english) · [JSON verdicts and trace](engine/v0.4/docs/demo-walkthrough.md#run-the-demo)
 
 ### Evidence and limits
 
