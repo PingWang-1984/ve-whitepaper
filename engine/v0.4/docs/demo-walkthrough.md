@@ -2,7 +2,7 @@
 
 [English](#english) · [中文首页](../../../README.zh-CN.md) · [README](../../../README.md) · [接口与失效边界](evidence.md)
 
-本页保存公开软件的可运行合成示例。它们是离线回归和教学，不是现实农业数据或机器真值判定准确率；不演示首页剧院思想实验。
+本页保存公开软件的可运行合成示例。它们是离线回归和教学，不是现实农业数据或机器真值判定准确率；不演示理论原型中的左右／东西思想实验。
 
 ## 同一份观察，能回答哪几个问题？
 
@@ -86,7 +86,7 @@ python -B -X utf8 engine/v0.4/docs/known_failure_repro.py
 
 [中文首页](../../../README.zh-CN.md) · [README](../../../README.md) · [Evidence interface](evidence.md#english)
 
-These are runnable synthetic software examples, not real agricultural statistics, a measure of truth-judgment accuracy, or the theatre thought experiment.
+These are runnable synthetic software examples, not real agricultural statistics, a measure of truth-judgment accuracy, or the left/west thought experiment in the theory prototype.
 
 ## What can one observation establish?
 
