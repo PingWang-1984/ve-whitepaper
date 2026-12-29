@@ -1,0 +1,128 @@
+name: Offline checks (Windows full / Linux compatibility)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  windows:
+    name: Windows / Python ${{ matrix.python-version }} / full tests
+    runs-on: windows-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Earlier engine regressions
+        working-directory: engine
+        run: python -B -m unittest -v
+      - name: All 0.4 regressions
+        working-directory: engine/v0.4
+        run: python -B -m unittest discover -s tests -v
+      - name: Offline demo (text)
+        run: python -B engine/v0.4/demo.py
+      - name: Offline demo (JSON)
+        run: python -B engine/v0.4/demo.py --json
+      - name: Same-record demo (text)
+        run: python -B engine/v0.4/demo.py --same-record
+      - name: Same-record demo (JSON)
+        run: python -B engine/v0.4/demo.py --same-record --json
+      - name: Synthetic pilot scorer self-test (no model)
+        run: python -B pilot/score_example.py --self-test
+      - name: Five-language structural alignment (no translation)
+        run: python -B whitepaper/tools/sync.py --check
+
+  linux:
+    name: Linux / compatibility baseline (report known failures; fail on new ones)
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Earlier engine regressions
+        working-directory: engine
+        run: python -B -m unittest -v
+      - name: All 0.4 tests including Linux compatibility diagnostics
+        working-directory: engine/v0.4
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import os
+          import unittest
+
+          # Public baseline 9d7fb8885a68475526b78d6be473b29a7e002c37:
+          # lexicon.convert uses Windows LCMapStringEx; Linux keeps the
+          # traditional definition text. These five existing failures are
+          # still executed and reported, not skipped or counted as passes.
+          known = {
+              "test_meaning.Meaning.test_generalization",
+              "test_meaning.Meaning.test_inverted",
+              "test_meaning.Meaning.test_negation",
+              "test_meaning.Meaning.test_no_song_result",
+              "test_meaning.Meaning.test_subject_relation_object",
+          }
+
+          def ids(suite):
+              for item in suite:
+                  if isinstance(item, unittest.TestSuite):
+                      yield from ids(item)
+                  else:
+                      yield item.id()
+
+          suite = unittest.defaultTestLoader.discover("tests")
+          missing = known - set(ids(suite))
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          failed = {test.id() for test, _ in result.failures}
+          observed = failed & known
+          unexpected = failed - known
+          message = (
+              f"Linux ran {result.testsRun} tests: {len(result.failures)} failures, "
+              f"{len(result.errors)} errors, {len(result.skipped)} skipped; "
+              f"{len(observed)} known compatibility failures observed. "
+              "Full passing status is not claimed when these failures remain."
+          )
+          print(message)
+          if observed:
+              print("::warning::Known Linux compatibility failures: " + ", ".join(sorted(observed)))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("## Linux compatibility (not a full-pass claim)\n\n" + message + "\n")
+              for name in sorted(observed):
+                  summary.write("- " + name + "\n")
+          if missing or unexpected or result.errors or result.unexpectedSuccesses or result.testsRun < 54:
+              print("Unexpected failures or missing baseline tests:", sorted(unexpected | missing))
+              raise SystemExit(1)
+          PY
+      - name: Offline demo (text & valid JSON)
+        shell: bash
+        run: |
+          python -B engine/v0.4/demo.py
+          python -B engine/v0.4/demo.py --json | python -B -m json.tool > /dev/null
+          python -B engine/v0.4/demo.py --same-record
+          python -B engine/v0.4/demo.py --same-record --json | python -B -m json.tool > /dev/null
+      - name: Synthetic pilot scorer self-test (no model)
+        run: python -B pilot/score_example.py --self-test
+      - name: Five-language structural alignment (no translation)
+        run: python -B whitepaper/tools/sync.py --check
+      - name: Published 1.1.2 archive checksums
+        working-directory: whitepaper/releases/v1.1.2
+        run: sha256sum -c SHA256SUMS.txt

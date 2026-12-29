@@ -1,6 +1,24 @@
-# VE Engine 0.1
+# VE Engine 0.1 · Historical desktop and batch tools
 
-[VE Engine 0.4.1](v0.4/README.md) is the current single-sentence research prototype. This page documents the earlier desktop and batch tools.
+> **Historical entry point.** This directory also contains the current public research prototype, [VE Engine 0.4.1](v0.4/README.md). The commands below run Engine 0.1; they do not implement the revised Whitepaper 1.1.2 rules or launch Engine 0.4.1. The original instructions are retained for historical reproduction.
+
+## Which version to run or cite?
+
+| Material | Version and status | Reference |
+| --- | --- | --- |
+| Current theory documents on `main` | Whitepaper 1.1.2 (2026-12-18 revision) | [Revision notes](../whitepaper/releases/v1.1.2.md), [PDF and Markdown downloads](../whitepaper/releases/v1.1.2/) |
+| Current public implementation on `main` | Engine 0.4.1 (experimental) | [Source and guide](v0.4/README.md), [0.4.1 source archive](../whitepaper/releases/v1.1.2/VE-Engine-0.4.1.zip) |
+| Development demo on `main` | Added after the 0.4.1 ZIP was made; not bundled in that ZIP | [Offline demo](v0.4/demo.py) |
+| Historical formal GitHub release and Zenodo version archive | Whitepaper v1.1.1 / Engine 0.4.0 | [GitHub release](https://github.com/PingWang-1984/ve-whitepaper/releases/tag/v1.1.1), [version DOI 10.5281/zenodo.25331081](https://doi.org/10.5281/zenodo.25331081) |
+| Historical desktop and batch tools | Engine 0.1 | The guide below |
+
+The [project DOI 10.5281/zenodo.22899298](https://doi.org/10.5281/zenodo.22899298) represents the archived version family, not the current contents of `main`. Cite the exact whitepaper version and section, and for software report the commit SHA and actual command. Neither the project DOI nor the v1.1.1 version DOI identifies the 1.1.2 / 0.4.1 files on `main`.
+
+The [engine software](LICENSING.md) is AGPL-3.0-only. The [whitepaper and theoretical documents](../LICENSE) are CC BY-SA 4.0. See the [root licensing table](../README.md#licensing) for the scope and additional terms.
+
+---
+
+## Historical Engine 0.1 guide
 
 [中文运行指南](README.zh-CN.md) · [Framework and papers](../README.md) · [Software licensing](LICENSING.md)
 

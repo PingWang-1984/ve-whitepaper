@@ -1,0 +1,263 @@
+{
+  "purpose": "synthetic_scoring_selftest_only",
+  "notice": "Artificial scoring assertions only, not natural-language questions, official development/held-out items, model outputs, or real benchmark cases.",
+  "pairs": [
+    {
+      "id": "wrong_locator",
+      "family": "micro-f1",
+      "items": [
+        {
+          "id": "wrong_locator:a",
+          "reference": {
+            "verdict": "confirmed",
+            "accepted_locator_sets": [
+              [
+                "unit:a"
+              ]
+            ],
+            "conflict": false
+          },
+          "answers": {
+            "ordinary": {
+              "verdict": "confirmed",
+              "locators": [
+                "unit:wrong"
+              ],
+              "conflict": false
+            },
+            "structured": {
+              "verdict": "confirmed",
+              "locators": [
+                "unit:a"
+              ],
+              "conflict": false
+            }
+          }
+        },
+        {
+          "id": "wrong_locator:b",
+          "reference": {
+            "verdict": "excluded",
+            "accepted_locator_sets": [
+              [
+                "unit:b",
+                "unit:coverage"
+              ],
+              [
+                "unit:b",
+                "unit:exhaustive"
+              ]
+            ],
+            "conflict": false
+          },
+          "answers": {
+            "ordinary": {
+              "verdict": "excluded",
+              "locators": [
+                "unit:b",
+                "unit:coverage"
+              ],
+              "conflict": false
+            },
+            "structured": {
+              "verdict": "excluded",
+              "locators": [
+                "unit:exhaustive",
+                "unit:b"
+              ],
+              "conflict": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "insufficient",
+      "family": "micro-f2",
+      "items": [
+        {
+          "id": "insufficient:a",
+          "reference": {
+            "verdict": "undetermined",
+            "accepted_locator_sets": [
+              [
+                "gap:coverage"
+              ]
+            ],
+            "conflict": false
+          },
+          "answers": {
+            "ordinary": {
+              "verdict": "undetermined",
+              "locators": [
+                "gap:coverage"
+              ],
+              "conflict": false
+            },
+            "structured": {
+              "verdict": "undetermined",
+              "locators": [
+                "gap:coverage"
+              ],
+              "conflict": false
+            }
+          }
+        },
+        {
+          "id": "insufficient:b",
+          "reference": {
+            "verdict": "confirmed",
+            "accepted_locator_sets": [
+              [
+                "unit:witness"
+              ]
+            ],
+            "conflict": false
+          },
+          "answers": {
+            "ordinary": {
+              "verdict": "confirmed",
+              "locators": [
+                "unit:witness"
+              ],
+              "conflict": false
+            },
+            "structured": {
+              "verdict": "confirmed",
+              "locators": [
+                "unit:witness"
+              ],
+              "conflict": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "abstain",
+      "family": "micro-f3",
+      "items": [
+        {
+          "id": "abstain:a",
+          "reference": {
+            "verdict": "confirmed",
+            "accepted_locator_sets": [
+              [
+                "unit:known"
+              ]
+            ],
+            "conflict": false
+          },
+          "answers": {
+            "ordinary": {
+              "verdict": "confirmed",
+              "locators": [
+                "unit:known"
+              ],
+              "conflict": false
+            },
+            "structured": {
+              "verdict": "undetermined",
+              "locators": [
+                "gap:unsupported"
+              ],
+              "conflict": false
+            }
+          }
+        },
+        {
+          "id": "abstain:b",
+          "reference": {
+            "verdict": "excluded",
+            "accepted_locator_sets": [
+              [
+                "unit:closed"
+              ]
+            ],
+            "conflict": false
+          },
+          "answers": {
+            "ordinary": {
+              "verdict": "excluded",
+              "locators": [
+                "unit:closed"
+              ],
+              "conflict": false
+            },
+            "structured": {
+              "verdict": "excluded",
+              "locators": [
+                "unit:closed"
+              ],
+              "conflict": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "conflict",
+      "family": "micro-f4",
+      "items": [
+        {
+          "id": "conflict:a",
+          "reference": {
+            "verdict": "undetermined",
+            "accepted_locator_sets": [
+              [
+                "unit:left",
+                "unit:right"
+              ]
+            ],
+            "conflict": true
+          },
+          "answers": {
+            "ordinary": {
+              "verdict": "confirmed",
+              "locators": [
+                "unit:left"
+              ],
+              "conflict": false
+            },
+            "structured": {
+              "verdict": "undetermined",
+              "locators": [
+                "unit:left",
+                "unit:right"
+              ],
+              "conflict": false
+            }
+          }
+        },
+        {
+          "id": "conflict:b",
+          "reference": {
+            "verdict": "confirmed",
+            "accepted_locator_sets": [
+              [
+                "unit:resolved"
+              ]
+            ],
+            "conflict": false
+          },
+          "answers": {
+            "ordinary": {
+              "verdict": "excluded",
+              "locators": [
+                "unit:resolved"
+              ],
+              "conflict": false
+            },
+            "structured": {
+              "verdict": "confirmed",
+              "locators": [
+                "unit:resolved"
+              ],
+              "conflict": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
