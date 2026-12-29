@@ -1,21 +1,46 @@
 # VE · 句式之真
 
-[English](README.md) · [运行演示](#运行演示) · [检查证据与局限](#证据与局限) · [阅读白皮书](#论文与软件) · [支持研究](#支持研究)
+**VE 研究怎样让真值判定接受证据检验：能判什么，还缺什么。**
 
-## 同一份观察，能回答哪几个问题？
+[English](README.md) · [运行原型](#运行演示) · [证据与局限](#证据与局限) · [白皮书](#论文与软件) · [支持研究](#支持研究)
 
-假设一份报告记录了 **2024 年 1 至 6 月，中国苹果实际产量 4800 万吨**。这是一条合成记录，不是真实农业统计。演示假定所提供的报告可信、数量单位一致。
+## 真实的视频，能证明今天下雪吗？
 
-- **支持** ·「2024年中国有苹果吗？」在记录时段内，至少存在过一个实物实例。
-- **排除** ·「2024年中国没有苹果」。该时段内的一个实例，足以排除这个不存在的断言。
-- **未定** ·「2024年中国苹果产量超过5000万吨」。记录只覆盖半年，全年可能为 4900 万吨，也可能为 5100 万吨。两者仅是人工构造的可能情况，不是额外证据。
-- **读法待核 · 未定** ·「2024年中国苹果存在。」一种读法是「2024 年，中国境内存在苹果」；另一种把「中国苹果」视作名称或类别。解析器实际将对象读成「中国苹果」，范围读成「地球」。程序保留原解析与未定判词，不擅自改写为正确读法。
+*思想实验，原型不核查视频。* 北京某街口的雪视频标着“今天8点拍摄”。核实原片及记录，确认是去年同地的真实降雪。
 
-VE（Veritas Enuntiationis）是 [P. Wang](https://github.com/PingWang-1984) 发起的开放研究项目。它研究机器如何将命题锚定到对象、关系、范围与时间都相符的证据，并避免将证据不足当作反证。
+- **支持：** 去年拍摄时，当地下雪。
+- **排除：** 视频拍于今天8点。
+- **未定（材料不足）：** 今天8点，当地是否下雪。
+
+旧视频兼容今天下雪或不下雪。需要今天8点当地的适用证据或充分排除依据；没查到不等于没下雪。
+
+*原型只处理部分中文句式和结构化证据。*
+
+## VE 是什么？
+
+VE（Veritas Enuntiationis，句式之真）是 [P. Wang](https://github.com/PingWang-1984) 发起的开放真值判定理论与实验性软件项目。一个命题为真，与我们现在能够判定它为真，不是同一件事。搜索能找材料，逻辑能检验推导，语言模型能协助解释；VE 研究如何让判断接受可复核的证据检验。
+
+- **所指：** 先固定对象、关系、界域、范围及时间。
+- **判定：** 区分适用的正面依据、充分的排除依据与不足以判定的材料。独立性与非循环也需要查验。
+- **界域：** 实体界（可公共检验的物理、理论实体及关系）、象征界（符号内容与规则）、观测界（亲历者的体验）分别判定，不合并为一个总判词。屏幕曾显示画面（公共现象）、字幕表达了什么、北京实际降雪、你亲身观看是不同的问题。第三方可以核查体验报告及公共证据，但不能替你确认体验。实在界是三界不能穷尽的剩余。
+
+没有查到，不等于不存在。相反的充分证据分列；尚未核实的条件保留待核。见[白皮书第6、7章及附录A](whitepaper/zh-CN.md)；[屏幕与事件的原始示例](https://github.com/PingWang-1984/ve-whitepaper/blob/b58d2505e139d062cfdbc3042747daf9439fa510/whitepaper/zh-CN.md#L1117-L1119)。
+
+## 从物到理
+
+一个观察者面向北方时，总把正西的一块石头标成同样的符号。它表示“左”，还是“西”？观察一万次不变情景也区分不了。
+
+观察者原先站在东西两块石头之间。先写下两种预测，再让他转身朝南，石头不动。如果符号表示“左”，他会标东边；如果表示“西”，他会标西边。
+
+**寻找能够区分竞争解释的新观测，让现实有机会纠正规则。** 这也是 VE 的长期研究方向，不是原型已经拥有的通用能力；其他解释可能仍成立。见[从物到理：研究札记](RESEARCH.md)。
+
+[查看研究计划与具体交付](#支持研究) · [运行当前原型](#运行演示)
 
 ## 运行演示
 
-使用 Python 3.10 或更高版本及标准库。请克隆 **main** 主分支取得最新演示。离线运行无需模型、账号或 API 密钥。
+当前公开 Engine **0.4.1** 是有限的中文句式与证据路径研究原型。它能对部分已经结构化的记录进行对象、范围、时间与证据条件检查，保留支持、排除、待核和冲突路径。它不能理解任意句子或视频，也不能独立认证所有来源。
+
+Python 3.10+ 与标准库；克隆 main，离线无需账号、模型或 API 密钥：
 
 ```sh
 git clone https://github.com/PingWang-1984/ve-whitepaper.git
@@ -23,55 +48,16 @@ cd ve-whitepaper
 python -B -X utf8 engine/v0.4/demo.py --same-record
 ```
 
-查看实际解析、判词、材料被排除的原因及证据路径：
+实际合成演示：同一条半年记录分别支持存在、排除不存在，年度阈值未定；第四条原句解析偏差，演示额外标记读法待核；引擎判词留空、存在检验未完成。来源可信度只是示例假定，不是软件已认证的结果。运行 `python -B -X utf8 engine/v0.4/demo.py --same-record --json` 查阅原始解析、路径及限制。
 
-```sh
-python -B -X utf8 engine/v0.4/demo.py --same-record --json
-```
-
-同一条合成记录与四条命题均交给公开的[解析器](engine/v0.4/language.py)和[判定程序](engine/v0.4/engine.py)。读法待核标记仅指出实际解析发生偏差，不替换程序的判词。
-
-### 旧版覆盖示例：同一个数字，不同的证据
-
-![合成示例。半年 4800 万吨，全年断言未定。全年 4800 万吨可排除，全年 5200 万吨可支持。两份全年记录抵触时，保留两条证据路径。](engine/v0.4/docs/coverage-zh.svg)
-
-```sh
-python -B -X utf8 engine/v0.4/demo.py
-```
-
-```text
-A    OPEN       no qualifying record
-B    REFUTED    row B SCOPED_EXCLUSION
-C    SUPPORTED  row C WITNESSED
-B+C  CONFLICT   row B SCOPED_EXCLUSION | row C WITNESSED
-```
-
-A、B、C 均为虚构记录。同时给出 B 和 C 时，程序分别保留两条相互抵触的证据路径，总判词留空。加上 `--json` 可查看完整审计记录。
+[看懂合成数据演示及其实际输出](engine/v0.4/docs/demo-walkthrough.md) · [证据接口与失败边界](engine/v0.4/docs/evidence.md) · [本地界面](engine/v0.4/README.md)（联网查询可能发送检索词，请只输入公开或虚构材料）。
 
 ## 证据与局限
 
-[证据解释与失败案例](engine/v0.4/docs/evidence.md)详细说明程序检查了哪些问题，以及尚不能证明什么。
-
-- **证据由外部提供。** 两个演示都以整理好的结构化记录为输入，假定来源可信。从任意文本中识别正确的日期、指标、事件和来源，仍是独立问题。评审者或来源适配器须核实证据及覆盖充分性、外部锚点等条件；引擎检查其适用性，不保证来源普遍真实或彼此独立。
-- **形式回归。** [直接枚举对照测试](engine/v0.4/tests/test_determination.py)核对了固定起点的三节点有向图与锚点状态的全部 **13,824 种组合**。这是给定图上的有限软件回归，不是对现实论证的实证验证，也不是准确率。
-- **尚待研究。** 引擎只覆盖部分中文句式，不能可靠列出任意复合句的全部读法，也不能找回输入已经丢失的区别。[研究札记中的两个情景](RESEARCH.md)编码完全相同，却要求相反答案。
-
-从仓库根目录运行回归测试：
-
-```sh
-cd engine/v0.4
-python -B -m unittest discover -s tests -v
-```
-
-**本次主分支更新的核验状态：** 演示测试 5/5、历史 Engine 0.1 测试 19/19 通过；译本同步结构检查通过（并非语言准确性评估）。干净 Linux 基线 49/54 通过，更新后 52/57 通过，仍是同样五项与 Windows 简繁转换相关的旧词义测试失败。更新后的 Windows 套件在 Python 3.10 和 3.12 上均通过 57 项测试（[GitHub Actions 验证记录](https://github.com/PingWang-1984/ve-whitepaper/actions/runs/52527835572)）。这些是软件测试数量，不是陌生命题的真值判断准确率。
-
-在同目录运行 `python app.py` 可启动实验性中文界面。**联网核查可能将检索词发送给外部服务。** 请只使用公开或虚构材料，详见[操作指南与隐私边界](engine/v0.4/README.md)。
-
-## 从物到理
-
-想象一个始终面朝北方的观察者。他左边的石头总在西边。什么样的观测才能区分「左」与「西」？石头不动，人转身朝南。
-
-VE 研究观察被压缩成词与规则时丢失了哪些区别，以及什么新观测可以区分现有证据仍允许的不同解释。长期目标是让系统在当前解释错误时也能发现遗漏的条件。这还要求分清记录中的陈述、它所指的实际事件和亲历者自身的体验。现有原型只实现了这些研究问题的一部分。
+- 已给出三节点可达反循环测试的 **13,824** 种组合；这是有限软件回归，不是实际科学论证的真实性认证。
+- 固定提交 b58d2505 的[公开 CI](https://github.com/PingWang-1984/ve-whitepaper/actions/runs/52528752995)：Windows Python 3.10 / 3.12 各57/57，Linux 52/57（五项已知词义测试失败），历史套件19/19。它们不是陌生命题的准确率。
+- 本版仍可能误读否定、错配记录的时间或事实状态、从出现记录误推活体（[离线合成复核](engine/v0.4/docs/demo-walkthrough.md#已知失败路径离线合成复核)）。证据接入者或评审者必须核对记录；程序没有通用真值认证能力，也没有运行中的共享真值库或超图谱。
+- [提交可复核反例](https://github.com/PingWang-1984/ve-whitepaper/issues)或阅读[复核方法与已实现范围](engine/v0.4/docs/evidence.md)。
 
 ## 论文与软件
 
@@ -79,26 +65,19 @@ VE 研究观察被压缩成词与规则时丢失了哪些区别，以及什么�
 
 [简体中文 · 原文](whitepaper/zh-CN.md) · [繁體中文](whitepaper/zh-TW.md) · [English](whitepaper/en.md) · [Français](whitepaper/fr.md) · [Español](whitepaper/es.md)
 
-- **当前 main 主分支：** [白皮书 1.1.2](whitepaper/) · [修订说明](whitepaper/releases/v1.1.2.md) · [五语 PDF 与 Markdown](whitepaper/releases/v1.1.2/) · [Engine 0.4.1 源代码与指南](engine/v0.4/) · [译本同步](whitepaper/README.md#sync)。
-- **历史归档：** [Engine 0.4.1 ZIP](whitepaper/releases/v1.1.2/VE-Engine-0.4.1.zip) 保持原样，不包含 `demo.py`；运行首页演示请使用 main。
-- **GitHub Latest 正式发行：** [v1.1.1 / Engine 0.4.0](https://github.com/PingWang-1984/ve-whitepaper/releases/tag/v1.1.1)，已核实的[版本 DOI 10.5281/zenodo.25331081](https://doi.org/10.5281/zenodo.25331081) 对应该版本。[概念 DOI 10.5281/zenodo.22899298](https://doi.org/10.5281/zenodo.22899298) 对应版本家族；两者均不能标识 main 上较新的内容。
-- [历史 Engine 0.1 桌面与批处理工具](engine/README.zh-CN.md) · [提交可复核反例](https://github.com/PingWang-1984/ve-whitepaper/issues)。
+- **当前 main：** [白皮书 1.1.2](whitepaper/) · [修订说明](whitepaper/releases/v1.1.2.md) · [五语 PDF 与 Markdown](whitepaper/releases/v1.1.2/) · [Engine 0.4.1](engine/v0.4/)。
+- **历史归档：** [0.4.1 ZIP](whitepaper/releases/v1.1.2/VE-Engine-0.4.1.zip) 不含后来新增的演示，请用 main 运行。另见[旧版 Engine 0.1](engine/README.zh-CN.md)。
+- **正式 GitHub Latest：** [v1.1.1 / Engine 0.4.0](https://github.com/PingWang-1984/ve-whitepaper/releases/tag/v1.1.1) 的[版本 DOI 10.5281/zenodo.25331081](https://doi.org/10.5281/zenodo.25331081)；[概念 DOI](https://doi.org/10.5281/zenodo.22899298) 对应版本家族。二者均不标识 main 最新内容。
 
-简体中文为原文，其他四种为译本。同步工具核查结构对齐，译义仍需人工审阅。参见[引用元数据](CITATION.cff)。引用白皮书时注明版本及章节，引用程序结果时附提交号、运行环境和测试命令。
+简中为原文，其他四种为译本：[译本同步](whitepaper/README.md#sync)核验结构，不保证译义。[引用元数据](CITATION.cff)：请注明版本、章节、提交、环境及命令。
 
 ## 支持研究
 
-**正在寻求小额研究资助、算力及独立评审：** 用于中文标注、有限推理试验及第三方复核。
+**寻求小额研究资助、算力和独立评审。** 优先用于中文标注、失败案例复核及可证伪的有限实验。
 
-[拟议试验](PILOT.md#中文)检验一个允许失败的问题：同一模型、同一初答、同一材料及相同推理预算下，显式核对证据归属，能否比普通复审减少误判？结构化提示试验尚未运行。现有[合成评分自测](pilot/score_example.py)使用四对虚构题（八道单题），四种成对结果各一对，差值按设计为零。这是软件检查，不是模型评估。在仓库根目录运行：
+[拟议试验](PILOT.md#中文)拟构造100对中文最小对照（200题），由两名评审者独立标注，共400条一审记录，80对留出评估，最多600次推理调用。计划交付标注与分歧、评分协议、可复核结果与失败案例。试验比较同一模型、初答、材料、输入与输出预算上限下，显式证据归属复审与普通复审。主指标是80对留出题中两题的判词和关键证据/缺口（含冲突）都正确的比例；另设费用上限，经资源授权才启动，失败计入分母、许可允许的结果及负结果均公开。这是提示方法的试验，不是已验证的引擎优势。正式试验尚未运行。[评分自测](pilot/score_example.py)是合成软件检查，不是模型评估。如果不能稳定降低误判而不只是增加弃判，应先修订方法，保留负结果。
 
-```sh
-python -B pilot/score_example.py --self-test
-```
-
-若结果不能复现，或误判减少仅来自对更多可判问题弃判，就应先修订方法、暂不扩大实验。负结果同样应该保存。
-
-[查看试验计划](PILOT.md#中文) · [发起研究合作讨论](https://github.com/PingWang-1984/ve-whitepaper/issues/new?title=Research%20partnership%20%7C%20VE%20pilot&body=Organization%20or%20research%20group%3A%20%0AProposed%20collaboration%3A%20%0APublic%20program%20link%20%28optional%29%3A%20%0A%0APlease%20keep%20confidential%20details%20out%20of%20this%20public%20issue.)。这是公开讨论渠道，请勿填写私密资料。资助支持的是实验本身，不是保证正结果。
+[参与研究与合作讨论](https://github.com/PingWang-1984/ve-whitepaper/issues/new?title=Research%20partnership%20%7C%20VE%20pilot) · [完整试验计划](PILOT.md#中文)。公开讨论请勿填写私密资料。
 
 ## 许可
 
@@ -108,4 +87,4 @@ python -B pilot/score_example.py --self-test
 | [翻译工具](whitepaper/tools/)与启动器 | [GNU AGPL v3 only](engine/LICENSE) | 可按 AGPL 使用。 |
 | 白皮书、术语表与理论附录 | [CC BY-SA 4.0](LICENSE) | 可按 CC BY-SA 使用。如需其他条款，见[文档商业许可说明](COMMERCIAL.md)。 |
 
-[学术使用补充协议](Academic-Use-Agreement.md)为符合条件的理论文档学术使用提供额外许可。根许可与文档协议不适用于上表明确归入 AGPL 的软件与配套示例。另见[英文许可总览](README.md#licensing)。
+[学术使用补充协议](Academic-Use-Agreement.md)为符合条件的理论文档学术使用提供额外许可，并非行使开放许可已经授予权利的前置条件。根许可与文档协议不适用于上表明确归入 AGPL 的软件与配套示例。另见[英文许可总览](README.md#licensing)。
