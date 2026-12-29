@@ -2,7 +2,7 @@
 
 [English](#english) · [返回中文首页](../README.zh-CN.md) · [English homepage](../README.md)
 
-本页是 VE 的项目参考文档，将工程复现、失败边界、资助、版本和许可与理论入口分开。旧雪视频案例见[证据说明](../engine/v0.4/docs/evidence.md)及[上一版首页](https://github.com/PingWang-1984/ve-whitepaper/blob/f9a73c791f8c23aecfafd725a3f2779c8a0994aa/README.zh-CN.md)。VE 理论原文见[白皮书](../whitepaper/zh-CN.md)；从物到理的研究问题见[研究札记](../RESEARCH.md)。
+本页是 VE 的项目参考文档，将工程复现、失败边界、资助、版本和许可与理论入口分开。旧雪视频案例见[证据说明](../engine/v0.4/docs/evidence.md)及[上一版首页](https://github.com/PingWang-1984/ve-whitepaper/blob/f9a73c791f8c23aecfafd725a3f2779c8a0994aa/README.zh-CN.md)。VE 理论原文见[白皮书](../whitepaper/zh-CN.md)；从物到理的研究问题见[研究札记](../RESEARCH.md)。[白皮书阅读导览](../whitepaper/) 说明核心英译语义错误及拟议架构、当前实现的区别。
 
 ## 运行演示
 
@@ -61,7 +61,7 @@ python -B -X utf8 engine/v0.4/demo.py --same-record
 
 [中文首页](../README.zh-CN.md) · [English homepage](../README.md) · [Research notes](../RESEARCH.md#english)
 
-This page gathers implementation details, reproducible demonstrations, known failures, project versions, research plans and licensing. The philosophical framework is described in the [whitepaper](../whitepaper/en.md).
+This page gathers implementation details, reproducible demonstrations, known failures, project versions, research plans and licensing. See the [whitepaper reading guide](../whitepaper/) for an important English translation correction and the distinction between proposed architecture and operational software. The philosophical framework is described in the [whitepaper](../whitepaper/en.md).
 
 ## Run the demo
 
