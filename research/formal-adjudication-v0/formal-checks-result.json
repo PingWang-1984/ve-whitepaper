@@ -1,0 +1,258 @@
+{
+  "coarse": {
+    "total": 648,
+    "overlap": 0,
+    "disagree": 0,
+    "results": {
+      "true": 3,
+      "suspended": 1,
+      "not_entered": 1,
+      "progress:chain": 1,
+      "progress:observation": 3,
+      "false": 9,
+      "progress:existence": 9,
+      "progress:conflict": 9,
+      "unanchored": 36,
+      "progress:anchor": 36,
+      "gate:invalid": 108,
+      "gate:unauthorized": 108,
+      "gate:type_mismatch": 108,
+      "gate:ambiguous": 108,
+      "gate:review_pending": 108
+    }
+  },
+  "strict": {
+    "total": 1920,
+    "valid": 15,
+    "reject": 1905,
+    "formal": 5,
+    "other": 10,
+    "overlap": 0,
+    "rejectFormal": 0,
+    "examples": [
+      {
+        "z": [
+          "ok",
+          "ok",
+          "excluded",
+          "pass",
+          "NA"
+        ],
+        "valid": false,
+        "formal": 0
+      },
+      {
+        "z": [
+          "ambiguous",
+          "ok",
+          "supported",
+          "pass",
+          "NA"
+        ],
+        "valid": false,
+        "formal": 0
+      },
+      {
+        "z": [
+          "ok",
+          "failed",
+          "supported",
+          "NA",
+          "NA"
+        ],
+        "valid": false,
+        "formal": 0
+      },
+      {
+        "z": [
+          "ok",
+          "ok",
+          "conflict",
+          "pass",
+          "NA"
+        ],
+        "valid": false,
+        "formal": 0
+      },
+      {
+        "z": [
+          "ok",
+          "ok",
+          "supported",
+          "unknown",
+          "no"
+        ],
+        "valid": false,
+        "formal": 0
+      },
+      {
+        "z": [
+          "ok",
+          "ok",
+          "supported",
+          "not_complete",
+          "unknown"
+        ],
+        "valid": true,
+        "formal": 0
+      }
+    ]
+  },
+  "vectors": {
+    "total": 30,
+    "passed": 30,
+    "failed": [],
+    "results": [
+      {
+        "name": "affirmative witness",
+        "expected": "true",
+        "actual": "true"
+      },
+      {
+        "name": "sufficient exclusion",
+        "expected": "false",
+        "actual": "false"
+      },
+      {
+        "name": "no result does not exclude",
+        "expected": "progress:existence",
+        "actual": "progress:existence"
+      },
+      {
+        "name": "failed referential anchor",
+        "expected": "unanchored",
+        "actual": "unanchored"
+      },
+      {
+        "name": "anchor lookup incomplete",
+        "expected": "progress:anchor",
+        "actual": "progress:anchor"
+      },
+      {
+        "name": "ambiguous fixed referent",
+        "expected": "gate:ambiguous",
+        "actual": "gate:ambiguous"
+      },
+      {
+        "name": "same path both",
+        "expected": "progress:conflict",
+        "actual": "progress:conflict"
+      },
+      {
+        "name": "positive existence+chain",
+        "expected": "suspended",
+        "actual": "suspended"
+      },
+      {
+        "name": "positive existence+verified no chain",
+        "expected": "not_entered",
+        "actual": "not_entered"
+      },
+      {
+        "name": "positive existence+chain unreviewed",
+        "expected": "progress:chain",
+        "actual": "progress:chain"
+      },
+      {
+        "name": "positive existence+observation unreviewed",
+        "expected": "progress:observation",
+        "actual": "progress:observation"
+      },
+      {
+        "name": "only relevant objects, not relation",
+        "expected": "progress:existence",
+        "actual": "progress:existence"
+      },
+      {
+        "name": "wrong time",
+        "expected": "progress:existence",
+        "actual": "progress:existence"
+      },
+      {
+        "name": "old footage historical target",
+        "expected": "true",
+        "actual": "true"
+      },
+      {
+        "name": "retrieved after frozen judgment",
+        "expected": "progress:existence",
+        "actual": "progress:existence"
+      },
+      {
+        "name": "wrong roles",
+        "expected": "progress:existence",
+        "actual": "progress:existence"
+      },
+      {
+        "name": "wrong domain",
+        "expected": "progress:existence",
+        "actual": "progress:existence"
+      },
+      {
+        "name": "invalid claim provenance",
+        "expected": "progress:existence",
+        "actual": "progress:existence"
+      },
+      {
+        "name": "incomplete exclusion",
+        "expected": "progress:existence",
+        "actual": "progress:existence"
+      },
+      {
+        "name": "unauthorized O",
+        "expected": "gate:unauthorized",
+        "actual": "gate:unauthorized"
+      },
+      {
+        "name": "pure circular gate",
+        "expected": "gate:invalid",
+        "actual": "gate:invalid"
+      },
+      {
+        "name": "independent paths + and -",
+        "expected": "true|false",
+        "actual": "true|false"
+      },
+      {
+        "name": "quant:exists/true/-,+",
+        "expected": "+",
+        "actual": "+"
+      },
+      {
+        "name": "quant:exists/false/-",
+        "expected": "?",
+        "actual": "?"
+      },
+      {
+        "name": "quant:exists/true/-,-",
+        "expected": "-",
+        "actual": "-"
+      },
+      {
+        "name": "quant:forall/false/+",
+        "expected": "?",
+        "actual": "?"
+      },
+      {
+        "name": "quant:forall/false/-",
+        "expected": "-",
+        "actual": "-"
+      },
+      {
+        "name": "quant:forall/true/+,+",
+        "expected": "+",
+        "actual": "+"
+      },
+      {
+        "name": "quant:exists/true/",
+        "expected": "-",
+        "actual": "-"
+      },
+      {
+        "name": "quant:forall/true/",
+        "expected": "+",
+        "actual": "+"
+      }
+    ]
+  }
+}
