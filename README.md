@@ -1,81 +1,63 @@
 # VE · Veritas Enuntiationis
 
-> **How can finite minds know a world they cannot exhaust, and know what warrants their understanding?**
+**P. Wang | Open theoretical and engineering research**
 
-VE studies how understanding forms, becomes symbols, and returns to the world for testing.
+> How can a finite intelligent being know a world it cannot exhaust, and know in what sense its understanding holds?
 
-## Is the theatre on fire?
+[中文](README.zh-CN.md) · [Theory prototype](docs/THEORY_PROTOTYPE.md#english-guide) · [Engineering blueprint](docs/ENGINEERING_ROADMAP.md#english) · [Research progress](docs/RESEARCH_PROGRESS.md#english) · [Whitepaper](whitepaper/) · [Contribute](#support-the-research)
 
-Suppose an actor shouts “Fire!”, the script prescribes that line, and you confirm your fear. The shout is an event, the line is symbolic content, and fear is firsthand experience. None establishes or excludes an actual fire. A real fire could leave identical words.
+![VE research map: world, observation, candidate abstractions, symbols and renewed tests against the world; three research assets show documented theory, limited software, and future work](docs/assets/research-map-en.svg)
 
-**VE studies claim judgment and how new observations can reveal missing distinctions and correct rules.** Today's prototype checks selected Chinese claims and structured evidence.
+## Three core research assets
 
-*Thought experiment, not software output.*
-
-[P. Wang](https://github.com/PingWang-1984) · [中文](README.zh-CN.md) · [Theory & reading guide](whitepaper/) · [Research](RESEARCH.md#english) · [Prototype](#run-the-demo) · [Contribute](#support-the-research)
+| Research asset | Inspect the work |
+|---|---|
+| **01 · Theory prototype** | [Structure, formulas, five-outcome matrix and worked conceptual experiment](docs/THEORY_PROTOTYPE.md#english-guide): a reviewable specification of world–abstraction mappings, separate domains, grounding and revisable knowledge. |
+| **02 · Engineering blueprint** | [Architecture, interface contracts and acceptance gates](docs/ENGINEERING_ROADMAP.md#english): a staged path from limited determination to event-based evidence, versioned records, a bounded hypergraph and rule testing. |
+| **03 · Research record** | [Public assets, runnable evidence, known failures and proposed tests](docs/RESEARCH_PROGRESS.md#english): progress from verifiable artifacts, not invented percentages. |
 
 ## The research question
 
-**World → observation → understanding → symbols → test understanding against the world**
+**A proposed rule should face an observation that can distinguish competing explanations.**
 
-In VE's ontology, physical things (Wu, 物) exist independently of observers, who are themselves physical beings. We abstract candidate relations, categories and rules (Li, 理), express them in symbols, then test them against publicly reviewable phenomena.
+Imagine a north-facing observer repeatedly marking the western stone. The rules “left” and “west” fit every old record. Let the observer turn south while the stones stay fixed. **Freeze both predictions before observing again.** Choosing the eastern stone would contradict the “west” rule, without making “left” the only possible explanation.
 
-A recording may establish that someone shouted “Fire!”, not that the script prescribes those words or that a fire occurred at that place and time. A performance and an actual fire can even coincide. Different evidence answers different questions.
+This is a constructed thought experiment, not an automated result from the current engine. It shows why VE investigates not merely existing claims, but the relations retained or lost when knowledge is expressed, and observations that could correct it.
 
-Suppose the candidate rule is that shouting “Fire!” entails a real fire there and then. A rehearsal with the same shout and checked evidence sufficient to exclude fire across that same place and interval refutes it. Merely finding no fire report is insufficient. One counterexample does not establish every correct alternative.
+[Full theory prototype and worked example](docs/THEORY_PROTOTYPE.md#english-guide) · [Research notes](RESEARCH.md#english).
 
-**When we compress our understanding of the world into language, what is preserved, and what is lost?**
+## Now and next
 
-### How is understanding tested?
+| Status | Concrete assets and boundaries |
+|---|---|
+| **Public theory** | Whitepaper 1.1.2: world–abstraction mappings, separate domains and five formal outcomes, timestamps and anti-circularity. Not proof of a general theory of knowledge. |
+| **Limited implementation** | Engine 0.4.1: selected Chinese parsing, structured evidence applicability, checks on supplied dependency graphs and scoped path judgments. |
+| **Reproducible software evidence** | 13,824 finite supplied graph/anchor combinations; synthetic demos and three known parsing/adapter failure paths with controls. Not real-world accuracy or proof of the theory. |
+| **Planned engineering** | Typed events and evidence paths → versioned anchoring records → bounded hypergraph and candidate rules → discriminating observations. |
+| **Proposed, not run** | Independent annotation of 100 Chinese minimal pairs, 80 held-out pairs; a bounded review-prompt trial, not evidence of an engine component effect or the overall theory. |
 
-- **Identify the referent.** Not knowing what “it” denotes in “it is burning” differs from knowing which theatre is meant but lacking evidence of a fire.
-- **Separate domains.** Entity: physical entities and theoretical entities anchored in phenomena. Symbolic: contents and rules within a specified system. Observational: first-person experience confirmed by its experiencer. The same proposition may be assessed independently across domains, without merging verdicts.
-- **Match evidence to the claim.** Fix relation, scope and event time. Record existence, observation and judgment times separately; judgment time is for provenance. An independent external anchor must connect to the relevant dependency path. Admission by a cycle precheck is not evidence for the specific claim. Pure cycles verified to lack effective external anchors cannot justify themselves; insufficient evidence leaves the relevant check incomplete.
-
-The Real is what the three domains cannot exhaust, not a missing record or a fourth verdict.
-
-[Whitepaper reading guide, Chapters 6, 7, 11 and Appendix A](whitepaper/) · [Research note: distinguishing left from west](RESEARCH.md#english)
-
-## Where the research stands
-
-| Layer | Scope |
-| --- | --- |
-| **Theory** | [Whitepaper 1.1.2](whitepaper/): mappings from physical things to abstractions, distinct domains, anchoring and conditions for truth assessment. |
-| **Software** | [Engine 0.4.1](engine/v0.4/): limited Chinese parsing, structured evidence checks, cycle prechecks and path-specific judgments. |
-| **Long-term research** | [Research notes](RESEARCH.md#english): finding missing distinctions and observations that separate competing explanations. |
-
-Reducing AI hallucinations is a possible engineering benefit, not the theoretical identity of VE.
+[Proposed engineering gates and delivery criteria](docs/ENGINEERING_ROADMAP.md#english) · [Full research record](docs/RESEARCH_PROGRESS.md#english).
 
 ### Run the demo
 
-Python 3.10+. Clone main for an offline demo without a model or API key:
-
-```sh
-git clone https://github.com/PingWang-1984/ve-whitepaper.git
-cd ve-whitepaper
-python -B -X utf8 engine/v0.4/demo.py --same-record
-```
-
-The same synthetic half-year record returns two actual outputs: “Apples existed in China in 2024” → `真` (true); “China's 2024 apple production exceeded 50 million tonnes” → `verdict=None` (check incomplete).
-
-[Demo, actual output and runnable failure reproductions](engine/v0.4/docs/demo-walkthrough.md#english) · [JSON verdicts and trace](engine/v0.4/docs/demo-walkthrough.md#run-the-demo)
+Engine 0.4.1 is a limited experimental implementation, not the complete proposed system. [Offline run, actual outputs and runnable failures](engine/v0.4/docs/demo-walkthrough.md#english) · [Source and documentation](engine/v0.4/README.md#english).
 
 ### Evidence and limits
 
-The prototype cannot reliably interpret arbitrary claims, authenticate all evidence or discover rules autonomously. No shared truth repository or truth hypergraph is operational. Known negation, event-attribution and living-instance failure paths remain documented. [Implementation, independent review and known failures](docs/PROJECT_REFERENCE.md#evidence-and-limits)
+[Implementation, reproducibility, CI and failure boundaries](docs/PROJECT_REFERENCE.md#english). A shared truth repository, hypergraph, general rule discovery and distributed nodes are not operational. The research ledger does not count unpublished work as public evidence.
 
 ## Papers and software
 
-[简体中文 · Original](whitepaper/zh-CN.md) · [繁體中文](whitepaper/zh-TW.md) · [English working draft](whitepaper/en.md) · [Français](whitepaper/fr.md) · [Español](whitepaper/es.md)
+[简体中文 · Original](whitepaper/zh-CN.md) · [繁體中文](whitepaper/zh-TW.md) · [English working draft](whitepaper/en.md) · [Français](whitepaper/fr.md) · [Español](whitepaper/es.md) · [Five-language PDFs and archives](whitepaper/releases/v1.1.2/)
 
-[PDF and archives](whitepaper/releases/v1.1.2/) · [Versions and citation](docs/PROJECT_REFERENCE.md#papers-and-software). Simplified Chinese is the governing original; translations are working drafts. See the [reading guide and translation note](whitepaper/).
+[Reading guide](whitepaper/) · [Versions and DOI](docs/PROJECT_REFERENCE.md#papers-and-software) · [Citation](CITATION.cff).
 
 ## Support the research
 
-Independent review, counterexamples, collaboration and small research grants are welcome. The [proposed pilot](PILOT.md) plans 100 Chinese minimal pairs, two independent annotators, 80 held-out pairs and at most 600 inference calls. It has not run; it tests a review-prompt method, not the entire theory of VE.
+Priorities are software engineering, independent review, redistributable evidence and bounded compute. Support would fund research stages with explicit acceptance and stopping criteria, not a guarantee of general truth determination.
 
-[Discuss collaboration](https://github.com/PingWang-1984/ve-whitepaper/issues/new?title=Research%20partnership%20%7C%20VE%20pilot) · [Report a counterexample](https://github.com/PingWang-1984/ve-whitepaper/issues)
+[Engineering deliverables and resources](docs/ENGINEERING_ROADMAP.md#english) · [Proposed independent evaluation](PILOT.md) · [Discuss collaboration](https://github.com/PingWang-1984/ve-whitepaper/issues/new?title=Research%20partnership%20%7C%20VE%20pilot) · [Report a counterexample](https://github.com/PingWang-1984/ve-whitepaper/issues).
 
 ## Licensing
 
-Theoretical documents: [CC BY-SA 4.0](LICENSE); software: [GNU AGPL v3 only](engine/LICENSE). [Full licensing and alternative terms](docs/PROJECT_REFERENCE.md#licensing).
+Theory documents: [CC BY-SA 4.0](LICENSE); software: [AGPL-3.0-only](engine/LICENSE). [Full terms and version details](docs/PROJECT_REFERENCE.md#licensing).
