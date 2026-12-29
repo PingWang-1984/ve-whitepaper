@@ -1,8 +1,10 @@
 # 从物到理，当全部候选都错了
 
-[English](#english) · [白皮书第十一章 · 1.1.2 固定版](https://github.com/PingWang-1984/ve-whitepaper/blob/9d7fb8885a68475526b78d6be473b29a7e002c37/whitepaper/zh-CN.md#L1487) · [返回首页](README.md)
+[English](#english) · [白皮书第十一章 · 1.1.2 固定版](https://github.com/PingWang-1984/ve-whitepaper/blob/9d7fb8885a68475526b78d6be473b29a7e002c37/whitepaper/zh-CN.md#L1487) · [返回首页](README.md) · [理论原型](docs/THEORY_PROTOTYPE.md) · [研究进度](docs/RESEARCH_PROGRESS.md)
 
-这是一份研究札记。下文的例子是思想实验和手工构造的对照，供读者复核。它们不进入真值库，也不代表引擎已经获得这些能力。
+这是一份关于认识如何形成、表达并接受现实检验的研究札记。若首次了解 VE 的理论问题，先读[中文首页](README.zh-CN.md)或[白皮书](whitepaper/zh-CN.md)。
+
+下文的例子是思想实验和手工构造的对照，供读者复核。它们不进入真值库，也不代表引擎已经获得这些能力。
 
 ## 一次转身
 
@@ -12,7 +14,7 @@
 
 不必预设 B 拥有与我们一一对应的词汇。即使 B 选择了东边的石头，也可能还有第三种解释。我们只获得了一项有边界的进展。**在这次检验中，两条同样符合旧记录的规则，终于有了不同的后果。**
 
-这就是第十一章“物—理映射”留给工程的一个问题。物可以先于命名而存在。有限的观测者从现象中抽取关系和规则，再用符号表达。要让另一位观测者检验这里的“理”，我们得保留石头的位置、人的朝向、符号指向谁，以及观测发生的时间。只留下译词“左”，恰好丢掉了最有用的材料。
+这就是第十一章“物—理映射”留给工程的一个问题。物可以先于命名而存在。有限的观测者可以借助已有象征系统捕获、表达并检验现象中的关系；已有结构还可以支持推导；当它不足以覆盖新现象时，则需要另行捕获新的候选理。这里检验的是一个意义尚未确定的既有符号，并不意味着每次观测都要创造新符号。要让另一位观测者检验这里的“理”，我们得保留石头的位置、人的朝向、符号指向谁，以及观测发生的时间。只留下译词“左”，恰好丢掉了最有用的材料。
 
 ## 四条规则为何会一起出错
 
@@ -62,11 +64,13 @@ VE 1.1.2 的 [§7.3.3](https://github.com/PingWang-1984/ve-whitepaper/blob/9d7fb
 
 ### When every candidate fails
 
+This note develops the question of how understanding is formed, expressed and tested against the world. Start with the [English homepage](README.md) or the [whitepaper](whitepaper/en.md) for VE's theoretical framework.
+
 This research note uses thought experiments and hand-built contrasts. They carry no evidential weight as observations of real events. The procedure below is a test for a research program, not a claim about the capabilities of the released software.
 
 Imagine a civilization a million light-years away. In every record we have, an observer faces north and uses a sign for a stone to the west. One researcher translates the sign as *left*. Another translates it as *west*. Put the observer between two stones on an east–west line. Have them turn south without moving either stone. Before looking at the next record, write down the predictions. *Left* selects the eastern stone. *West* still selects the western one.
 
-The test can separate these two readings even if no word in that civilization corresponds exactly to ours. A third interpretation may still fit. Chapter 11 asks how finite observers extract rules from physical phenomena and test them again. A translation alone would have erased the observer’s orientation, the stones’ positions, the sign’s target and the time of observation.
+The test can separate these two readings even if no word in that civilization corresponds exactly to ours. A third interpretation may still fit. Chapter 11 asks how finite observers use symbolic systems to capture and test relations in physical phenomena. Existing signs and relations need not be reinvented for every observation. A translation alone would have erased the observer’s orientation, the stones’ positions, the sign’s target and the time of observation.
 
 ### A counterexample you can check by hand
 
