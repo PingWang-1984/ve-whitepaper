@@ -10,6 +10,15 @@
 
 Edition 1.1.2 revises the Chinese source 1.0.4. For the decision table see §7.6. The Simplified Chinese text governs this edition. The translations are working drafts. Check the Chinese wording before citing a rule. The English, French and Spanish versions have received partial checks only.
 
+## 按研究问题阅读 · Reading by question
+
+- **有限智慧如何认识一个无法穷尽的世界？** [第11章（物、理、观测者与物—理映射）](https://github.com/PingWang-1984/ve-whitepaper/blob/f9a73c791f8c23aecfafd725a3f2779c8a0994aa/whitepaper/zh-CN.md#L1487-L1621)。从世界中抽出认识，再返回现象链检验。
+- **为什么同一句话在不同界域不能互相代证？** [第6章四界模型](https://github.com/PingWang-1984/ve-whitepaper/blob/f9a73c791f8c23aecfafd725a3f2779c8a0994aa/whitepaper/zh-CN.md#L659-L994)。
+- **如何给出可复核的判定？** [第4章核心公理](https://github.com/PingWang-1984/ve-whitepaper/blob/f9a73c791f8c23aecfafd725a3f2779c8a0994aa/whitepaper/zh-CN.md#L243)、[§7.6 转换表](https://github.com/PingWang-1984/ve-whitepaper/blob/f9a73c791f8c23aecfafd725a3f2779c8a0994aa/whitepaper/zh-CN.md#L1249)、[附录 A.5](https://github.com/PingWang-1984/ve-whitepaper/blob/f9a73c791f8c23aecfafd725a3f2779c8a0994aa/whitepaper/zh-CN.md#L3320-L3354)。
+- **怎样找到认识中遗漏的条件？** [从物到理：研究札记](../RESEARCH.md)。这些思想实验和当前软件实现须区分。
+
+For English readers: start with [Chapter 11](en.md) (physical things, abstractions, observer and grounding), then Chapters 6–7 and Appendix A (domains and determination). [Research notes](../RESEARCH.md#english) explore missing distinctions and discriminating observations. The links above pin the governing Simplified Chinese passages. [Project reference](../docs/PROJECT_REFERENCE.md#english) lists software scope, versions, tests and licensing.
+
 ## Sync
 
 **Windows 一键更新**　下载并解压完整仓库。修改 `whitepaper/zh-CN.md` 后保存，双击同目录的 [sync.cmd](sync.cmd)。推荐使用 64 位 Python 3.11–3.13。首次运行会在项目内创建独立的 .venv 并安装依赖。需要新翻译时才下载对应模型，三个压缩包共约 228 MB，校验 SHA-256 后缓存到用户目录 `.cache/ve-whitepaper`。可通过 VE_MODEL_DIR 自定义缓存目录。原文留在本机，不需要 API 密钥。依赖与所需模型齐备后可离线使用。
