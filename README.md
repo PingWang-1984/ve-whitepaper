@@ -1,27 +1,42 @@
 # VE · Veritas Enuntiationis
 
-[中文首页](README.zh-CN.md) · [Run the demo](#run-the-demo) · [Research plan](PILOT.md) · [Whitepaper](whitepaper/en.md) · [Downloads](whitepaper/releases/v1.1.2/)
+[中文首页](README.zh-CN.md) · [Run](#run-the-demo) · [Evidence & limits](#evidence-and-limits) · [Read the whitepaper](#papers-and-software) · [Support the research](#support-the-research)
 
-**When does a source justify saying that a claim is false?**
+## What can one observation establish?
 
-A report says **48 million tonnes**. If it covers six months, the annual total could still exceed 50 million. If it covers the full year, the very same number rules that out. A citation checker could find the correct number in both reports and still miss the difference.
+Suppose a report records actual apple production in China: **48 million tonnes, January–June 2024**. This record is synthetic, not a real agricultural statistic. For this demo, assume the supplied report is reliable and the quantities use the same units.
 
-VE is an open research project by [P. Wang](https://github.com/PingWang-1984). It studies how a machine can trace a sentence back to the observation that would support or refute it, and explain what remains unknown.
+- **SUPPORTED** · “Were there apples in China in 2024?” At least one physical instance existed during the recorded period.
+- **REFUTED** · “There were no apples in China in 2024.” An instance in that period excludes the stated absence.
+- **OPEN** · “China's 2024 apple production exceeded 50 million tonnes.” The record covers only half the year. Annual totals of 49 or 51 million tonnes both fit the record. These are invented possibilities, not evidence.
+- **READING REVIEW · OPEN** · “2024年中国苹果存在。” One reading is “Apples existed in China in 2024”; another treats “Chinese apples” as a category or name. Actual parse: item `中国苹果`, area `地球` (“Earth”). The reading needs review; no verdict and no silent rewrite.
 
-![Synthetic example. A half-year figure of 48 million tonnes leaves the annual claim open. Full-year figures of 48 and 52 million refute and support it respectively. With both annual reports, VE keeps both paths.](engine/v0.4/docs/coverage.svg)
-
-A, B and C are **invented reports**. With B and C together, the engine retains each source and its verdict. It leaves the combined verdict unset.
-
-**Seeking research support** for a paired evaluation of evidence attribution in Chinese. [What a grant would test](PILOT.md) · [Discuss a partnership](https://github.com/PingWang-1984/ve-whitepaper/issues/new?title=Research%20partnership%20%7C%20VE%20pilot&body=Organization%20or%20research%20group%3A%20%0AProposed%20collaboration%3A%20%0APublic%20program%20link%20%28optional%29%3A%20%0A%0APlease%20keep%20confidential%20details%20out%20of%20this%20public%20issue.)
+VE is an open research project by [P. Wang](https://github.com/PingWang-1984). It asks how a machine can connect a claim to evidence with the right object, relationship, scope and time, without turning insufficient evidence into a false verdict.
 
 ## Run the demo
 
-Python 3.10+ and the standard library. After cloning, the demo runs offline without a model, account or API key.
+Python 3.10+ and the standard library. Clone **main** to get the current demo; it runs offline without a model, account or API key.
 
 ```sh
 git clone https://github.com/PingWang-1984/ve-whitepaper.git
 cd ve-whitepaper
-python engine/v0.4/demo.py
+python -B -X utf8 engine/v0.4/demo.py --same-record
+```
+
+Inspect the actual parses, verdicts, rejected evidence and source paths:
+
+```sh
+python -B -X utf8 engine/v0.4/demo.py --same-record --json
+```
+
+The same synthetic record goes through the published [parser](engine/v0.4/language.py) and [evaluator](engine/v0.4/engine.py) for all four claims. The reading-review flag reports the actual parsing mismatch; it does not replace the engine's verdict.
+
+### Previous coverage example: one number, different evidence
+
+![Synthetic example. A half-year figure of 48 million tonnes leaves the annual claim open. Full-year figures of 48 and 52 million refute and support it respectively. With both annual reports, VE keeps both paths.](engine/v0.4/docs/coverage.svg)
+
+```sh
+python -B -X utf8 engine/v0.4/demo.py
 ```
 
 ```text
@@ -31,32 +46,32 @@ C    SUPPORTED  row C WITNESSED
 B+C  CONFLICT   row B SCOPED_EXCLUSION | row C WITNESSED
 ```
 
-Add `--json` to inspect the parsed claim, dates, rejected evidence and individual paths. The [demo](engine/v0.4/demo.py) passes a Chinese sentence and structured fixtures to the published [parser](engine/v0.4/language.py) and [evaluator](engine/v0.4/engine.py). It assumes the reports are trustworthy. Extracting dates from arbitrary prose is a separate research problem.
+A, B and C are invented reports. With B and C together, the engine retains both contradictory paths and leaves the combined verdict unset. Add `--json` for the complete audit trail.
 
-## What can a reviewer verify?
+## Evidence and limits
 
-| Question | Public evidence | Limit |
-| --- | --- | --- |
-| Can a missing record turn into a false verdict? | [Tests for missing coverage, wrong dates and incomplete evidence](engine/v0.4/tests/test_determination.py) | The adapter or reviewer must still justify completeness. |
-| Can a circular argument bypass an external check? | [A direct cycle search](engine/v0.4/tests/test_determination.py#L139) checks the [precheck](engine/v0.4/determination.py) on all **13,824** three-node graph and anchor combinations with a fixed root. | The graph and external evidence status are supplied. Real source independence remains open. |
-| Can stronger reasoning recover a lost distinction? | [Two cases have the same three recorded features but opposite answers.](RESEARCH.md#english) | Any deterministic rule reading only those features must fail on at least one case. |
+[Evidence interpretation and failure cases](engine/v0.4/docs/evidence.md) explain what this software check does and does not establish.
 
-To reproduce the **54 regression tests** on this branch, run from the repository root:
+- **Evidence is supplied.** Both demos start with structured observations and assume their trustworthiness. Identifying the correct date, measure, event and source from arbitrary prose is a separate task. A reviewer or source adapter must substantiate the evidence and any claim of sufficient coverage or external anchoring; the engine checks applicability, not universal authenticity or independence.
+- **Formal regression.** [Direct cycle-search tests](engine/v0.4/tests/test_determination.py) compare the precheck against all **13,824** three-node graph and anchor-status combinations with a fixed root. This is a finite software regression on supplied graphs, not empirical validation of real arguments or a measure of accuracy.
+- **Open problems.** The engine covers selected Chinese claim types. It cannot reliably enumerate every reading of a compound sentence or recover a distinction that was lost in the input. See [two indistinguishable encodings with opposite answers](RESEARCH.md#english).
+
+From the repository root, reproduce the tests:
 
 ```sh
 cd engine/v0.4
-python -m unittest discover -s tests -v
+python -B -m unittest discover -s tests -v
 ```
 
-The suite checks software behavior on fixed cases. It does not estimate accuracy on unseen claims. For the Chinese web interface, run `python app.py` in the same directory. **Live lookups can send terms to external services.** Use public examples and read the [privacy and coverage notes](engine/v0.4/README.md#english).
+**Verification status for this main-branch update:** demo tests 5/5 and historical Engine 0.1 tests 19/19 passed; translation-sync structural checks passed (not a linguistic accuracy assessment). The clean Linux baseline passed 49/54, and the updated suite passed 52/57 with the same five pre-existing meaning-test failures associated with Windows-based simplified/traditional Chinese conversion. The updated Windows suite passed all 57 tests on Python 3.10 and 3.12 in the [GitHub Actions verification run](https://github.com/PingWang-1984/ve-whitepaper/actions/runs/52527835572). These are software test counts, not a benchmark of truth judgment on unseen claims.
+
+Run `python app.py` in the same directory for the experimental Chinese web interface. **Live lookups can send query terms to external services.** Use public or synthetic examples and see the [privacy and coverage notes](engine/v0.4/README.md#english).
 
 ## The research question
 
-Imagine an observer who always faces north. A stone on their left is always west. **What observation could separate “left” from “west”?** Leave the stone in place and turn south.
+Imagine an observer who always faces north. A stone on their left is always west. What observation could separate “left” from “west”? Leave the stone in place and turn south.
 
-This is the starting point of VE. People compress observations into words and rules. A judgment depends on whether that compression preserved the distinction the question needs. The long-term goal is for a system to propose the next discriminating observation, even when the researcher and the model share a mistaken assumption.
-
-The current engine handles selected Chinese claim types. It cannot reliably discover every reading of a compound sentence or establish that two publications come from independent observations. Our [proposed pilot](PILOT.md) asks whether explicit evidence checks reduce errors beyond an ordinary second review at the same inference budget.
+VE studies what distinctions are lost when observations are compressed into words and rules, and what additional observations would discriminate between compatible explanations. The long-term goal is a system that can identify missing distinctions even when its current interpretation is wrong. It also distinguishes a recorded report, the event it refers to, and a person's own experience. The prototype is only a partial implementation of these research questions.
 
 ## Papers and software
 
@@ -64,16 +79,33 @@ The current engine handles selected Chinese claim types. It cannot reliably disc
 
 [简体中文 · 原文](whitepaper/zh-CN.md) · [繁體中文](whitepaper/zh-TW.md) · [English](whitepaper/en.md) · [Français](whitepaper/fr.md) · [Español](whitepaper/es.md)
 
-- [Whitepaper 1.1.2](whitepaper/) · [Revision notes and negation scope](whitepaper/releases/v1.1.2.md#english) · [PDF and Markdown](whitepaper/releases/v1.1.2/) · [Translation workflow](whitepaper/README.md#sync)
-- [Engine 0.4.1](engine/v0.4/) · [Earlier desktop and batch tools](engine/README.md) · [Report a counterexample](https://github.com/PingWang-1984/ve-whitepaper/issues)
-- Cite the whitepaper by version and section. For software results, include the commit and test command. The demo and its two tests are additions on `main` after the 0.4.1 release archive.
+- **Current main:** [Whitepaper 1.1.2](whitepaper/) · [revision notes](whitepaper/releases/v1.1.2.md#english) · [five-language PDF and Markdown](whitepaper/releases/v1.1.2/) · [Engine 0.4.1 source and guide](engine/v0.4/) · [translation workflow](whitepaper/README.md#sync).
+- **Historical archive:** [Engine 0.4.1 ZIP](whitepaper/releases/v1.1.2/VE-Engine-0.4.1.zip) is unchanged and does not contain `demo.py`. Use main for the demonstration.
+- **Latest formal GitHub release:** [v1.1.1 / Engine 0.4.0](https://github.com/PingWang-1984/ve-whitepaper/releases/tag/v1.1.1), with verified [version DOI 10.5281/zenodo.25331081](https://doi.org/10.5281/zenodo.25331081). The [concept DOI 10.5281/zenodo.22899298](https://doi.org/10.5281/zenodo.22899298) covers the version family; neither DOI identifies the newer contents of main.
+- [Historical Engine 0.1 desktop and batch tools](engine/README.md) · [Report a reproducible counterexample](https://github.com/PingWang-1984/ve-whitepaper/issues).
+
+The Simplified Chinese text is authoritative; the four other editions are translations. Structural alignment is checked, but translation meaning still needs human review. See [citation metadata](CITATION.cff). Cite the whitepaper by version and section; for software results, include the commit, environment and test command.
+
+## Support the research
+
+**Seeking small research grants, compute and independent review** for Chinese annotation, a bounded inference experiment and external reproduction.
+
+The [proposed pilot](PILOT.md) asks a question that can fail: with the same model, initial answer, evidence and inference budget, does explicitly checking evidence attribution reduce errors beyond an ordinary review? The structured-prompt pilot has not yet run. A [synthetic scorer self-test](pilot/score_example.py) is available: four invented pairs (eight items), with one pair in each outcome cell and a zero difference by construction. This is a software check, not a model evaluation. From the repository root:
+
+```sh
+python -B pilot/score_example.py --self-test
+```
+
+If improved results cannot be reproduced, or fewer errors merely come from declining more decidable cases, we will revise before scaling. Negative findings belong in the record.
+
+[Review the pilot plan](PILOT.md) · [Discuss research collaboration](https://github.com/PingWang-1984/ve-whitepaper/issues/new?title=Research%20partnership%20%7C%20VE%20pilot&body=Organization%20or%20research%20group%3A%20%0AProposed%20collaboration%3A%20%0APublic%20program%20link%20%28optional%29%3A%20%0A%0APlease%20keep%20confidential%20details%20out%20of%20this%20public%20issue.). This is a public discussion channel; avoid private details. Support would fund the test, not guarantee a positive result.
 
 ## Licensing
 
 | Material | License | Commercial use |
 | --- | --- | --- |
-| [VE Engine](engine/) including its tests, examples and guides | [GNU AGPL v3 only](engine/LICENSE) | Permitted under the AGPL. [Alternative terms](engine/LICENSING.md) are available by separate written agreement where rights permit. |
+| [VE Engine](engine/) including its tests, examples and guides; [pilot scoring software](pilot/score_example.py) and its [synthetic fixture](pilot/score_example_synthetic.json) | [GNU AGPL v3 only](engine/LICENSE) | Permitted under the AGPL. [Alternative terms](engine/LICENSING.md) are available by separate written agreement where rights permit. |
 | [Translation tools](whitepaper/tools/) and launcher | [GNU AGPL v3 only](engine/LICENSE) | Permitted under the AGPL. |
 | Whitepaper, glossary and theoretical appendices | [CC BY-SA 4.0](LICENSE) | Permitted under CC BY-SA. See [commercial licensing for the documents](COMMERCIAL.md) if different terms are needed. |
 
-The [Academic Use Agreement](Academic-Use-Agreement.md) provides an additional permission for qualifying academic uses of the theoretical documents. The root license and document agreements do not govern the software under `engine/`.
+The [Academic Use Agreement](Academic-Use-Agreement.md) provides an additional permission for qualifying academic uses of the theoretical documents. The root license and document agreements do not govern the software and accompanying examples listed under the AGPL above.

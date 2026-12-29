@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: >-
+  If you use this project, please cite the exact whitepaper version and section,
+  or the software version, commit SHA and command for software results.
+  The project DOI identifies the archived version family, not every revision on main.
+title: "VE: Veritas Enuntiationis"
+authors:
+  - family-names: Wang
+    given-names: P.
+repository-code: https://github.com/PingWang-1984/ve-whitepaper
+url: https://github.com/PingWang-1984/ve-whitepaper
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.22899298
+    description: "Project (concept) DOI; consult the archive for the specific version DOI."

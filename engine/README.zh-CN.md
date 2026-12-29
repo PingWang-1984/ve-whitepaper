@@ -1,6 +1,24 @@
-# VE 判定工作台 0.1
+# VE 判定工作台 0.1 · 历史版桌面与批处理工具
 
-新版 [VE Engine 0.4.1](v0.4/README.md) 提供中文单句判定。本页保留 0.1 的手工核验与批处理说明。
+> **历史版入口。** 当前公开的研究原型为 [VE Engine 0.4.1](v0.4/README.md)。下文命令运行 Engine 0.1，不实现白皮书 1.1.2 的修订规则，也不会启动 Engine 0.4.1。为便于复现历史版本，保留原运行说明。
+
+## 如何选择运行或引用的版本？
+
+| 对象 | 版本与状态 | 参考 |
+| --- | --- | --- |
+| `main` 上的当前理论文档 | 白皮书 1.1.2（2026-12-18 校订） | [版本说明](../whitepaper/releases/v1.1.2.md)、[PDF 与 Markdown 下载](../whitepaper/releases/v1.1.2/) |
+| `main` 上的当前公开实现 | Engine 0.4.1（实验性原型） | [源码与指南](v0.4/README.md)、[0.4.1 源码归档](../whitepaper/releases/v1.1.2/VE-Engine-0.4.1.zip) |
+| `main` 上的开发演示 | 在 0.4.1 ZIP 制作之后新增，未收录于该 ZIP | [离线演示](v0.4/demo.py) |
+| 历史 GitHub 正式发行与 Zenodo 版本归档 | 白皮书 v1.1.1 / Engine 0.4.0 | [GitHub Release](https://github.com/PingWang-1984/ve-whitepaper/releases/tag/v1.1.1)、[版本 DOI 10.5281/zenodo.25331081](https://doi.org/10.5281/zenodo.25331081) |
+| 历史版桌面与批处理工具 | Engine 0.1 | 下文保留的运行指南 |
+
+[项目 DOI 10.5281/zenodo.22899298](https://doi.org/10.5281/zenodo.22899298) 指代归档版本系列，不代表 `main` 的当前内容。引用白皮书时请注明确切版本与章节；软件结果应注明提交 SHA 和实际运行命令。项目 DOI 和 v1.1.1 版本 DOI 都不指代 `main` 中的 1.1.2 / 0.4.1 文件。
+
+[引擎软件](LICENSING.md) 采用 AGPL-3.0-only；[白皮书与理论文档](../LICENSE) 采用 CC BY-SA 4.0。适用范围及其他条款见[仓库根目录授权说明](../README.md#licensing)。
+
+---
+
+## 历史版 Engine 0.1 运行指南
 
 [English](README.md) · [白皮书](https://github.com/PingWang-1984/ve-whitepaper/releases) · [软件授权](LICENSING.md)
 
