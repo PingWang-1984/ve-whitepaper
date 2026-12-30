@@ -20,9 +20,7 @@
 
 **Using established symbols and relations need not recreate a concept for every observation.** Existing structures can support derivation; when they fail to cover new phenomena, new candidate Li must be formulated and tested.
 
-Imagine a north-facing observer repeatedly marking the western stone. The rules “left” and “west” fit every old record. Let the observer turn south while the stones stay fixed. **Freeze both predictions before observing again.** Choosing the eastern stone would contradict the “west” rule, without making “left” the only possible explanation.
-
-This is a constructed thought experiment, not an automated result from the current engine. It shows why VE investigates not merely existing claims, but the relations retained or lost when knowledge is expressed, and observations that could correct it.
+VE investigates not only whether a claim holds, but also how a finite observer preserves the referents, relations, conditions and time on which knowledge depends, and tests and revises that knowledge against counterexamples. The current engine covers only limited determination steps; relation generation and active selection of discriminating observations remain research goals to be tested.
 
 [Full theory prototype and worked example](docs/THEORY_PROTOTYPE.md#english-guide) · [Research notes](RESEARCH.md#english).
 
@@ -56,7 +54,7 @@ Engine 0.4.1 is a limited experimental implementation, not the complete proposed
 
 Priorities are software engineering, independent review, redistributable evidence and bounded compute. Support would fund research stages with explicit acceptance and stopping criteria, not a guarantee of general truth determination.
 
-[Engineering deliverables and resources](docs/ENGINEERING_ROADMAP.md#english) · [Proposed independent evaluation](PILOT.md) · [Discuss collaboration](https://github.com/PingWang-1984/ve-whitepaper/issues/new?title=Research%20partnership%20%7C%20VE%20pilot) · [Report a counterexample](https://github.com/PingWang-1984/ve-whitepaper/issues).
+[Engineering deliverables and resources](docs/ENGINEERING_ROADMAP.md#english) · [Proposed independent evaluation](PILOT.md) · [Discuss collaboration](https://github.com/PingWang-1984/ve-whitepaper/issues/new?title=Research%20partnership%20%7C%20VE%20pilot) · [Report a counterexample](https://github.com/PingWang-1984/ve-whitepaper/issues/new?template=counterexample.md). Use only public or synthetic material.
 
 ## Licensing
 
