@@ -71,15 +71,18 @@ NA 表示该阶段不适用，并非未知。未经审查不得将缺记录填�
 | 合法快照 | 15（5正式、10进度） |
 | 拒绝非法快照 | 1905 |
 | 非法快照输出正式判词 / 多判词 | 0 / 0 |
-| 冻结合成案例 | 34/34 符合预期 |
+| 冻结合成案例 | 43/43 符合预期 |
 
 ```sh
 node research/formal-adjudication-v0/formal-checks.js
+node research/formal-adjudication-v0/verify-formal-checks.js
 ```
+
+第一条输出完整 JSON；第二条检验冻结报告、枚举不变量和案例结果，不重写快照，失败时返回非零退出码。
 
 原始复算结果：[formal-checks-result.json](formal-checks-result.json)。
 
-以上枚举证明的是候选状态关系在所定义输入空间中的互斥、合法性及合成案例行为，**不证明现实现象链真实性、证据充分性、理论整体正确性、自然语言识别能力或真实工程准确率**。案例中的充分性、有效性、合法理链等审查状态是预先给定的模拟值。其合成量词语义仅为有限域测试，不替作者决定实际自然语言预设。新增四项输入反例：正、反证据充分性未给定，以及 null 与非布尔标志。旧模拟器错误接受这四项，更新后仅显式审查值 true 才进入模拟充分条件；未自行判断现实证据是否充分。
+以上枚举证明的是候选状态关系在所定义输入空间中的互斥、合法性及合成案例行为，**不证明现实现象链真实性、证据充分性、理论整体正确性、自然语言识别能力或真实工程准确率**。案例中的充分性、有效性、合法理链等审查状态是预先给定的模拟值。其合成量词语义仅为有限域测试，不替作者决定实际自然语言预设。新增四项输入反例：正、反证据充分性未给定，以及 null 与非布尔标志。旧模拟器错误接受这四项，更新后仅显式审查值 true 才进入模拟充分条件；未自行判断现实证据是否充分。在此基础上追加九项有效性、正面观测及观测审查标志的合成测试，旧版五项失败、四项对照通过；改为仅接受显式布尔 true，缺失的观测审查标志不视为已审查，43/43 通过。
 
 ## 五、尚待作者决断的理论问题
 
@@ -92,4 +95,4 @@ node research/formal-adjudication-v0/formal-checks.js
 
 ## English summary
 
-This is a proposal, not the canonical VE specification or a production engine. It fixes a complete adjudication target Q and an evidence-path snapshot σ, distinguishes ontological satisfaction from evidence-based reports, and makes five existing outputs mutually exclusive over admissible snapshots. It also preserves incomplete evidence, conflict and authorization checks as review progress rather than additional truth values. The attached exhaustive enumeration and synthetic checks (648 coarse combinations, 1,920 strict combinations, 34/34 cases) validate only the specified state contract, not evidence sufficiency or the VE theory as a whole. The substantive reachability of the two incomplete-observation states and the identifiability of candidate relations remain open research questions.
+This is a proposal, not the canonical VE specification or a production engine. It fixes a complete adjudication target Q and an evidence-path snapshot σ, distinguishes ontological satisfaction from evidence-based reports, and makes five existing outputs mutually exclusive over admissible snapshots. It also preserves incomplete evidence, conflict and authorization checks as review progress rather than additional truth values. The attached exhaustive enumeration and synthetic checks (648 coarse combinations, 1,920 strict combinations, 43/43 cases) validate only the specified state contract, not evidence sufficiency or the VE theory as a whole. The separate `verify-formal-checks.js` command checks the committed report and invariants, returning a nonzero status on failure without rewriting the snapshot. This is not a real-world evidence-sufficiency evaluator. The substantive reachability of the two incomplete-observation states and the identifiability of candidate relations remain open research questions.
