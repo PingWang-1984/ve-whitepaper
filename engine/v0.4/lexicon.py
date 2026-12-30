@@ -13,6 +13,11 @@ def convert(s,trad=False):
         if ok:return out.value
     return s
 
+# 限定规则比较所用字形；不改写已保存的词义与来源内容。
+_RULE_VARIANTS = str.maketrans('喪滅乾淨毀斷終時長恆發熱結詩樂文學藝術創類稱體魚鰓綱覺緒愛','丧灭干净毁断终时长恒发热结诗乐文学艺术创类称体鱼鳃纲觉绪爱')
+def _rule_text(s):
+    return s.translate(_RULE_VARIANTS)
+
 def entry(term,role,get):
     result={'term':term,'role':role,'senses':[],'trace':[],'type':'尚未消歧','url':''}
     if not re.fullmatch('[一-龥]{1,8}',term):return result
@@ -26,7 +31,7 @@ def entry(term,role,get):
         result.update(senses=[s[:160] for s in defs[:4]],trace=[src.trace()],type='普通词义',
                       url='https://www.moedict.tw/'+quote(word),title=word)
     except (Unavailable,KeyError,ValueError,TypeError,IndexError):return result
-    first=result['senses'][0]
+    first=_rule_text(result['senses'][0])
     # 受定义约束的候选义项，而非针对整句设置答案。
     for pattern,category in [
         ('丧失生命|生命.*终止|消灭干净|毁灭断绝','生命事件'),
@@ -48,7 +53,7 @@ def classification(left,right):
     a,b=left['term'],right['term']
     if not left['senses'] or not right['senses']:
         return None,'缺少至少一个可定位义项。没有用词面相似性判断两者关系。'
-    x,y=left['senses'][0],right['senses'][0]
+    x,y=map(_rule_text,(left['senses'][0],right['senses'][0]))
     if a==b:return '真','在同一个词义下，主项和谓项指向同一类。这个结论不证明有现实实例。'
     if re.match(r'^(?:一种|属于|为|是)?'+re.escape(b)+r'(?:之一|的一种|。|，)',x):
         return '真',f'「{a}」的释义直接将其列入「{b}」。只判这个词义下的归类。'
