@@ -99,8 +99,8 @@
     ]
   },
   "vectors": {
-    "total": 34,
-    "passed": 34,
+    "total": 43,
+    "passed": 43,
     "failed": [],
     "results": [
       {
@@ -217,6 +217,51 @@
         "name": "non-boolean sufficiency",
         "expected": "progress:existence",
         "actual": "progress:existence"
+      },
+      {
+        "name": "invalid validity string positive",
+        "expected": "progress:existence",
+        "actual": "progress:existence"
+      },
+      {
+        "name": "invalid validity string negative",
+        "expected": "progress:existence",
+        "actual": "progress:existence"
+      },
+      {
+        "name": "invalid witness string",
+        "expected": "progress:observation",
+        "actual": "progress:observation"
+      },
+      {
+        "name": "invalid observation audit string",
+        "expected": "progress:observation",
+        "actual": "progress:observation"
+      },
+      {
+        "name": "missing observation audit",
+        "expected": "progress:observation",
+        "actual": "progress:observation"
+      },
+      {
+        "name": "missing validity",
+        "expected": "progress:existence",
+        "actual": "progress:existence"
+      },
+      {
+        "name": "missing witness",
+        "expected": "progress:observation",
+        "actual": "progress:observation"
+      },
+      {
+        "name": "explicit audited incomplete with chain",
+        "expected": "suspended",
+        "actual": "suspended"
+      },
+      {
+        "name": "explicit audited incomplete without chain",
+        "expected": "not_entered",
+        "actual": "not_entered"
       },
       {
         "name": "unauthorized O",
