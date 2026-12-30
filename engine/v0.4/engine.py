@@ -183,55 +183,92 @@ def market(q,get):
             if found:break
     return sorted(found,key=lambda o:o.start,reverse=True)[:1],(['部分市场日报暂不可用。'] if failed else [])
 
+def object_field(value,label):
+    if not isinstance(value,dict):
+        raise Unavailable(label+'字段不是对象，不能核验。')
+    return value
+
+def array_field(value,label):
+    if not isinstance(value,list):
+        raise Unavailable(label+'字段不是数组，不能核验。')
+    return value
+
 def properties(entity,prop):
     out=[]
-    for claim in entity.get('claims',{}).get(prop,[]):
+    claims=object_field(object_field(entity,'物种条目').get('claims',{}),'物种声明')
+    for claim in array_field(claims.get(prop,[]),prop):
+        claim=object_field(claim,prop+'声明')
         if claim.get('rank')=='deprecated':continue
-        v=claim.get('mainsnak',{}).get('datavalue',{}).get('value')
+        snak=object_field(claim.get('mainsnak',{}),prop+'键值')
+        if 'datavalue' not in snak:continue
+        v=object_field(snak['datavalue'],prop+'数据值').get('value')
         if isinstance(v,dict):v=v.get('id')
         if isinstance(v,str) and v not in out:out.append(v)
     return out
 
 def valid_taxon(e,term):
     if 'Q16521' not in properties(e,'P31') or 'Q7432' not in properties(e,'P105'):return None
-    names={v['value'] for k,v in e.get('labels',{}).items() if k.startswith('zh')}
-    names.update(a['value'] for k,v in e.get('aliases',{}).items() if k.startswith('zh') for a in v)
+    names=set()
+    labels=object_field(e.get('labels',{}),'物种名称')
+    aliases=object_field(e.get('aliases',{}),'物种别名')
+    for k,v in labels.items():
+        if k.startswith('zh'):
+            name=object_field(v,'中文名称').get('value')
+            if not isinstance(name,str):raise Unavailable('中文名称不是字符串，不能核验。')
+            names.add(name)
+    for k,v in aliases.items():
+        if k.startswith('zh'):
+            for a in array_field(v,'中文别名'):
+                name=object_field(a,'中文别名').get('value')
+                if not isinstance(name,str):raise Unavailable('中文别名不是字符串，不能核验。')
+                names.add(name)
     if term not in names:return None
     ids,scientific=properties(e,'P846'),properties(e,'P225')
     if len(ids)!=1 or not ids[0].isdigit() or len(scientific)!=1:return None
     return (ids[0],scientific[0])
 
 def matches_record(row,q,key,name):
+    if not isinstance(row,dict):return False
+    issues=row.get('issues',[])
+    if not isinstance(issues,list) or not all(isinstance(x,str) for x in issues):return False
     if row.get('occurrenceStatus') not in ('PRESENT','DETECTED'):return False
     if row.get('basisOfRecord')!='HUMAN_OBSERVATION':return False
     if row.get('species')!=name or str(row.get('speciesKey'))!=key:return False
     if row.get('kingdom') not in ('Animalia','Plantae'):return False
-    if row.get('individualCount')==0 or not row.get('countryCode'):return False
+    if 'individualCount' in row and (type(row['individualCount']) is not int or row['individualCount']<=0):return False
+    if not isinstance(row.get('countryCode'),str) or not row['countryCode']:return False
     if not str(row.get('key','')).isdigit():return False
     if q.area!='地球' and row.get('countryCode')!=ISO2[q.area]:return False
     if q.kind=='植物' and row.get('kingdom')!='Plantae':return False
     if q.kind in ('动物','鸟类','鱼类','哺乳动物','昆虫') and row.get('kingdom')!='Animalia':return False
     classes={'哺乳动物':('Mammalia',),'昆虫':('Insecta',),'鸟类':('Aves',),'鱼类':('Actinopterygii','Chondrichthyes','Sarcopterygii')}
     if q.kind in classes and row.get('class') not in classes[q.kind]:return False
-    if any(x.startswith(('TAXON_MATCH_','TAXON_ID_NOT_FOUND','COUNTRY_COORDINATE_MISMATCH','ZERO_COORDINATE','RECORDED_DATE_INVALID','COORDINATE_INVALID')) for x in row.get('issues',[])):return False
+    if any(x.startswith(('TAXON_MATCH_','TAXON_ID_NOT_FOUND','COUNTRY_COORDINATE_MISMATCH','ZERO_COORDINATE','RECORDED_DATE_INVALID','COORDINATE_INVALID')) for x in issues):return False
     return True
 
 def species(q,get):
     # 只向名称服务发送候选名称。匹配的条目和编号不能单独判真。
     url='https://www.wikidata.org/w/api.php?'+urlencode(dict(action='wbsearchentities',search=q.item,language='zh',format='json'))
     search=get(url,168)
-    hits=json.loads(search.text)['search']
+    hits=array_field(object_field(json.loads(search.text),'名称检索').get('search'),'名称检索结果')
     candidates=[]
     for x in hits:
-        match=x.get('match',{})
-        if not re.fullmatch('Q[0-9]+',x.get('id','')):continue
-        if match.get('text')!=q.item and q.item not in x.get('aliases',[]):continue
-        if re.search(r'\b(novel|film|album|disambiguation|fictional|article published|song|fiction|series|book|sports venue)\b',x.get('description',''),re.I):continue
+        x=object_field(x,'名称检索条目')
+        match=object_field(x.get('match',{}),'名称匹配')
+        ident=x.get('id','')
+        aliases=array_field(x.get('aliases',[]),'名称检索别名')
+        desc=x.get('description','')
+        if not isinstance(ident,str) or not all(isinstance(a,str) for a in aliases) or not isinstance(desc,str):
+            raise Unavailable('名称检索字段类型不符，不能核验。')
+        if not re.fullmatch('Q[0-9]+',ident):continue
+        if match.get('text')!=q.item and q.item not in aliases:continue
+        if re.search(r'\b(novel|film|album|disambiguation|fictional|article published|song|fiction|series|book|sports venue)\b',desc,re.I):continue
         if x['id'] not in candidates:candidates.append(x['id'])
     resolved={}
     for ident in candidates[:2]:
         src=get('https://www.wikidata.org/wiki/Special:EntityData/'+ident+'.json',168)
-        taxon=valid_taxon(json.loads(src.text)['entities'][ident],q.item)
+        entities=object_field(object_field(json.loads(src.text),'物种条目响应').get('entities'),'物种条目集')
+        taxon=valid_taxon(object_field(entities.get(ident),'物种条目'),q.item)
         if taxon:resolved[taxon]=(ident,src)
     if len(resolved)!=1:
         return [],['未能把该名称唯一核对到一个可查的动植物物种。同名条目、传说或作品不能代替实体观察。']
@@ -242,7 +279,7 @@ def species(q,get):
     if q.start==q.end:url+='&eventDate='+q.start.isoformat()
     src=get(url,24)
     paths=[]
-    for r in json.loads(src.text)['results']:
+    for r in array_field(object_field(json.loads(src.text),'物种观察响应').get('results'),'物种观察结果'):
         if not matches_record(r,q,key,name):continue
         try:day=date.fromisoformat(str(r.get('eventDate','')).split('T')[0])
         except ValueError:continue
