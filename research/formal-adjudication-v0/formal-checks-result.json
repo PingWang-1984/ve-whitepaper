@@ -99,8 +99,8 @@
     ]
   },
   "vectors": {
-    "total": 30,
-    "passed": 30,
+    "total": 34,
+    "passed": 34,
     "failed": [],
     "results": [
       {
@@ -195,6 +195,26 @@
       },
       {
         "name": "incomplete exclusion",
+        "expected": "progress:existence",
+        "actual": "progress:existence"
+      },
+      {
+        "name": "missing positive sufficiency",
+        "expected": "progress:existence",
+        "actual": "progress:existence"
+      },
+      {
+        "name": "missing negative sufficiency",
+        "expected": "progress:existence",
+        "actual": "progress:existence"
+      },
+      {
+        "name": "null sufficiency",
+        "expected": "progress:existence",
+        "actual": "progress:existence"
+      },
+      {
+        "name": "non-boolean sufficiency",
         "expected": "progress:existence",
         "actual": "progress:existence"
       },
