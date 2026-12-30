@@ -104,10 +104,12 @@ A.7  TheoreticalEntity(E,R_E,T_exist) ⇒ PhenomenonChain(E,T_exist)
 | 已核实失败 | — | — | — | **锚定失败型不可判定** |
 | 成立 | 有充分排除依据 | — | — | **假** |
 | 成立 | 成立 | 已满足 | — | **真（观测真值）** |
-| 成立 | 成立 | 未满足 | 已核实无链 | **未进入判定通道** |
-| 成立 | 成立 | 未满足 | 有可追溯的合法链 | **悬置型不可判定** |
+| 成立 | 成立 | 经核查，尚未满足 | 已核实无链 | **未进入判定通道** |
+| 成立 | 成立 | 经核查，尚未满足 | 有可追溯的合法链 | **悬置型不可判定** |
+| 尚未核查 | — | — | — | 锚定待核查（进度） |
 | 成立 | 尚未完成 | — | — | 存在检验未完成（进度） |
-| 成立 | 成立 | 未满足 | 尚未核查 | 推导链待核查（进度） |
+| 成立 | 成立 | 经核查，尚未满足 | 尚未核查 | 推导链待核查（进度） |
+| 成立 | 成立 | 尚未核查 | — | 目标观测待核查（进度） |
 
 粗体为 A.5 五种正式结果；未知、读法待消歧、无权判定、逻辑无效及冲突不是额外的真值。两条适用且充分的证据若发生冲突，保留各自判词和路径，整体不强行归并。不能把三界压成总分。原表见[§7.6 L1283–1315](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L1283-L1315)及[A.5 L3320–3354](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L3320-L3354)。
 
@@ -218,7 +220,7 @@ flowchart TB
 
 VE is an open theory of how a finite observer can extract, express and revise knowledge about a world that exceeds its representations. The Chinese 1.1.2 whitepaper is authoritative. This page is a reviewable **theory prototype**, not an implementation claim or empirical endorsement.
 
-- **Ontology and limits:** Wu denotes physical things and processes. Li covers extracted relations, categories and rules; only publicly grounded theoretical entities enter the Entity domain's reasoning path. The Symbolic domain assesses contents within a specified symbol system; the Observational domain concerns first-person experience, confirmed by the experiencer. The Real is the inexhaustible remainder, not a fourth verdict. See [Chapter 6, English working draft](../whitepaper/en.md#6-the-four-domains-of-ve) and [governing Chinese Chapter 6](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L659-L994) and [Chapter 11](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L1487-L1621).
+- **Ontology and limits:** Wu denotes physical things and processes. Li covers extracted relations, categories and rules. The Entity domain covers physical entities and theoretical entities grounded through publicly testable phenomenon chains. The Symbolic domain assesses contents within a specified symbol system; the Observational domain concerns first-person experience, confirmed by the experiencer. The Real is the inexhaustible remainder, not a fourth verdict. See [Chapter 6, English working draft](../whitepaper/en.md#6-the-four-domains-of-ve) and [governing Chinese Chapter 6](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L659-L994) and [Chapter 11](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L1487-L1621).
 
 - **Use versus generation:** a shared symbolic system can predate an individual observer (Ch. 6). Existing signs and grounded relations can be used and tested without recreating their abstractions; physical referents may be grounded directly, theoretical entities via phenomenon chains, and pure symbolic constructs assessed within their own domain. First-principles generation is activated when existing structures fail to cover new phenomena; it uses the symbolic system to formulate a candidate Li, followed by grounding, cycle checks, timestamps and independent review. It complements derivation from existing grounded structures. [§6.2, §13.3–13.4, Chinese source](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L731-L803) · [generation paths](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L2694-L2796).
 
@@ -232,11 +234,11 @@ For a fixed reading, referent/relation, domain, time window and reviewed evident
 |---|---|---|---|
 | Verified failure to establish the referent | — | — | Undecidable due to anchoring failure |
 | Established | Sufficient grounds for exclusion | — | False |
-| Established | Established | Witnessing complete | Observed truth |
-| Established | Established | Not witnessed; no lawful chain after review | Not entered into determination |
-| Established | Established | Not witnessed; lawful, traceable chain | Suspended (undecidable) |
+| Established | Established | Witnessing complete | Witnessed truth |
+| Established | Established | Witnessing condition reviewed and not yet met; no lawful chain after review | Not entered into determination |
+| Established | Established | Witnessing condition reviewed and not yet met; lawful, traceable chain | Suspended (undecidable) |
 
-A still-unchecked referent, incomplete existence check or unreviewed chain is a progress state, not another truth value; conflicting adequate paths remain separate. A third party cannot decide a private first-person experience in the experiencer's place. See [A.5, authoritative Chinese source](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L3320-L3354).
+A still-unchecked referent, incomplete existence check, unreviewed witnessing condition or unreviewed chain is a progress state, not another truth value; conflicting adequate paths remain separate. A third party cannot decide a private first-person experience in the experiencer's place. See [A.5, authoritative Chinese source](https://github.com/PingWang-1984/ve-whitepaper/blob/1772efc3819b49373fcd402b174d23d953c546de/whitepaper/zh-CN.md#L3320-L3354).
 
 - **Worked conceptual experiment:** the invented records r1/r2 show a north-facing observer choosing the western stone with a mark X. They fit both ‘relative left’ and ‘geographic west’. Freeze distinct predictions before r3: facing south, X selects the eastern stone. This invented counterexample rejects the universal west hypothesis under stipulated conditions; it does not prove the left hypothesis uniquely. The example traces the same events into E/S/O judgments, a proposed n-ary event structure, and a versioned revision. None of it is an executed experiment of Engine 0.4.1.
 

@@ -20,9 +20,7 @@
 
 **用已有符号理解和检验现象，并不等于每次都重新生成一个概念。** 已有结构可支持推导扩展；若新现象连已有结构也无法覆盖，则须重新捕获并检验候选理。
 
-假设一个观察者总是面向北方，每次都标记正西方的一块石头。“左”和“西”两个规则能同样解释所有旧记录。让他原地转身朝南，石头不动；**先冻结两个预测，再看新观察**：若标向东侧，原来的“西”规则就遇到反例，而“左”并不因此成为唯一正确解释。
-
-这是人工构造的理论示意，不是现有引擎已自动完成的研究。它展示了 VE 为什么不仅需要判断已有命题，还需要保存使认识成立的关系与条件，寻找可能纠正认识的新证据。
+VE 的研究对象不仅是一个命题是否成立，也包括有限观测者如何保留认识所依赖的所指、关系、条件和时间，并在出现反例时检验与修订这些认识。现有引擎只覆盖其中有限的判定步骤；关联生成、主动寻找区分性观测仍是待检验的研究目标。
 
 [完整理论原型及贯穿案例](docs/THEORY_PROTOTYPE.md#贯穿案例) · [研究札记](RESEARCH.md)。
 
@@ -56,7 +54,7 @@
 
 优先需要软件工程、独立评审、许可允许的数据及有限算力。希望资助的是一系列带验收门槛的研究工作，而非保证通用真值判定的成功。
 
-[工程交付与资源用途](docs/ENGINEERING_ROADMAP.md#5-需要什么支持) · [拟议独立评估](PILOT.md#中文) · [讨论合作](https://github.com/PingWang-1984/ve-whitepaper/issues/new?title=Research%20partnership%20%7C%20VE%20pilot) · [提交反例](https://github.com/PingWang-1984/ve-whitepaper/issues)。
+[工程交付与资源用途](docs/ENGINEERING_ROADMAP.md#5-需要什么支持) · [拟议独立评估](PILOT.md#中文) · [讨论合作](https://github.com/PingWang-1984/ve-whitepaper/issues/new?title=Research%20partnership%20%7C%20VE%20pilot) · [提交反例](https://github.com/PingWang-1984/ve-whitepaper/issues/new?template=counterexample.md)。请只提交公开或合成材料。
 
 ## 许可
 

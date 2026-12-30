@@ -13,17 +13,18 @@ Python 3.10+ 与标准库；克隆 main，离线无需账号、模型或 API 密
 ```sh
 git clone https://github.com/PingWang-1984/ve-whitepaper.git
 cd ve-whitepaper
+git checkout e454db9ba9716404f3623f1f573217491d0b5be4
 python -B -X utf8 engine/v0.4/demo.py --same-record
 ```
 
-实际合成演示（这里“未定”是尚未完成检验的通俗说法，不是新增的正式判词）：同一条半年记录分别支持存在、排除不存在，年度阈值未定；第四条原句解析偏差，演示额外标记读法待核；引擎判词留空、存在检验未完成。来源可信度只是示例假定，不是软件已认证的结果。运行 `python -B -X utf8 engine/v0.4/demo.py --same-record --json` 查阅原始解析、路径及限制。
+实际合成演示（这里“未定”是尚未完成检验的通俗说法，不是新增的正式判词）：同一条半年记录分别支持存在、排除不存在，年度阈值未定；第四条原句解析偏差，演示额外标记读法待核；引擎判词留空、存在检验未完成。来源可信度只是示例假定，不是软件已认证的结果。命令固定经核查的公开快照；若需检视当前主分支，可另行切换到 main。运行 `python -B -X utf8 engine/v0.4/demo.py --same-record --json` 查阅原始解析、路径及限制。进入 `engine/v0.4` 后运行 `python -B -X utf8 -m docs.known_failure_repro` 可复核13个定向合成夹具（6个预期不符、7个对照相符）；非通用准确率，也不是现有 CI 的测试步骤。
 
 [看懂合成数据演示及其实际输出](../engine/v0.4/docs/demo-walkthrough.md) · [证据接口与失败边界](../engine/v0.4/docs/evidence.md) · [本地界面](../engine/v0.4/README.md)（联网查询可能发送检索词，请只输入公开或虚构材料）。
 
 ## 证据与局限
 
 - 已给出三节点可达反循环测试的 **13,824** 种组合；这是有限软件回归，不是实际科学论证的真实性认证。
-- 已复核的固定提交 b58d2505 的[公开 CI](https://github.com/PingWang-1984/ve-whitepaper/actions/runs/52528752995)：Windows Python 3.10 / 3.12 各57/57，Linux 52/57（五项已知词义测试失败），历史套件19/19。它们不是陌生命题的准确率。其后仅文档更新的 [f9a73c7 主分支 CI](https://github.com/PingWang-1984/ve-whitepaper/actions/runs/52534698313) 也成功；Linux 仍按已知失败兼容策略执行。
+- 已复核的固定提交 b58d2505 的[公开 CI](https://github.com/PingWang-1984/ve-whitepaper/actions/runs/52528752995)：Windows Python 3.10 / 3.12 各57/57，Linux 52/57（五项已知词义测试失败），历史套件19/19。它们不是陌生命题的准确率。其后仅文档更新的 [f9a73c7 主分支 CI](https://github.com/PingWang-1984/ve-whitepaper/actions/runs/52534698313) 也成功；Linux 仍按已知失败兼容策略执行。公开主分支固定快照 [e454db9 CI](https://github.com/PingWang-1984/ve-whitepaper/actions/runs/52551295164) 的实际日志亦为 Windows 两环境各57/57、Linux 52/57（5项已知失败），历史套件19/19，归档 SHA-256 校验通过。兼容性策略成功不代表所有平台全绿。
 - 本版仍可能误读否定、错配记录的时间或事实状态、从出现记录误推活体（[离线合成复核](../engine/v0.4/docs/demo-walkthrough.md#已知失败路径离线合成复核)）。证据接入者或评审者必须核对记录；程序没有通用真值认证能力，也没有运行中的共享真值库或超图谱。
 - [提交可复核反例](https://github.com/PingWang-1984/ve-whitepaper/issues)或阅读[复核方法与已实现范围](../engine/v0.4/docs/evidence.md)。
 
@@ -72,17 +73,18 @@ Python 3.10+ and standard library. Clone main; offline demo requires no account,
 ```sh
 git clone https://github.com/PingWang-1984/ve-whitepaper.git
 cd ve-whitepaper
+git checkout e454db9ba9716404f3623f1f573217491d0b5be4
 python -B -X utf8 engine/v0.4/demo.py --same-record
 ```
 
-Actual synthetic output (here “open” is shorthand for an incomplete check, not an additional formal verdict): one half-year record supports existence, refutes absence and leaves an annual threshold open; the fourth claim has a parsing mismatch: the demo adds a reading-review warning and the engine leaves the verdict unset, with the existence check incomplete. Source reliability is stipulated, not authenticated. Run `python -B -X utf8 engine/v0.4/demo.py --same-record --json` to inspect actual parses, paths and limits.
+Actual synthetic output (here “open” is shorthand for an incomplete check, not an additional formal verdict): one half-year record supports existence, refutes absence and leaves an annual threshold open; the fourth claim has a parsing mismatch: the demo adds a reading-review warning and the engine leaves the verdict unset, with the existence check incomplete. Source reliability is stipulated, not authenticated. The commands pin an audited public snapshot; switch separately to main to inspect the current version. Run `python -B -X utf8 engine/v0.4/demo.py --same-record --json` to inspect actual parses, paths and limits. From `engine/v0.4`, run `python -B -X utf8 -m docs.known_failure_repro` to reproduce 13 targeted synthetic fixtures (six expected mismatches and seven matching controls); this is neither a general accuracy estimate nor a step in the current CI workflow.
 
 [Walk through the synthetic demo and actual output](../engine/v0.4/docs/demo-walkthrough.md#english) · [Evidence interface and failure boundaries](../engine/v0.4/docs/evidence.md#english) · [Local interface](../engine/v0.4/README.md#english) (live lookups may send query terms to external services; use public or fictional inputs only).
 
 ## Evidence and limits
 
 - A finite software regression covers **13,824** three-node graph and anchor-status combinations for reachable-cycle checks. This is not an authentication of actual scientific arguments.
-- [Public CI](https://github.com/PingWang-1984/ve-whitepaper/actions/runs/52528752995) at commit b58d2505: Windows Python 3.10 / 3.12 each 57/57; Linux 52/57 (five known meaning-test failures); historical suite 19/19. These are not accuracy rates on unseen claims. The subsequent documentation-only [main CI at f9a73c7](https://github.com/PingWang-1984/ve-whitepaper/actions/runs/52534698313) also succeeded under the same Linux compatibility policy.
+- [Public CI](https://github.com/PingWang-1984/ve-whitepaper/actions/runs/52528752995) at commit b58d2505: Windows Python 3.10 / 3.12 each 57/57; Linux 52/57 (five known meaning-test failures); historical suite 19/19. These are not accuracy rates on unseen claims. The subsequent documentation-only [main CI at f9a73c7](https://github.com/PingWang-1984/ve-whitepaper/actions/runs/52534698313) also succeeded under the same Linux compatibility policy. The audited public main snapshot [e454db9 CI](https://github.com/PingWang-1984/ve-whitepaper/actions/runs/52551295164) logs likewise show 57/57 in each Windows environment, 52/57 on Linux (five known failures), 19/19 in the historical suite, and successful archive SHA-256 verification. Compatibility-policy success does not mean every platform passed every test.
 - The prototype can still misread negation, misattribute a record's event time or factual status, or mistake evidence of occurrence for evidence of a living individual ([offline synthetic review](../engine/v0.4/docs/demo-walkthrough.md#known-failure-paths-offline-synthetic-review)). Adapters or reviewers must substantiate records. No universal truth authentication, shared truth database or operational truth hypergraph exists in this prototype.
 - [Report reproducible counterexamples](https://github.com/PingWang-1984/ve-whitepaper/issues) or read the [review method and implemented scope](../engine/v0.4/docs/evidence.md#english).
 

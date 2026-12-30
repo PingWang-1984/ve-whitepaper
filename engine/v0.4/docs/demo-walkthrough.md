@@ -63,13 +63,14 @@ A、B、C 均为虚构记录。同时给出 B 和 C 时，程序分别保留两�
 
 ### 三组失败的一键离线复现
 
-为复现下述冻结结果，使用包含该脚本的固定提交（审阅期间 main 可能尚未包含新文件）：
+为复现下述冻结结果，使用已核验含 R3 脚本的固定公开快照：
 
 ```sh
 git clone https://github.com/PingWang-1984/ve-whitepaper.git
 cd ve-whitepaper
-git checkout ae80291fda7a207ea00e18b6901425f76bc97dfe
-python -B -X utf8 engine/v0.4/docs/known_failure_repro.py
+git checkout e454db9ba9716404f3623f1f573217491d0b5be4
+cd engine/v0.4
+python -B -X utf8 -m docs.known_failure_repro
 ```
 
 [合成输入与脚本](known_failure_repro.py) 给出每条断言、预期证据状态、实际判词及原因码。已在同一公开引擎代码上实际运行：13 条定向夹具（不是独立自然样本），其中 6 条与预期不符、7 条对照符合。它们只用于复现已知缺陷，不估计现实错误率，也不检验 VE 整体理论。
@@ -148,13 +149,14 @@ To review, adapt the in-memory fixtures in the existing [offline tests](../tests
 
 ### Run the three known failures offline
 
-Use the pinned commit that includes the script and the reproduced fixtures; main may not contain the new file during review:
+Use the audited public snapshot containing the R3 script and the reproduced fixtures:
 
 ```sh
 git clone https://github.com/PingWang-1984/ve-whitepaper.git
 cd ve-whitepaper
-git checkout ae80291fda7a207ea00e18b6901425f76bc97dfe
-python -B -X utf8 engine/v0.4/docs/known_failure_repro.py
+git checkout e454db9ba9716404f3623f1f573217491d0b5be4
+cd engine/v0.4
+python -B -X utf8 -m docs.known_failure_repro
 ```
 
 The [synthetic fixtures and script](known_failure_repro.py) print the claim, expected evidential status, actual verdict and reason code. Running the same public engine code produced 6 mismatches and 7 matching controls out of 13 deliberately targeted fixtures. This is not a random real-world sample, error-rate estimate, or test of VE's overall theory.
