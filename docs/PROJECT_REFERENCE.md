@@ -17,7 +17,7 @@ git checkout e454db9ba9716404f3623f1f573217491d0b5be4
 python -B -X utf8 engine/v0.4/demo.py --same-record
 ```
 
-实际合成演示（这里“未定”是尚未完成检验的通俗说法，不是新增的正式判词）：同一条半年记录分别支持存在、排除不存在，年度阈值未定；第四条原句解析偏差，演示额外标记读法待核；引擎判词留空、存在检验未完成。来源可信度只是示例假定，不是软件已认证的结果。命令固定经核查的公开快照；若需检视当前主分支，可另行切换到 main。运行 `python -B -X utf8 engine/v0.4/demo.py --same-record --json` 查阅原始解析、路径及限制。运行 `python -B -X utf8 engine/v0.4/docs/known_failure_repro.py` 可复核13个定向合成夹具（6个预期不符、7个对照相符）；非通用准确率，也不是现有 CI 的测试步骤。
+实际合成演示（这里“未定”是尚未完成检验的通俗说法，不是新增的正式判词）：同一条半年记录分别支持存在、排除不存在，年度阈值未定；第四条原句解析偏差，演示额外标记读法待核；引擎判词留空、存在检验未完成。来源可信度只是示例假定，不是软件已认证的结果。命令固定经核查的公开快照；若需检视当前主分支，可另行切换到 main。运行 `python -B -X utf8 engine/v0.4/demo.py --same-record --json` 查阅原始解析、路径及限制。进入 `engine/v0.4` 后运行 `python -B -X utf8 -m docs.known_failure_repro` 可复核13个定向合成夹具（6个预期不符、7个对照相符）；非通用准确率，也不是现有 CI 的测试步骤。
 
 [看懂合成数据演示及其实际输出](../engine/v0.4/docs/demo-walkthrough.md) · [证据接口与失败边界](../engine/v0.4/docs/evidence.md) · [本地界面](../engine/v0.4/README.md)（联网查询可能发送检索词，请只输入公开或虚构材料）。
 
@@ -77,7 +77,7 @@ git checkout e454db9ba9716404f3623f1f573217491d0b5be4
 python -B -X utf8 engine/v0.4/demo.py --same-record
 ```
 
-Actual synthetic output (here “open” is shorthand for an incomplete check, not an additional formal verdict): one half-year record supports existence, refutes absence and leaves an annual threshold open; the fourth claim has a parsing mismatch: the demo adds a reading-review warning and the engine leaves the verdict unset, with the existence check incomplete. Source reliability is stipulated, not authenticated. The commands pin an audited public snapshot; switch separately to main to inspect the current version. Run `python -B -X utf8 engine/v0.4/demo.py --same-record --json` to inspect actual parses, paths and limits. Run `python -B -X utf8 engine/v0.4/docs/known_failure_repro.py` to reproduce 13 targeted synthetic fixtures (six expected mismatches and seven matching controls); this is neither a general accuracy estimate nor a step in the current CI workflow.
+Actual synthetic output (here “open” is shorthand for an incomplete check, not an additional formal verdict): one half-year record supports existence, refutes absence and leaves an annual threshold open; the fourth claim has a parsing mismatch: the demo adds a reading-review warning and the engine leaves the verdict unset, with the existence check incomplete. Source reliability is stipulated, not authenticated. The commands pin an audited public snapshot; switch separately to main to inspect the current version. Run `python -B -X utf8 engine/v0.4/demo.py --same-record --json` to inspect actual parses, paths and limits. From `engine/v0.4`, run `python -B -X utf8 -m docs.known_failure_repro` to reproduce 13 targeted synthetic fixtures (six expected mismatches and seven matching controls); this is neither a general accuracy estimate nor a step in the current CI workflow.
 
 [Walk through the synthetic demo and actual output](../engine/v0.4/docs/demo-walkthrough.md#english) · [Evidence interface and failure boundaries](../engine/v0.4/docs/evidence.md#english) · [Local interface](../engine/v0.4/README.md#english) (live lookups may send query terms to external services; use public or fictional inputs only).
 
