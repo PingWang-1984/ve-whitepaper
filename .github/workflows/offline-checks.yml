@@ -70,7 +70,7 @@ jobs:
           import os
           import unittest
 
-          # Keep the historical five tests and both new negation regressions.
+          # Keep the historical five tests and the negation and species-schema regressions.
           # None may be removed, skipped, expected to fail, or exempted.
           required = {
               "test_meaning.Meaning.test_generalization",
@@ -80,6 +80,8 @@ jobs:
               "test_meaning.Meaning.test_subject_relation_object",
               "test_auto.Auto.test_historical_negative_paraphrases",
               "test_auto.Auto.test_historical_nested_negation_unsupported",
+              "test_species_schema.SpeciesSourceSchema.test_malformed_source_does_not_decide_or_raise",
+              "test_species_schema.SpeciesSourceSchema.test_valid_and_optional_fields_preserved",
           }
 
           def ids(suite):
@@ -99,7 +101,7 @@ jobs:
           print(message)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
               summary.write("## Linux full tests\n\n" + message + "\n")
-          if missing or not result.wasSuccessful() or result.skipped or result.expectedFailures or result.testsRun < 59:
+          if missing or not result.wasSuccessful() or result.skipped or result.expectedFailures or result.testsRun < 61:
               print("Missing required tests:", sorted(missing))
               raise SystemExit(1)
           PY
