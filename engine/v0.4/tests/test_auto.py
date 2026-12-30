@@ -37,6 +37,23 @@ class Auto(TestCase):
     def test_negative(self):
         for s in ['地球上没有苹果','地球上不存在苹果这种水果','苹果这种水果并不存在于地球上']:
             self.assertTrue(parse(s,DAY).negative)
+    def test_historical_negative_paraphrases(self):
+        for claim in ('日本从未有苹果这种水果','日本从未有过苹果这种水果','日本从未存在苹果这种水果'):
+            with self.subTest(claim=claim):
+                q=parse(claim,DAY)
+                self.assertEqual((q.item,q.area,q.start,q.end,q.negative),
+                                 ('苹果','日本',date.min,DAY,True))
+                logs,_=annual(q,Fake(ROW+'Japan,JPN,2023,1234\n').get)
+                self.assertEqual(evaluate(q,logs)[0],'假')
+        for claim in ('日本曾经有苹果这种水果','日本有史以来有苹果这种水果'):
+            with self.subTest(claim=claim):
+                q=parse(claim,DAY)
+                self.assertEqual((q.start,q.end,q.negative),(date.min,DAY,False))
+    def test_historical_nested_negation_unsupported(self):
+        for claim in ('日本从未没有苹果','日本从未不存在苹果','日本从未没有过苹果'):
+            with self.subTest(claim=claim):
+                with self.assertRaises(Unsupported):
+                    parse(claim,DAY)
     def test_year_window(self):
         q=parse(BASE,DAY)
         self.assertEqual((q.start,q.end),(date(2024,1,1),DAY))

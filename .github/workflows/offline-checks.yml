@@ -1,4 +1,4 @@
-name: Offline checks (Windows full / Linux compatibility)
+name: Offline checks (Windows and Linux full)
 
 on:
   push:
@@ -49,7 +49,7 @@ jobs:
         run: python -B whitepaper/tools/sync.py --check
 
   linux:
-    name: Linux / compatibility baseline (report known failures; fail on new ones)
+    name: Linux / Python 3.12 / full tests
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -62,7 +62,7 @@ jobs:
       - name: Earlier engine regressions
         working-directory: engine
         run: python -B -m unittest -v
-      - name: All 0.4 tests including Linux compatibility diagnostics
+      - name: All 0.4 regressions (strict gate)
         working-directory: engine/v0.4
         shell: bash
         run: |
@@ -70,16 +70,18 @@ jobs:
           import os
           import unittest
 
-          # Public baseline 9d7fb8885a68475526b78d6be473b29a7e002c37:
-          # lexicon.convert uses Windows LCMapStringEx; Linux keeps the
-          # traditional definition text. These five existing failures are
-          # still executed and reported, not skipped or counted as passes.
-          known = {
+          # Keep the historical five tests and the negation and species-schema regressions.
+          # None may be removed, skipped, expected to fail, or exempted.
+          required = {
               "test_meaning.Meaning.test_generalization",
               "test_meaning.Meaning.test_inverted",
               "test_meaning.Meaning.test_negation",
               "test_meaning.Meaning.test_no_song_result",
               "test_meaning.Meaning.test_subject_relation_object",
+              "test_auto.Auto.test_historical_negative_paraphrases",
+              "test_auto.Auto.test_historical_nested_negation_unsupported",
+              "test_species_schema.SpeciesSourceSchema.test_malformed_source_does_not_decide_or_raise",
+              "test_species_schema.SpeciesSourceSchema.test_valid_and_optional_fields_preserved",
           }
 
           def ids(suite):
@@ -90,26 +92,17 @@ jobs:
                       yield item.id()
 
           suite = unittest.defaultTestLoader.discover("tests")
-          missing = known - set(ids(suite))
+          missing = required - set(ids(suite))
           result = unittest.TextTestRunner(verbosity=2).run(suite)
-          failed = {test.id() for test, _ in result.failures}
-          observed = failed & known
-          unexpected = failed - known
           message = (
               f"Linux ran {result.testsRun} tests: {len(result.failures)} failures, "
-              f"{len(result.errors)} errors, {len(result.skipped)} skipped; "
-              f"{len(observed)} known compatibility failures observed. "
-              "Full passing status is not claimed when these failures remain."
+              f"{len(result.errors)} errors, {len(result.skipped)} skipped."
           )
           print(message)
-          if observed:
-              print("::warning::Known Linux compatibility failures: " + ", ".join(sorted(observed)))
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
-              summary.write("## Linux compatibility (not a full-pass claim)\n\n" + message + "\n")
-              for name in sorted(observed):
-                  summary.write("- " + name + "\n")
-          if missing or unexpected or result.errors or result.unexpectedSuccesses or result.testsRun < 54:
-              print("Unexpected failures or missing baseline tests:", sorted(unexpected | missing))
+              summary.write("## Linux full tests\n\n" + message + "\n")
+          if missing or not result.wasSuccessful() or result.skipped or result.expectedFailures or result.testsRun < 61:
+              print("Missing required tests:", sorted(missing))
               raise SystemExit(1)
           PY
       - name: Offline demo (text & valid JSON)

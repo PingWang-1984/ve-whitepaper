@@ -73,6 +73,7 @@ def parse(text,today):
         quantity=Decimal(n)*{None:1,'万':10000,'亿':100000000}[scale]
         return Query(LEX[raw],normalize_area(place),'年产量',date(y,1,1),date(y,12,31),'指定年度',op=comp,threshold=str(quantity))
     start,end,period=date(today.year-2,1,1),today,'一般存在 · 当年及前两个公历年'
+    historical_negative=False
     dt=list(re.finditer(r'([12]\d{3})年(?:(\d{1,2})月(\d{1,2})日)?|今天|昨天|今年|去年|曾经|有史以来|从未',s))
     if len(dt)>1: raise Unsupported('检测到多个时间条件，当前不能可靠地拆开这些条件。')
     if dt:
@@ -84,7 +85,7 @@ def parse(text,today):
             start=end=today-timedelta(days=int(t=='昨天'));period='指定日期'
         elif t in ('曾经','有史以来','从未'):
             start=date.min;period='历史存在 · 截至本次判定'
-            if t=='从未':s=s.replace('存在','不存在').replace('有过','没有过')
+            if t=='从未':historical_negative=True
         elif match.group(2):
             try: start=end=date(*map(int,match.groups()))
             except ValueError: raise Unsupported('原句中的日期无效。')
@@ -103,6 +104,8 @@ def parse(text,today):
     match=next((m for p in patterns if (m:=re.fullmatch(p,s))),None)
     if not match:
         raise Unsupported('这句话超出了已接入的检验范围。当前支持地球或部分国家的存在命题，以及指定年份的作物产量比较。')
+    if historical_negative and match['pred'] in ('不存在','没有'):
+        raise Unsupported('原句含嵌套否定，当前无法可靠拆分。')
     obj=match['item']
     place=normalize_area(match.groupdict().get('area'))
     if place not in AREAS:raise Unsupported('现有来源只记录地球上的实例，不能替代'+place+'的观测。')
@@ -119,4 +122,4 @@ def parse(text,today):
     elif kind in ('水果','蔬菜','农作物','食品','粮食'):
         raise Unsupported('未找到该产品的可靠统计指标。即便查到同名植物，也不能直接证明其果实或产品。')
     elif len(name)>10: raise Unsupported('还不能可靠地识别这个对象。')
-    return Query(name,place,kind,start,end,period,match['pred'] in ('不存在','没有'))
+    return Query(name,place,kind,start,end,period,historical_negative or match['pred'] in ('不存在','没有'))
