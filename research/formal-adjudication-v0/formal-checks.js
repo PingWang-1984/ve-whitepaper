@@ -83,17 +83,17 @@ function runVEFormalChecks() {
   const q={r:"E",read:"specified",relation:"on",roles:["cat1","mat1"],
            scope:"room1",te:2025,context:"physical"};
   const ev=(id,opts={})=>({id,key:keys(q),cover:[2025,2025],available:2026,
-    valid:true,polarity:"+",positiveWitness:true,...opts});
+    valid:true,sufficient:true,polarity:"+",positiveWitness:true,...opts});
 
   function evaluate(q,records,opts={}) {
-    let {gate="ok",anchor="ok",chain="unknown",obsAudited=true,judge=2026}=opts;
-    const eligible=records.filter(e=>e.key===keys(q)&&e.valid&&
+    let {gate="ok",anchor="ok",chain="unknown",obsAudited=false,judge=2026}=opts;
+    const eligible=records.filter(e=>e.key===keys(q)&&e.valid===true&&
       e.available<=judge&&e.cover[0]<=q.te&&e.cover[1]>=q.te);
-    const p=eligible.some(e=>e.polarity==="+"&&e.sufficient!==false);
-    const n=eligible.some(e=>e.polarity==="-"&&e.sufficient!==false);
+    const p=eligible.some(e=>e.polarity==="+"&&e.sufficient===true);
+    const n=eligible.some(e=>e.polarity==="-"&&e.sufficient===true);
     const x=p&&n?"conflict":p?"supported":n?"excluded":"pending";
-    const w=eligible.some(e=>e.polarity==="+"&&e.sufficient!==false&&e.positiveWitness)
-      ?"pass":obsAudited?"not_complete":"unknown";
+    const w=eligible.some(e=>e.polarity==="+"&&e.sufficient===true&&e.positiveWitness===true)
+      ?"pass":obsAudited===true?"not_complete":"unknown";
     if(gate!=="ok")return "gate:"+gate;
     if(anchor==="failed")return "unanchored";
     if(anchor!=="ok")return "progress:anchor";
@@ -116,9 +116,9 @@ function runVEFormalChecks() {
     ["anchor lookup incomplete",q,[],{anchor:"pending"},"progress:anchor"],
     ["ambiguous fixed referent",q,[plus],{gate:"ambiguous"},"gate:ambiguous"],
     ["same path both",q,[plus,minus],{},"progress:conflict"],
-    ["positive existence+chain",q,[validDerived],{chain:"yes"},"suspended"],
-    ["positive existence+verified no chain",q,[validDerived],{chain:"no"},"not_entered"],
-    ["positive existence+chain unreviewed",q,[validDerived],{},"progress:chain"],
+    ["positive existence+chain",q,[validDerived],{obsAudited:true,chain:"yes"},"suspended"],
+    ["positive existence+verified no chain",q,[validDerived],{obsAudited:true,chain:"no"},"not_entered"],
+    ["positive existence+chain unreviewed",q,[validDerived],{obsAudited:true},"progress:chain"],
     ["positive existence+observation unreviewed",q,[validDerived],
       {obsAudited:false,chain:"no"},"progress:observation"],
     ["only relevant objects, not relation",q,[
@@ -133,6 +133,19 @@ function runVEFormalChecks() {
     ["invalid claim provenance",q,[ev("bad",{valid:false})],{},"progress:existence"],
     ["incomplete exclusion",q,[ev("partial",{polarity:"-",positiveWitness:false,sufficient:false})],
       {},"progress:existence"],
+    ["missing positive sufficiency",q,[ev("missing+",{sufficient:undefined})],{},"progress:existence"],
+    ["missing negative sufficiency",q,[ev("missing-",{polarity:"-",positiveWitness:false,sufficient:undefined})],{},"progress:existence"],
+    ["null sufficiency",q,[ev("null",{sufficient:null})],{},"progress:existence"],
+    ["non-boolean sufficiency",q,[ev("string",{sufficient:"true"})],{},"progress:existence"],
+    ["invalid validity string positive",q,[ev("bad+",{valid:"false"})],{},"progress:existence"],
+    ["invalid validity string negative",q,[ev("bad-",{valid:"false",polarity:"-",positiveWitness:false})],{},"progress:existence"],
+    ["invalid witness string",q,[ev("badw",{positiveWitness:"false"})],{obsAudited:false},"progress:observation"],
+    ["invalid observation audit string",q,[validDerived],{obsAudited:"false",chain:"yes"},"progress:observation"],
+    ["missing observation audit",q,[validDerived],{chain:"yes"},"progress:observation"],
+    ["missing validity",q,[ev("missingv",{valid:undefined})],{},"progress:existence"],
+    ["missing witness",q,[ev("missingw",{positiveWitness:undefined})],{obsAudited:false},"progress:observation"],
+    ["explicit audited incomplete with chain",q,[validDerived],{obsAudited:true,chain:"yes"},"suspended"],
+    ["explicit audited incomplete without chain",q,[validDerived],{obsAudited:true,chain:"no"},"not_entered"],
     ["unauthorized O",{...q,r:"O",context:"subject:b"},[],{gate:"unauthorized"},"gate:unauthorized"],
     ["pure circular gate",q,[plus],{gate:"invalid"},"gate:invalid"]
   ];
