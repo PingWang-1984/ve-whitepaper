@@ -1,0 +1,26 @@
+name: Formal candidate verification (synthetic only)
+
+on:
+  pull_request:
+    paths:
+      - 'research/formal-adjudication-v0/**'
+      - '.github/workflows/formal-candidate-checks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    name: Frozen synthetic state contract / Node 24
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify enumeration, vectors, and committed report
+        run: node research/formal-adjudication-v0/verify-formal-checks.js
